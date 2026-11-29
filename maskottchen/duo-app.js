@@ -82,6 +82,11 @@
       text: 'Hier lernst du Schritt für Schritt, wie man eine Karikatur analysiert: erst die formalen Angaben, dann Beschreibung, Deutung und Beurteilung.',
       tip: 'Du kannst dein eigenes Bild laden. Beginne immer mit dem, was du wirklich siehst, und deute erst danach. Wenn du etwas nicht kennst, markiere die Stelle und recherchiere kurz.'
     },
+    'Digitale-Medien': {
+      topic: 'digital',
+      text: 'Hier geht es um dein Handy, um Chats und um Fotos im Netz. Du schätzt, ordnest zu und entscheidest, was in einer Situation passt.',
+      tip: 'Überlege bei den Szenen: Wie könnte die Nachricht bei der anderen Person ankommen? Bei der Schätzung gibt es keine Strafe, sie zeigt dir nur, wie nah du lagst.'
+    },
     'Kinderrechte': {
       topic: 'kinderrechte',
       text: 'Hier bekommst du 16 Alltagssituationen. Du entscheidest jeweils, ob sie erlaubt sind oder gegen Kinderrechte verstoßen.',
@@ -124,6 +129,7 @@
     euro: ['Den Euro gibt es als Bargeld seit dem 1. Januar 2002. Vorher brauchte man an der Grenze oft anderes Geld.', 'Eine gemeinsame Währung heißt auch: Länder müssen sich abstimmen. Das ist anstrengend, aber lehrreich.', 'In Novarien wird verhandelt wie in echt: Jede Seite hat gute Gründe.'],
     dimensionen: ['Das Wort Politik kommt vom griechischen „polis“, dem Stadtstaat.', 'Inhalt, Form, Prozess: Drei Brillen, durch die man dieselbe Politik anschauen kann.', 'Politik findet nicht nur im Bundestag statt, auch im Klassenrat.'],
     karikatur: ['„Karikatur“ kommt vom italienischen „caricare“: überladen oder übertreiben.', 'Eine gute Karikatur erkennt man oft an dem, was bewusst übertrieben ist.', 'Erst genau hinsehen, dann deuten. Sonst sieht man nur, was man schon erwartet.'],
+    digital: ['Fast alle Jugendlichen in Deutschland haben ein eigenes Smartphone.', 'In einer Textnachricht kann man weder Stimme noch Gesicht erkennen. Deshalb gibt es oft Missverständnisse.', 'Ein Foto von einer Person darf man nicht einfach weiterschicken.'],
     kinderrechte: ['Die UN-Kinderrechtskonvention wurde 1989 beschlossen. Sie gilt für alle unter 18.', 'Kinderrechte gelten überall auf der Welt, auch für dich.', 'Schutz, Förderung, Beteiligung: Daran kann man viele Kinderrechte erkennen.'],
     klima: ['Wetter ist das, was heute draußen passiert. Klima ist der Durchschnitt über viele Jahre.', 'Kleine Änderungen bei der Temperatur können große Wirkung haben, vor allem über lange Zeit.', 'Der CO₂-Regler zeigt, wie eng Ursache und Wirkung zusammenhängen.'],
     lieferkette: ['In einem Smartphone stecken Rohstoffe aus vielen Teilen der Welt.', 'Ein Smartphone ist schon gereist, bevor es bei dir ankommt.', 'Lieferketten sind lang, und genau darum ist es schwer, sie im Blick zu behalten.'],
@@ -156,6 +162,9 @@
     ],
     'Karikaturanalyse': [
       { sel: '.fb', tips: ['Beschreibe zuerst nur, was du siehst. Das Deuten kommt erst danach.', 'Karikaturen übertreiben bewusst. Was ist auffallend groß, klein oder seltsam gezeichnet?', 'Die formalen Angaben stehen in der Quellenangabe: Titel, Thema, Jahr, Zeichner und Ort.', 'Frag dich: Was will der Zeichner kritisieren, und worauf möchte er hinweisen?'] }
+    ],
+    'Digitale-Medien': [
+      { sel: '.fb', tips: ['Lies die Erklärung unter deiner Antwort in Ruhe durch. Sie sagt, woran man es erkennt.', 'Bei Chats fehlen Stimme und Gesicht. Frag dich, wie eine Nachricht auch ganz anders gemeint sein könnte.'] }
     ],
     'Kinderrechte': [
       { sel: '#feedback-title', tips: ['Es geht nur darum, ob das Handeln gesetzlich erlaubt ist, nicht darum, ob du es fair findest.', 'Eltern und Lehrkräfte haben einen Erziehungs- und Schutzauftrag. Aber auch dort gibt es Grenzen.', 'Überlege: Geht es um Schutz, um Förderung oder um Beteiligung? Die Rückmeldung nach deiner Entscheidung erklärt dir den Grund.'] }

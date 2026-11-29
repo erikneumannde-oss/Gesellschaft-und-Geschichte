@@ -202,6 +202,16 @@ body { min-height: 100vh; display: flex; flex-direction: column; justify-content
   body[data-stufe] .notes.viele .note::after { margin-top: .35em; padding: .1em .6em; }
 }
 
+/* Zehn und mehr Zettel (Klasse 7): vier Spalten, damit es bei drei Reihen bleibt */
+@media (min-aspect-ratio: 1/1) {
+  body[data-stufe] .notes.viele.zehn { gap: 1.1em .55em; padding: .6em .4em 0; }
+  body[data-stufe] .notes.viele.zehn .note { width: calc(var(--w) * 0.112); padding: 1.25em .55em .6em; }
+  body[data-stufe] .notes.viele.zehn .note b { font-size: .86em; hyphens: auto; }
+  body[data-stufe] .notes.viele.zehn .note small { font-size: .66em; margin-top: .25em; }
+  body[data-stufe] .notes.viele.zehn .note .ico { font-size: 1.15em; }
+  body[data-stufe] .notes.viele.zehn .note::after { font-size: .72em; letter-spacing: 0; }
+}
+
 @media (max-aspect-ratio: 1/1) {
   .topbar { position: static; order: -1; flex-wrap: wrap; margin: 0 14px; }
   .notes.viele { gap: 28px 18px; }
