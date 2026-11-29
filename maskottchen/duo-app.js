@@ -65,6 +65,12 @@
       tip: 'Lies die kurze Einführung jeder Station und danach jede Frage in Ruhe. Bei den Antwortmöglichkeiten lohnt es sich, zuerst das auszuschließen, was sicher nicht passt. Nach jeder Antwort steht eine Erklärung dabei.',
       more: true
     },
+    'Nato': {
+      topic: 'nato',
+      text: 'Hier geht es um eine Frage, die mit dem Krieg in der Ukraine zu tun hat: Gab es 1990 eine Zusage, die Nato nicht nach Osten zu erweitern? Du prüfst dazu Aussagen und Verträge und urteilst am Ende selbst.',
+      tip: 'Lies bei jeder Quelle zuerst, wer spricht, zu wem und wann. Prüfe dann, ob etwas gesagt, später erzählt oder unterschrieben wurde. Bei den Fragen gilt der Text, nicht dein Bauchgefühl.',
+      more: true
+    },
     'Dimensionen-der-Politik': {
       topic: 'dimensionen',
       text: 'Hier lernst du die drei Dimensionen von Politik kennen: Inhalt, Form und Prozess. Du ordnest Beispiele zu, damit du sie unterscheiden kannst.',
@@ -114,6 +120,7 @@
     courrier: ['Nach 1789 erschienen in Paris Hunderte neue Zeitungen. Vorher hatte es nur wenige gegeben.', 'Viele Menschen konnten damals nicht lesen. Zeitungen wurden deshalb oft laut vorgelesen, auf Plätzen und in Cafés.', 'Viele Journalisten schrieben ohne ihren Namen oder unter einem Decknamen. Das konnte sie schützen.'],
     paulskirche: ['Das Parlament tagte in einer Kirche, in der Frankfurter Paulskirche. Heute ist sie ein Ort der Erinnerung.', 'Die Abgeordneten von 1848 wollten ein geeintes Deutschland mit Grundrechten.', 'Hier wurde heftig gestritten und trotzdem versucht, einen Beschluss zu finden. Das ist Demokratie.'],
     eu: ['Das Europäische Parlament tagt abwechselnd in Brüssel und Straßburg. Das kostet viel Zeit und Geld und ist seit Jahren umstritten.', 'Die EU hat 24 Amtssprachen. Viele Texte werden deshalb in alle Sprachen übersetzt.', 'Ein Gesetz in der EU braucht oft Jahre. Beim einheitlichen Ladekabel waren es mehr als 15.'],
+    nato: ['Die Nato wurde am 4. April 1949 gegründet. Der Nordatlantikvertrag hat nur 14 Artikel.', 'Ein Beitritt zur Nato braucht die Zustimmung aller Mitglieder. Das nennt man Einstimmigkeit.', 'Eine Äußerung im Gespräch ist etwas anderes als ein unterschriebener Vertrag. Wer das trennt, liest Quellen genauer.'],
     euro: ['Den Euro gibt es als Bargeld seit dem 1. Januar 2002. Vorher brauchte man an der Grenze oft anderes Geld.', 'Eine gemeinsame Währung heißt auch: Länder müssen sich abstimmen. Das ist anstrengend, aber lehrreich.', 'In Novarien wird verhandelt wie in echt: Jede Seite hat gute Gründe.'],
     dimensionen: ['Das Wort Politik kommt vom griechischen „polis“, dem Stadtstaat.', 'Inhalt, Form, Prozess: Drei Brillen, durch die man dieselbe Politik anschauen kann.', 'Politik findet nicht nur im Bundestag statt, auch im Klassenrat.'],
     karikatur: ['„Karikatur“ kommt vom italienischen „caricare“: überladen oder übertreiben.', 'Eine gute Karikatur erkennt man oft an dem, was bewusst übertrieben ist.', 'Erst genau hinsehen, dann deuten. Sonst sieht man nur, was man schon erwartet.'],
@@ -140,6 +147,9 @@
     ],
     'EU-Reise': [
       { sel: '.fb', tips: ['Lies nach jeder Antwort die Erklärung darunter. Sie zeigt dir, woran du das Richtige erkennst.', 'Frag dich bei den Zuständigkeiten: Betrifft das alle Länder gleich (dann eher EU) oder hängt es vom Land ab?', 'Bei Gesetzen gilt: Die Kommission schlägt vor, Parlament und Rat beschließen, und die Länder setzen eine Richtlinie um.'] }
+    ],
+    'Nato': [
+      { sel: '.fb', tips: ['Lies die Erklärung unter deiner Antwort. Sie zeigt, welche Stelle im Text die Antwort trägt.', 'Frag dich bei jeder Quelle: Wurde das damals gesagt, später erzählt oder unterschrieben? Das macht einen großen Unterschied.', 'Achte auf die Wörter im Text, die etwas begrenzen oder erlauben, zum Beispiel „einstimmig“, „nicht berührt“ oder „ganz generell“.'] }
     ],
     'Euro': [
       { sel: '.fb', tips: ['Lies den Text über der Aufgabe noch einmal und suche die Schlüsselwörter. Sie stehen oft fast wörtlich in der richtigen Antwort.', 'Denk an deine Rolle in Novarien: Was will sie, und was befürchtet sie? Das hilft beim Abwägen.', 'Bei den Zuordnungen kannst du so oft probieren, wie du willst. Rot markierte Karten zeigen dir, wo du noch einmal hinschauen solltest.', 'Frag dich bei jeder Aussage: Gilt sie für alle Länder der Währungsunion oder nur für bestimmte?'] }

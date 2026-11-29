@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nato – Gab es eine Zusage?</title>
+<style>
+:root{--navy:#14233f;--navy2:#22395f;--steel:#e9eef6;--line:#c5d0e2;--acc:#b8892b;--acc2:#8a6418;--ink:#1c2433;--ok:#1f7a48;--bad:#a6322b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#0f1b32,#1b2f52);min-height:100vh;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 80px}
+.toplinks{display:flex;gap:14px;font-size:.82rem;padding:2px 2px 6px}
+.toplinks a{color:#c9d5ea;text-decoration:none}
+header.top{color:#fff;padding:4px 2px 10px}
+header.top h1{margin:0;font-size:1.3rem;line-height:1.2}
+header.top small{display:block;color:#c9d5ea;font-weight:400;font-size:.82rem}
+nav#tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
+nav#tabs button{flex:none;border:2px solid rgba(255,255,255,.35);background:rgba(10,22,44,.8);color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap;min-height:40px}
+nav#tabs button.act{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+nav#tabs button .ck{margin-left:4px;color:#7ee2a0}
+nav#tabs button.act .ck{color:var(--ok)}
+main{background:#fff;border-radius:16px;padding:18px 18px 24px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+h2{margin:0 0 2px;color:var(--navy);font-size:1.45rem}
+.place{color:#546179;margin:0 0 12px;font-size:.92rem}
+h3{color:var(--navy2);margin:20px 0 6px;font-size:1.05rem}
+p{margin:0 0 10px}
+.box{background:var(--steel);border-left:5px solid var(--navy2);border-radius:8px;padding:10px 14px;margin:10px 0}
+.box.warm{background:#fbf3df;border-left-color:var(--acc)}
+.src{border:2px solid var(--line);border-radius:12px;margin:12px 0;background:#fcfdff;overflow:hidden}
+.src .sh{background:var(--navy2);color:#fff;padding:7px 12px;font-size:.86rem;font-weight:700;display:flex;gap:8px;flex-wrap:wrap}
+.src .sh span{font-weight:400;opacity:.9}
+.src .sb{padding:10px 14px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem}
+.src .sb p{margin:0 0 8px}
+.src .sf{padding:6px 14px 10px;font-size:.82rem;color:#546179;border-top:1px dashed var(--line)}
+.q{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;background:#fcfdff}
+.q.done{border-color:#9bd0b0;background:#f6fbf8}
+.q .qh{font-weight:700;margin-bottom:8px}
+.btn{border:none;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy2);color:#fff;min-height:44px}
+.btn.gold{background:var(--acc);color:#fff}
+.btn.ghost{background:#e4eaf4;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--navy2);background:#f4f7fc}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--navy2);background:#e8eef9}
+.opt.right{border-color:#4cae78;background:#e9f7ef}
+.opt.wrong{border-color:#dc8e87;background:#fff1f0}
+.fb{margin-top:10px;font-weight:700;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.why{margin-top:4px;font-weight:400;color:#2d3a55;font-size:.95rem}
+.mrow{display:grid;grid-template-columns:1fr minmax(170px,44%);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #e3e9f4}
+.mrow:last-of-type{border-bottom:none}
+.mrow select{font:inherit;padding:9px 8px;border:2px solid #b7c4de;border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+.mrow.good{background:#effaf3}.mrow.badr{background:#fff3f2}
+.mrow .sol{grid-column:1/-1;font-size:.88rem;color:#2d3a55}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.ordwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.ordwrap{grid-template-columns:1fr}}
+.ordwrap h4{margin:0 0 6px;font-size:.9rem;color:#546179}
+.chip{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:11px;padding:9px 11px;margin:0 0 7px;font:inherit;font-size:.93rem;cursor:pointer;color:var(--ink);min-height:44px}
+.chip.used{opacity:.35}
+.slot{display:flex;gap:8px;align-items:flex-start;border:2px dashed #b7c4de;border-radius:11px;padding:8px 10px;margin:0 0 7px;min-height:44px;font-size:.93rem;background:#fafcff}
+.slot.fill{border-style:solid;border-color:#9fb0d3;background:#fff;cursor:pointer}
+.slot.good{border-color:#4cae78;background:#effaf3}.slot.badr{border-color:#dc8e87;background:#fff3f2}
+.slot .n{flex:none;background:var(--navy2);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:.8rem;font-weight:700}
+textarea{width:100%;min-height:120px;font:inherit;padding:10px;border:2px solid #b7c4de;border-radius:10px;resize:vertical}
+.hint{font-size:.88rem;color:#546179;margin:6px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pills button{border:1.5px solid var(--line);background:#f4f7fc;border-radius:999px;padding:6px 11px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp div{background:var(--steel);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.cmp b{display:block;font-size:.8rem;color:#546179;margin-bottom:3px}
+.wipe{margin-top:22px;padding-top:14px;border-top:1px dashed #c9d3e6;font-size:.9rem;color:#51607c}.wipe .btn{margin-top:6px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toplinks"><a href="../index.html">← Klasse 10</a><a href="../../../index.html">⌂ Startseite</a></div>
+  <header class="top"><h1>Nato – Gab es eine Zusage?<small>Quellenarbeit zur Nato-Erweiterung nach Osten</small></h1></header>
+  <nav id="tabs" aria-label="Stationen"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='nato-zusage-v1';
+function $(s,r){return (r||document).querySelector(s);}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+// ---------- Quellen (Wortlaut unverändert; Kürzungen nur mit […])
+var SRC={
+ Q1:{h:'Q1',w:'Michail Gorbatschow',d:'Sitzung der sowjetischen Führung, 26. Januar 1990',
+  t:['„Das Wichtigste ist, dass niemand damit rechnen soll, dass ein vereinigtes Deutschland in die NATO kommt.“'],
+  f:'Zitiert nach: Ignaz Lozo, „NATO-Osterweiterung: Die Legende von gebrochenen westlichen Versprechen“, bpb.de, 29.11.2021'},
+ Q2:{h:'Q2',w:'Hans-Dietrich Genscher',d:'Pressekonferenz in Washington, 2. Februar 1990',
+  t:['„Wir waren uns einig, dass nicht die Absicht besteht, das NATO-Verteidigungsgebiet auszudehnen nach Osten. Das gilt übrigens nicht nur in Bezug auf die DDR […], sondern das gilt ganz generell.“'],
+  f:'Zitiert nach: Ignaz Lozo, bpb.de, 29.11.2021'},
+ Q3:{h:'Q3',w:'Michail Gorbatschow und James Baker',d:'Gespräch in Moskau, 9. Februar 1990',
+  t:['Gorbatschow: „Jegliche Ausdehnung wäre inakzeptabel.“','Baker: „Wir stimmen darin überein.“'],
+  f:'Zum Zusammenhang (nach Lozo): Baker hatte gefragt, ob sich Gorbatschow ein Gesamtdeutschland in der NATO vorstellen könne, wenn der Geltungsbereich der NATO „keinen Zoll“ nach Osten verschoben werde. – Zitiert nach: Ignaz Lozo, bpb.de, 29.11.2021'},
+ Q4:{h:'Q4',w:'James Baker',d:'Aussage zum Gespräch mit Gorbatschow',
+  t:['„Ich hatte das weder mit dem Weißen Haus noch mit dem Nationalen Sicherheitsrat abgestimmt. […] Innerhalb einiger Tage […] änderten die USA ihre Position, weil das Weiße Haus sagte: Moment mal! Wie soll das funktionieren? – ein Land zu einer Hälfte in einem Bündnis, zur anderen Hälfte draußen?“'],
+  f:'Zitiert nach: Ignaz Lozo, bpb.de, 29.11.2021'},
+ Q5:{h:'Q5',w:'Michail Gorbatschow',d:'Aussage zur Bündnisfrage',
+  t:['„Da wir einerseits Deutschlands volle und uneingeschränkte Souveränität anerkannten, bedeutete das andererseits auch, dass Deutschland selbst über seine Bündniszugehörigkeit entscheiden darf.“'],
+  f:'Zitiert nach: Ignaz Lozo, bpb.de, 29.11.2021'},
+ V4:{h:'V1',w:'Nordatlantikvertrag, Artikel 4',d:'Washington, 4. April 1949',
+  t:['Die Parteien werden einander konsultieren, wenn nach Auffassung einer von ihnen die Unversehrtheit des Gebiets, die politische Unabhängigkeit oder die Sicherheit einer der Parteien bedroht ist.'],
+  f:'Quelle: nato.int, deutsche Fassung des Nordatlantikvertrags'},
+ V5:{h:'V2',w:'Nordatlantikvertrag, Artikel 5',d:'Washington, 4. April 1949',
+  t:['Die Parteien vereinbaren, daß ein bewaffneter Angriff gegen eine oder mehrere von ihnen in Europa oder Nordamerika als ein Angriff gegen sie alle angesehen werden wird; sie vereinbaren daher, daß im Falle eines solchen bewaffneten Angriffs jede von ihnen in Ausübung des in Artikel 51 der Satzung der Vereinten Nationen anerkannten Rechts der individuellen oder kollektiven Selbstverteidigung der Partei oder den Parteien, die angegriffen werden, Beistand leistet, indem jede von ihnen unverzüglich für sich und im Zusammenwirken mit den anderen Parteien die Maßnahmen, einschließlich der Anwendung von Waffengewalt, trifft, die sie für erforderlich erachtet, um die Sicherheit des nordatlantischen Gebiets wiederherzustellen und zu erhalten.','[…]'],
+  f:'Quelle: nato.int, deutsche Fassung. Der zweite Absatz ist hier ausgelassen.'},
+ V10:{h:'V3',w:'Nordatlantikvertrag, Artikel 10',d:'Washington, 4. April 1949',
+  t:['Die Parteien können durch einstimmigen Beschluß jeden anderen europäischen Staat, der in der Lage ist, die Grundsätze dieses Vertrags zu fördern und zur Sicherheit des nordatlantischen Gebiets beizutragen, zum Beitritt einladen. Jeder so eingeladene Staat kann durch Hinterlegung seiner Beitrittsurkunde bei der Regierung der Vereinigten Staaten von Amerika Mitglied dieses Vertrags werden. Die Regierung der Vereinigten Staaten von Amerika unterrichtet jede der Parteien von der Hinterlegung einer solchen Beitrittsurkunde.'],
+  f:'Quelle: nato.int, deutsche Fassung des Nordatlantikvertrags'},
+ Z5:{h:'V4',w:'Zwei-plus-Vier-Vertrag, Artikel 5',d:'Moskau, 12. September 1990',
+  t:['(1) Bis zum Abschluß des Abzugs der sowjetischen Streitkräfte vom Gebiet der heutigen Deutschen Demokratischen Republik und Berlins in Übereinstimmung mit Artikel 4 dieses Vertrags werden auf diesem Gebiet als Streitkräfte des vereinten Deutschland ausschließlich deutsche Verbände der Territorialverteidigung stationiert sein, die nicht in die Bündnisstrukturen integriert sind, denen deutsche Streitkräfte auf dem übrigen deutschen Hoheitsgebiet zugeordnet sind. Unbeschadet der Regelung in Absatz 2 dieses Artikels werden während dieses Zeitraums Streitkräfte anderer Staaten auf diesem Gebiet nicht stationiert oder irgendwelche andere militärische Tätigkeiten dort ausüben.',
+   '(2) Für die Dauer des Aufenthalts sowjetischer Streitkräfte auf dem Gebiet der heutigen Deutschen Demokratischen Republik und Berlins werden auf deutschen Wunsch Streitkräfte der Französischen Republik, des Vereinigten Königreichs Großbritannien und Nordirland und der Vereinigten Staaten von Amerika auf der Grundlage entsprechender vertraglicher Vereinbarung zwischen der Regierung des vereinten Deutschland und den Regierungen der betreffenden Staaten in Berlin stationiert bleiben. Die Zahl aller nichtdeutschen in Berlin stationierten Streitkräfte und deren Ausrüstungsumfang werden nicht stärker sein als zum Zeitpunkt der Unterzeichnung dieses Vertrags. Neue Waffenkategorien werden von nichtdeutschen Streitkräften dort nicht eingeführt. Die Regierung des vereinten Deutschland wird mit den Regierungen der Staaten, die Streitkräfte in Berlin stationiert haben, Verträge zu gerechten Bedingungen unter Berücksichtigung der zu den betreffenden Staaten bestehenden Beziehungen abschließen.',
+   '(3) Nach dem Abschluß des Abzugs der sowjetischen Streitkräfte vom Gebiet der heutigen Deutschen Demokratischen Republik und Berlins können in diesem Teil Deutschlands auch deutsche Streitkräfteverbände stationiert werden, die in gleicher Weise militärischen Bündnisstrukturen zugeordnet sind wie diejenigen auf dem übrigen deutschen Hoheitsgebiet, allerdings ohne Kernwaffenträger. Darunter fallen nicht konventionelle Waffensysteme, die neben konventioneller andere Einsatzfähigkeiten haben können, die jedoch in diesem Teil Deutschlands für eine konventionelle Rolle ausgerüstet und nur dafür vorgesehen sind. Ausländische Streitkräfte und Atomwaffen oder deren Träger werden in diesem Teil Deutschlands weder stationiert noch dorthin verlegt.'],
+  f:'Quelle: Politisches Archiv des Auswärtigen Amts, MULT - 781 (Urschrift des Vertrags)'},
+ Z6:{h:'V5',w:'Zwei-plus-Vier-Vertrag, Artikel 6',d:'Moskau, 12. September 1990',
+  t:['Das Recht des vereinten Deutschland, Bündnissen mit allen sich daraus ergebenden Rechten und Pflichten anzugehören, wird von diesem Vertrag nicht berührt.'],
+  f:'Quelle: Politisches Archiv des Auswärtigen Amts, MULT - 781 (Urschrift des Vertrags)'},
+ G1:{h:'Q6',w:'George Bush an Michail Gorbatschow',d:'Telefonat, 17. Juli 1990',
+  t:['„Wir haben deshalb versucht, Ihren Bedenken, die Sie mir und anderen gegenüber geäußert haben, Rechnung zu tragen, und zwar auf folgende Weise: durch unsere gemeinsame Erklärung über Gewaltverzicht; durch unsere Einladung an Sie, zur NATO zu kommen; durch unsere Zusage, die NATO für regelmäßige diplomatische Kontakte mit Ihrer Regierung und denen der osteuropäischen Länder zu öffnen; und durch unser Angebot von Zusicherungen zur künftigen Größe der Streitkräfte eines vereinten Deutschland […]“'],
+  f:'Zitiert nach: National Security Archive, „NATO Expansion: What Gorbachev Heard“, 2017. Übersetzung aus dem Englischen.'},
+ G2:{h:'Q7',w:'John Major, Premierminister Großbritanniens',d:'Gespräche in Moskau, März 1991',
+  t:['Major zu Gorbatschow: „Wir sprechen nicht über eine Stärkung der NATO.“','Auf die Frage von Marschall Jasow nach dem Interesse osteuropäischer Staaten an einer NATO-Mitgliedschaft antwortete Major: „Nichts dergleichen wird geschehen.“'],
+  f:'Nach dem Tagebuch des britischen Botschafters in Moskau, zitiert nach: National Security Archive, 2017. Übersetzung aus dem Englischen.'},
+ G3:{h:'Q8',w:'Manfred Wörner, NATO-Generalsekretär',d:'Treffen mit russischen Abgeordneten in Brüssel, Juli 1991',
+  t:['„Wörner betonte, dass der NATO-Rat und er gegen die Erweiterung der NATO sind (13 von 16 NATO-Mitgliedern unterstützen diesen Standpunkt).“'],
+  f:'Aus dem russischen Gesprächsprotokoll, zitiert nach: National Security Archive, 2017. Übersetzung aus dem Englischen (englische Fassung eines russischen Textes).'},
+ D1:{h:'D1',w:'Ignaz Lozo (Darstellung)',d:'Bundeszentrale für politische Bildung, 2021',
+  t:['„Vor allem in Moskau unter Präsident Putin […] wird mit oder ohne Absicht durcheinandergebracht, was westliche Politiker vor Beginn der Deutschlandverhandlungen geäußert haben und was am Verhandlungstisch der Zwei-plus-vier-Staaten tatsächlich besprochen und beschlossen wurde.“'],
+  f:'Ignaz Lozo, „NATO-Osterweiterung: Die Legende von gebrochenen westlichen Versprechen“, bpb.de, 29.11.2021'},
+ D2:{h:'D2',w:'National Security Archive (Darstellung)',d:'George Washington University, 2017',
+  t:['„Die Dokumente zeigen, dass Gorbatschow der deutschen Einheit in der NATO infolge dieser Kaskade von Zusicherungen zustimmte, und zwar auf der Grundlage seiner eigenen Analyse, dass die Zukunft der Sowjetunion von ihrer Integration in Europa abhing, wofür Deutschland der entscheidende Akteur sein würde.“'],
+  f:'„NATO Expansion: What Gorbachev Heard“, 2017. Übersetzung aus dem Englischen.'}
+};
+function srcCard(k){var s=SRC[k],b='';s.t.forEach(function(p){b+='<p>'+esc(p)+'</p>';});
+ return '<div class="src"><div class="sh">'+esc(s.h)+' · '+esc(s.w)+'<span>'+esc(s.d)+'</span></div><div class="sb">'+b+'</div><div class="sf">'+esc(s.f)+'</div></div>';}
+
+// ---------- Stationen
+// Typen: mc (eine richtige), match (Zeilen mit Auswahl), multi (mehrere richtige), order, choice (Meinung, ohne richtig/falsch), open (Text, nur lokal)
+// Bei mc steht die richtige Antwort an wechselnder Stelle: c = Index
+var ST=[
+{id:'s1',tab:'1 Einstieg',title:'Eine Behauptung',place:'Station 1 · Worum geht es?',
+ intro:'<p>Am 24. Februar 2022 hat Russland die Ukraine in großem Umfang angegriffen. Seitdem sterben dort jeden Tag Menschen. Die Ukraine ist kein Mitglied der Nato.</p><p>Von russischer Seite wird seit Jahren behauptet: Der Westen habe 1990 versprochen, die Nato nicht nach Osten zu erweitern, und dieses Versprechen später gebrochen.</p><p>Ob es ein solches Versprechen gab, kannst du am Ende selbst beurteilen. Du brauchst dafür zuerst Wissen über die Nato und dann die Aussagen und Texte von damals.</p>',
+ qs:[
+  {id:'s1v',t:'choice',q:'Was vermutest du, bevor du die Quellen kennst?',o:['Es gab ein Versprechen, das der Westen gebrochen hat.','Es gab Äußerungen im Gespräch, aber kein Versprechen.','Es gab nichts dergleichen.','Ich kann das noch nicht einschätzen.'],
+   note:'Hier gibt es kein Richtig oder Falsch. Deine Vermutung wird nur auf diesem Gerät gespeichert, damit du sie am Ende mit deinem Urteil vergleichen kannst.'},
+  {id:'s1w',t:'open',q:'Was weißt du schon über die Nato? Schreibe ein bis zwei Sätze.',ph:'Die Nato ist …',note:'Diese Antwort sieht nur du. Sie wird auf diesem Gerät gespeichert.'}
+ ]},
+{id:'s2',tab:'2 Die Nato',title:'Was ist die Nato?',place:'Station 2 · Der Vertrag von 1949',
+ intro:'<p>Die Nato (North Atlantic Treaty Organization) ist ein Bündnis zur gemeinsamen Verteidigung. Grundlage ist der Nordatlantikvertrag, den zwölf Staaten am 4. April 1949 in Washington unterzeichneten. Heute hat die Nato 32 Mitglieder.</p><p>Der Vertrag hat 14 Artikel. Drei davon brauchst du: Artikel 4, 5 und 10. Lies sie genau, die Fragen darunter beantwortest du mit dem Text.</p>',
+ srcs:['V4','V5','V10'],
+ qs:[
+  {id:'s2a',t:'mc',q:'Was verlangt Artikel 5 von einem Mitglied, wenn ein anderes Mitglied angegriffen wird?',
+   o:['Es muss sofort mit eigenen Truppen in den Krieg ziehen.','Es leistet Beistand, wählt die Maßnahmen aber selbst aus.','Es meldet den Angriff und ist danach nicht mehr beteiligt.','Es wartet zuerst ab, bis die Nato-Spitze etwas beschließt.'],c:1,
+   why:'Im Text steht „die Maßnahmen, einschließlich der Anwendung von Waffengewalt, trifft, die sie für erforderlich erachtet“. Jedes Mitglied entscheidet also selbst, wie es hilft. Ein automatischer Kriegseintritt steht dort nicht.'},
+  {id:'s2b',t:'mc',q:'Wann beraten sich die Mitglieder nach Artikel 4?',
+   o:['Erst dann, wenn ein bewaffneter Angriff schon stattgefunden hat.','Nur, wenn die Nato-Spitze die Mitglieder dazu einlädt.','Nur, wenn mindestens zehn Mitglieder es verlangen.','Sobald ein Mitglied eine Bedrohung für sich sieht.'],c:3,
+   why:'Artikel 4 nennt als Auslöser die „Auffassung einer von ihnen“, dass Gebiet, Unabhängigkeit oder Sicherheit bedroht ist. Es reicht also, dass ein Mitglied die Bedrohung sieht.'},
+  {id:'s2c',t:'mc',q:'Wer entscheidet nach Artikel 10, ob ein neuer Staat beitreten darf?',
+   o:['Alle Mitglieder gemeinsam, und zwar einstimmig.','Die Mehrheit der Mitglieder in einer Abstimmung.','Der Generalsekretär der Nato allein.','Die USA, weil dort die Beitrittsurkunde abgegeben wird.'],c:0,
+   why:'Artikel 10: „durch einstimmigen Beschluß“ laden die Parteien einen europäischen Staat zum Beitritt ein. Die Beitrittsurkunde wird zwar in den USA abgegeben, entschieden haben aber alle Mitglieder gemeinsam.'},
+  {id:'s2o',t:'order',q:'Bringe die Ereignisse in die richtige zeitliche Reihenfolge (zuerst das früheste).',
+   items:['4. April 1949: Gründung der Nato durch zwölf Staaten','1955: Die Bundesrepublik Deutschland wird Mitglied','12. September 1990: Zwei-plus-Vier-Vertrag wird unterzeichnet','1999: Polen, Tschechien und Ungarn treten bei','2024: Schweden wird als 32. Mitglied aufgenommen'],
+   perm:[3,0,4,2,1],
+   why:'1949 Gründung, 1955 Bundesrepublik, 1990 Zwei-plus-Vier-Vertrag zur deutschen Einheit, 1999 die ersten Staaten des früheren Ostblocks, 2024 Schweden.'}
+ ]},
+{id:'s3',tab:'3 Quellen',title:'Quellenwerkstatt',place:'Station 3 · Was wurde gesagt, was wurde unterschrieben?',
+ intro:'<p>Jetzt prüfst du Quellen aus den Jahren 1990 und 1991. Achte bei jeder Quelle darauf: <b>Wer spricht? Zu wem? Wann? Wurde es gesagt, später erzählt oder unterschrieben?</b></p><p>Die Quellen sind in drei Blöcke geordnet. Die Fragen unter den Blöcken beantwortest du jeweils mit den Texten darüber. Gekürzte Stellen sind mit […] gekennzeichnet.</p>',
+ blocks:[
+ {h:'Block A · Was sagten Politiker im Frühjahr 1990?',srcs:['Q1','Q2','Q3','Q4','Q5'],qs:[
+  {id:'s3a',t:'match',q:'Ordne jede Quelle ein: Wurde das damals gesagt, oder wird es später rückblickend erzählt?',
+   opts:['damals gesagt','später rückblickend'],rows:[['Q1 Gorbatschow',0],['Q2 Genscher',0],['Q4 Baker',1],['Q3 Gorbatschow und Baker',0],['Q5 Gorbatschow',1]],
+   why:'Q1, Q2 und Q3 stammen aus dem Jahr 1990, das zeigen Datum und Anlass. Q4 und Q5 sind spätere Erinnerungen, das erkennst du an der Vergangenheitsform („änderten“, „anerkannten“). Solche Rückblicke können sich von dem unterscheiden, was damals gesagt wurde.'},
+  {id:'s3b',t:'mc',q:'Welche Wörter in Q2 zeigen, dass Genscher über das Gebiet der DDR hinaus sprach?',
+   o:['„ganz generell“','„nicht die Absicht besteht“','„NATO-Verteidigungsgebiet“','„nach Osten“'],c:0,
+   why:'Genscher sagt, es gelte „nicht nur in Bezug auf die DDR […], sondern […] ganz generell“. Was er damit genau meinte und ob das eine Zusage war, ist unter Fachleuten umstritten.'}]},
+ {h:'Block B · Was wurde unterschrieben?',srcs:['Z5','Z6'],qs:[
+  {id:'s3c',t:'mc',q:'Für welches Gebiet gelten die Verbote für ausländische Truppen und Atomwaffen in Artikel 5?',
+   o:['Für das ganze vereinte Deutschland.','Für Polen, Tschechien und Ungarn.','Für das Gebiet der ehemaligen DDR.','Für alle früheren Ostblockstaaten.'],c:2,
+   why:'Artikel 5 spricht vom „Gebiet der heutigen Deutschen Demokratischen Republik“ und „diesem Teil Deutschlands“. Andere Staaten werden dort nicht genannt.'},
+  {id:'s3d',t:'mc',q:'Was sagt Artikel 6 über Bündnisse?',
+   o:['Das vereinte Deutschland darf keinem Bündnis angehören.','Deutschland darf nur dem Bündnis beitreten, in dem es 1990 ist.','Über die Mitgliedschaft entscheiden die vier Siegermächte.','Der Vertrag lässt das Recht auf Bündnisse unberührt.'],c:3,
+   why:'Der Vertrag „berührt“ das Recht des vereinten Deutschland nicht, Bündnissen anzugehören. Es bleibt also bei der freien Bündniswahl.'},
+  {id:'s3e',t:'mc',q:'Steht im Nordatlantikvertrag (Art. 10) oder im Zwei-plus-Vier-Vertrag (Art. 5 und 6) ein Verbot, die Nato um weitere Staaten zu erweitern?',
+   o:['Ja, in Artikel 5 des Zwei-plus-Vier-Vertrags, für ganz Osteuropa.','Nein, in diesen Texten steht ein solches Verbot nicht.','Ja, in Artikel 10 des Nordatlantikvertrags, in einem eigenen Absatz.','Ja, aber nur in Artikel 6 des Zwei-plus-Vier-Vertrags.'],c:1,
+   why:'In den hier abgedruckten Artikeln steht kein Verbot. Artikel 10 verlangt Einstimmigkeit und Eignung des Staates, der Zwei-plus-Vier-Vertrag regelt nur das Gebiet der früheren DDR. Das beantwortet aber nicht, ob es mündliche Zusagen gab. Dafür dienen die anderen Quellen.'}]},
+ {h:'Block C · Was hörte Moskau 1990 und 1991?',srcs:['G1','G2','G3'],qs:[
+  {id:'s3f',t:'multi',q:'Bush nennt in Q6 vier Dinge, mit denen der Westen auf Gorbatschows Bedenken reagiert habe. Wähle genau diese vier aus.',
+   o:['Gemeinsame Erklärung über Gewaltverzicht','Verzicht auf jede Erweiterung der Nato','Einladung an Gorbatschow, zur Nato zu kommen','Abzug aller US-Truppen aus Europa','Regelmäßige diplomatische Kontakte der Nato zu Moskau und Osteuropa','Zusicherungen zur künftigen Größe der Streitkräfte Deutschlands'],c:[0,2,4,5],
+   why:'Diese vier Punkte stehen im Text von Q6. Ob dort zusätzlich etwas zur Erweiterung steht, kannst du am Auszug selbst prüfen. Beachte aber: Es ist nur ein Ausschnitt, der Text ist gekürzt.'},
+  {id:'s3g',t:'match',q:'Ordne die Äußerungen den Sprechern zu.',
+   opts:['John Major','Manfred Wörner','George Bush'],rows:[['„… gegen die Erweiterung der NATO …“ (nach russischem Protokoll)',1],['„… durch unsere Einladung an Sie, zur NATO zu kommen …“',2],['„Nichts dergleichen wird geschehen.“',0]],
+   why:'Q7 Major, März 1991. Q8 Wörner, Juli 1991. Q6 Bush, Juli 1990. Die Quellen G2 und G3 sind übrigens nicht im Original, sondern über Protokolle oder ein Tagebuch überliefert.'}]}
+ ]},
+{id:'s4',tab:'4 Urteil',title:'Dein Urteil',place:'Station 4 · Gab es eine Zusage?',
+ intro:'<p>Zwei Darstellungen kommen zu unterschiedlichen Schlüssen. Auch Fachleute streiten darüber. Lies beide und entscheide dann selbst.</p>',
+ srcs:['D1','D2'],
+ qs:[
+  {id:'s4v',t:'choice',q:'Welche Aussage passt für dich am besten zu den Quellen?',o:['Es gab eine verbindliche Zusage, die der Westen gebrochen hat.','Es gab Äußerungen im Gespräch, aber keine Zusage im Vertrag.','Es gab Äußerungen, die sich aber nur auf das DDR-Gebiet bezogen.','Die Quellen reichen mir für ein Urteil nicht aus.'],
+   note:'Es gibt hier kein vorgegebenes Ergebnis. Wichtig ist, wie du es begründest.'},
+  {id:'s4b',t:'open',q:'Begründe dein Urteil mit mindestens zwei Quellen (zum Beispiel Q2, Q3, V5 oder Q7). Nenne auch eine Quelle oder ein Argument, das gegen dein Urteil spricht.',ph:'Ich urteile so, weil in … steht, dass … Dagegen spricht …',
+   pills:['Ich urteile so, weil in ','steht, dass ','Dafür spricht auch ','Dagegen spricht ','Allerdings ist zu beachten, dass '],note:'Dein Text wird nur auf diesem Gerät gespeichert.'},
+  {id:'s4c',t:'cmp'},
+  {id:'s4w',t:'open',q:'Zum Weiterdenken: Gesetzt den Fall, es hätte 1990 ein Versprechen gegeben. Was würde das über das Recht eines Landes sagen, sich ein Bündnis selbst auszusuchen? Und was über die Frage, ob ein Staat einen anderen angreifen darf?',ph:'Meine Überlegung …',
+   note:'Zur Einordnung: Nach der UN-Charta ist die Anwendung von Gewalt zwischen Staaten grundsätzlich verboten. Ausnahmen sind Selbstverteidigung und Beschlüsse des UN-Sicherheitsrats. Auch hier wird nichts ausgewertet.'}
+ ]}
+];
+
+// ---------- Zustand
+var S={a:{},cur:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.a){S.a=o.a;S.cur=o.cur||0;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var tmp={}; // vorübergehende Zustände (Ordnen, Mehrfachauswahl)
+
+function allQs(st){var l=[];(st.qs||[]).forEach(function(q){l.push(q);});(st.blocks||[]).forEach(function(b){b.qs.forEach(function(q){l.push(q);});});return l;}
+function qIsAnswered(q){var a=S.a[q.id];if(q.t==='cmp')return true;if(q.t==='open')return !!(a&&a.v&&a.v.trim().length);return a&&a.v!=null;}
+function stDone(st){return allQs(st).every(qIsAnswered);}
+
+// ---------- Tabs
+function renderTabs(){var n=$('#tabs');n.innerHTML='';ST.forEach(function(st,i){var b=el('button',i===S.cur?'act':'',esc(st.tab)+(stDone(st)?'<span class="ck">✓</span>':''));b.onclick=function(){S.cur=i;save();render();window.scrollTo(0,0);};n.appendChild(b);});}
+
+// ---------- Fragetypen
+function feedback(box,ok,verdict,why){var f=el('div','fb '+(ok?'ok':'bad'),esc(verdict));if(why)f.appendChild(el('div','why',esc(why)));box.appendChild(f);}
+function rMc(q,box){var a=S.a[q.id];var wrap=el('div','opts');
+ q.o.forEach(function(txt,i){var b=el('button','opt',esc(txt));
+  if(a){b.disabled=true;if(i===q.c)b.className+=' right';else if(i===a.v)b.className+=' wrong';}
+  b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
+ box.appendChild(wrap);if(a){var ok=a.v===q.c;feedback(box,ok,ok?'Richtig.':'Nicht ganz.',q.why);}}
+function rChoice(q,box){var a=S.a[q.id];var wrap=el('div','opts');
+ q.o.forEach(function(txt,i){var b=el('button','opt'+(a&&a.v===i?' sel':''),esc(txt));
+  b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
+ box.appendChild(wrap);if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
+function rMatch(q,box){var a=S.a[q.id];var rows=el('div');var sels=[];
+ q.rows.forEach(function(r,i){var row=el('div','mrow'+(a?(a.v[i]===r[1]?' good':' badr'):''));row.appendChild(el('div','',esc(r[0])));
+  var s=el('select');s.disabled=!!a;s.innerHTML='<option value="-1">Bitte wählen</option>'+q.opts.map(function(o,k){return '<option value="'+k+'"'+(a&&a.v[i]===k?' selected':'')+'>'+esc(o)+'</option>';}).join('');
+  s.onchange=function(){chk.disabled=sels.some(function(x){return x.value==='-1';});};sels.push(s);row.appendChild(s);
+  if(a&&a.v[i]!==r[1])row.appendChild(el('div','sol','Hier passt: '+esc(q.opts[r[1]])));rows.appendChild(row);});
+ box.appendChild(rows);var chk=el('button','btn','Prüfen');chk.disabled=true;chk.style.marginTop='10px';
+ chk.onclick=function(){S.a[q.id]={v:sels.map(function(x){return +x.value;})};save();render(true);};
+ if(!a)box.appendChild(chk);else{var n=0;q.rows.forEach(function(r,i){if(a.v[i]===r[1])n++;});feedback(box,n===q.rows.length,n===q.rows.length?'Alles richtig.':n+' von '+q.rows.length+' richtig.',q.why);}}
+function rMulti(q,box){var a=S.a[q.id];var cur=tmp[q.id]||(tmp[q.id]=[]);var wrap=el('div','opts');
+ q.o.forEach(function(txt,i){var b=el('button','opt',esc(txt));
+  if(a){b.disabled=true;var isC=q.c.indexOf(i)>-1,picked=a.v.indexOf(i)>-1;if(isC)b.className+=' right';else if(picked)b.className+=' wrong';}
+  else if(cur.indexOf(i)>-1)b.className+=' sel';
+  b.onclick=function(){var k=cur.indexOf(i);if(k>-1)cur.splice(k,1);else cur.push(i);render(true);};wrap.appendChild(b);});
+ box.appendChild(wrap);
+ if(!a){var chk=el('button','btn','Prüfen ('+cur.length+' von '+q.c.length+' gewählt)');chk.style.marginTop='10px';chk.disabled=cur.length!==q.c.length;
+  chk.onclick=function(){S.a[q.id]={v:cur.slice().sort()};delete tmp[q.id];save();render(true);};box.appendChild(chk);}
+ else{var ok=a.v.length===q.c.length&&a.v.every(function(x){return q.c.indexOf(x)>-1;});feedback(box,ok,ok?'Richtig.':'Nicht ganz.',q.why);}}
+function rOrder(q,box){var a=S.a[q.id];var n=q.items.length;var placed=tmp[q.id]||(tmp[q.id]=[]);
+ var wrap=el('div','ordwrap');var l=el('div'),r=el('div');l.appendChild(el('h4','','Ereignisse'));r.appendChild(el('h4','','Deine Reihenfolge'));
+ q.perm.forEach(function(idx){var used=a?true:placed.indexOf(idx)>-1;var b=el('button','chip'+(used?' used':''),esc(q.items[idx]));b.disabled=used;
+  b.onclick=function(){placed.push(idx);if(placed.length===n){S.a[q.id]={v:placed.slice()};delete tmp[q.id];save();}render(true);};l.appendChild(b);});
+ var show=a?a.v:placed;
+ for(var i=0;i<n;i++){var s=el('div','slot'+(show[i]!=null?' fill':''),show[i]!=null?'<span class="n">'+(i+1)+'</span><span>'+esc(q.items[show[i]])+'</span>':'<span class="n">'+(i+1)+'</span>');
+  if(a)s.className+=(show[i]===i?' good':' badr');
+  else if(show[i]!=null&&i===placed.length-1){(function(){s.title='Zum Entfernen antippen';s.onclick=function(){placed.pop();render(true);};})();}
+  r.appendChild(s);}
+ wrap.appendChild(l);wrap.appendChild(r);box.appendChild(wrap);
+ if(!a&&placed.length)box.appendChild(el('div','hint','Zum Zurücknehmen tippe den zuletzt gesetzten Eintrag an.'));
+ if(a){var ok=a.v.every(function(x,i){return x===i;});feedback(box,ok,ok?'Richtig.':'Nicht ganz.',q.why+(ok?'':' Richtige Reihenfolge: '+q.items.map(function(t,i){return (i+1)+'. '+t;}).join(' · ')));}}
+function rOpen(q,box){var a=S.a[q.id];var ta=el('textarea');ta.placeholder=q.ph||'';ta.value=a&&a.v?a.v:'';
+ if(q.pills){var p=el('div','pills');q.pills.forEach(function(t){var b=el('button','',esc(t.trim()+' …'));b.type='button';b.onclick=function(){ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+t;ta.focus();};p.appendChild(b);});box.appendChild(p);}
+ box.appendChild(ta);var b=el('button','btn gold','Festhalten');b.style.marginTop='8px';
+ b.onclick=function(){S.a[q.id]={v:ta.value};save();render(true);};box.appendChild(b);
+ if(a&&a.v&&a.v.trim())box.appendChild(el('div','hint','✓ Festgehalten.'));
+ if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
+function rCmp(q,box){var v1=S.a.s1v,v2=S.a.s4v;var o1=ST[0].qs[0].o,o2=ST[3].qs[0].o;
+ if(!v1||!v2){box.appendChild(el('div','hint','Wenn du Station 1 und dein Urteil festgehalten hast, siehst du hier beides nebeneinander.'));return;}
+ box.appendChild(el('h3','','Vorher und nachher'));
+ box.appendChild(el('div','cmp','<div><b>Deine Vermutung am Anfang</b>'+esc(o1[v1.v])+'</div><div><b>Dein Urteil jetzt</b>'+esc(o2[v2.v])+'</div>'));
+ box.appendChild(el('div','hint','Hat sich etwas verändert? Woran lag das?'));}
+
+var R={mc:rMc,choice:rChoice,match:rMatch,multi:rMulti,order:rOrder,open:rOpen,cmp:rCmp};
+
+function renderQ(q,idx,parent){var box=el('div','q'+(qIsAnswered(q)&&q.t!=='cmp'&&q.t!=='open'&&q.t!=='choice'?' done':''));
+ if(q.q)box.appendChild(el('div','qh',esc(q.q)));R[q.t](q,box);parent.appendChild(box);}
+
+function render(keep){var y=window.scrollY;renderTabs();var st=ST[S.cur],m=$('#main');m.innerHTML='';
+ m.appendChild(el('h2','',esc(st.title)));m.appendChild(el('p','place',esc(st.place)));
+ m.appendChild(el('div','box',st.intro));
+ if(st.srcs){var s=el('div');s.innerHTML=st.srcs.map(srcCard).join('');m.appendChild(s);}
+ (st.qs||[]).forEach(function(q,i){renderQ(q,i,m);});
+ (st.blocks||[]).forEach(function(b){m.appendChild(el('h3','',esc(b.h)));var s=el('div');s.innerHTML=b.srcs.map(srcCard).join('');m.appendChild(s);b.qs.forEach(function(q,i){renderQ(q,i,m);});});
+ var nb=el('div','nextbar');
+ if(S.cur>0){var p=el('button','btn ghost','‹ Zurück');p.onclick=function(){S.cur--;save();render();window.scrollTo(0,0);};nb.appendChild(p);}else nb.appendChild(el('span'));
+ if(S.cur<ST.length-1){var n=el('button','btn gold','Weiter zu Station '+(S.cur+2)+' ›');n.disabled=!stDone(st);n.onclick=function(){S.cur++;save();render();window.scrollTo(0,0);};nb.appendChild(n);}
+ else if(stDone(st))nb.appendChild(el('div','hint','Geschafft. Du hast alle Stationen bearbeitet.'));
+ m.appendChild(nb);
+ var wipe=el('div','wipe');m.appendChild(wipe);
+ (function showBtn(){wipe.innerHTML='';var d=el('button','btn ghost','🗑️ Daten dieser Station löschen');d.onclick=function(){wipe.innerHTML='';
+  var yb=el('button','btn','Ja, löschen');var nbt=el('button','btn ghost','Abbrechen');nbt.style.marginLeft='8px';
+  yb.onclick=function(){allQs(st).forEach(function(q){delete S.a[q.id];delete tmp[q.id];});save();render();};nbt.onclick=showBtn;
+  wipe.appendChild(el('span','','Alle Antworten dieser Station werden gelöscht. '));wipe.appendChild(yb);wipe.appendChild(nbt);};wipe.appendChild(d);})();
+ if(keep)window.scrollTo(0,y);}
+
+render();
+})();
+</script>
+<script src="../../../maskottchen/duo-app.js?v=20261129a"></script>
+</body>
+</html>
