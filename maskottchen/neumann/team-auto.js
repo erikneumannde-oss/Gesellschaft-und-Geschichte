@@ -6,7 +6,7 @@
     Alle Übersichtsseiten (Startseite, Bereichs-, Klassen- und Semesterseiten)   Herr Neumann und Lily gemeinsam
     In den Modulen: Klasse 7/8 Tinto und Rolli, Klasse 9 Lily, Klasse 10 Herr Neumann, Oberstufe Geschichte Herr Neumann (Q2 mit Lily), Oberstufe Politik Lily
 
-  Beim allerersten Besuch der Startseite stellen sich Herr Neumann und Lily vor. Danach kommen Tinto und Rolli, Erdi und Marko
+  Beim allerersten Besuch der Startseite stellen sich Herr Neumann und Lily vor. Danach kommen Tinto und Rolli, Erdi, Marko und Smarti
   kurz vorbei, stellen sich vor und verabschieden sich wieder. Die Vorstellung lässt sich auf jeder Seite über das Menü wiederholen.
   Gespeichert wird nur im Browser, ob die Vorstellung schon gezeigt wurde. Es wird nichts von externen Adressen geladen.
   Umsetzung: Erik Neumann mit Hilfe von Claude
@@ -15,7 +15,7 @@
   'use strict';
   var me = document.currentScript;
   if (!me || !me.src) return;
-  var V = '20261122e';
+  var V = '20261201a';
   var base = me.src.replace(/team-auto\.js.*$/, '');                       // …/maskottchen/neumann/
   var mBase = base.replace(/neumann\/$/, '');                               // …/maskottchen/
   var root = mBase.replace(/maskottchen\/$/, '');                           // Wurzel der Seite
@@ -102,6 +102,10 @@
       [0, 'Marko', 'Hi, ich bin Marko, der Markierstift! 🖍️'],
       [0, 'Marko', 'Ich wohne im Textmarkierer unter „Verschiedenes“. Dort markierst du mit mir die wichtigen Stellen in einem Text, Farbe für Farbe.'],
       [0, 'Marko', 'Bis zum nächsten Text. Tschüss!']] },
+    S: { figs: function () { return [window.Solo && Solo.figure('smarti', 'excited')]; }, w: [70], lines: [
+      [0, 'Smarti', 'Hallo, ich bin Smarti, das Smartphone! 📱'],
+      [0, 'Smarti', 'Ich wohne im Lernmodul „Digitale Medien“ in Klasse 7. Dort schauen wir uns gemeinsam an, wie Chats, Fotos und Apps im Alltag funktionieren.'],
+      [0, 'Smarti', 'Bis gleich im Modul. Tschüss!']] },
     N: { figs: function () { return [skinSvg('neumann', 'excited')]; }, w: [78], lines: [
       [0, 'Herr Neumann', 'Hallo, ich bin Herr Neumann! 👓 Ich bin Historiker und Chemiker und unterrichte euch in Geschichte und Politik.'],
       [0, 'Herr Neumann', 'Ich helfe dir in Klasse 10, in der Oberstufe in Geschichte und zusammen mit Lily auf den Übersichtsseiten. Bis bald!']] },
@@ -168,10 +172,11 @@
       if (L) steps.push(function (nx) { step(L, { m: 'proud', h: '<b>Guten Tag! Ich bin Lily.</b> Eine kleine Ausgabe von Lily Braun, nach der eure Schule heißt. Vor über hundert Jahren habe ich dafür gestritten, dass Frauen mitreden dürfen. Heute helfe ich dir, gute Argumente zu finden und dir deine eigene Meinung zu bilden.<br><br>' + AVATAR, btn: 'Wer sind Tinto und Rolli?' }, nx); });
       else if (CAST === 'L-solo') steps.push(function (nx) { if (window.Kolbi && Kolbi.open) Kolbi.open('<p class="kb-text"><b>Guten Tag! Ich bin Lily.</b> Eine kleine Ausgabe von Lily Braun, nach der eure Schule heißt. ' + AVATAR.replace(/<[^>]+>/g, '') + '</p>', 9000, 'proud'); setTimeout(nx, 11000); });
       else steps.push(function (nx) { guest('L', nx); });
-      steps.push(function (nx) { step(N || L, { m: 'happy', h: N ? 'Das zeigen sie dir am besten selbst. Zwei weitere Freunde kommen gleich mit. Sie laufen kurz vorbei.' : 'Das zeigen sie dir am besten selbst. Zwei weitere Freunde kommen gleich mit. Sie laufen kurz vorbei.', btn: 'Gern!' }, nx); });
+      steps.push(function (nx) { step(N || L, { m: 'happy', h: N ? 'Das zeigen sie dir am besten selbst. Weitere Freunde kommen gleich mit. Sie laufen kurz vorbei.' : 'Das zeigen sie dir am besten selbst. Weitere Freunde kommen gleich mit. Sie laufen kurz vorbei.', btn: 'Gern!' }, nx); });
       if (!window.__teamIntroOnly) steps.push(function (nx) { guest('TR', nx); });
       steps.push(function (nx) { guest('E', nx); });
       steps.push(function (nx) { guest('M', nx); });
+      steps.push(function (nx) { guest('S', nx); });
       if (CAST === 'L-solo') steps.push(function (nx) { if (window.Kolbi && Kolbi.open) Kolbi.open('<p class="kb-text">' + ROLES + '<br><br>Viel Spaß beim Entdecken!</p>', 14000, 'happy'); mark(); nx(); });
       else if (window.__teamIntroOnly) steps.push(function (nx) { if (window.Duo && Duo.say) Duo.say(ROLES.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') + ' Viel Spaß beim Entdecken!', 'happy', 'T'); nx(); });
       else steps.push(function (nx) { step(L || N, { m: 'interested', h: ROLES, btn: 'Alles klar!' }, nx); });

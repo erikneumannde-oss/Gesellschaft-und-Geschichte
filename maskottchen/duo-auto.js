@@ -16,7 +16,7 @@
 
   // Auf allen Übersichtsseiten sind Herr Neumann und Lily die Assistenten (neumann/team-auto.js).
   // Tinto und Rolli helfen nur in den Modulen von Klasse 7 und 8.
-  var t = document.createElement('script'); t.src = base + 'neumann/team-auto.js?v=20261122e'; (document.head || document.documentElement).appendChild(t);
+  var t = document.createElement('script'); t.src = base + 'neumann/team-auto.js?v=20261201a'; (document.head || document.documentElement).appendChild(t);
   return;
 
   function run() {
@@ -45,7 +45,7 @@
     function team() {
       window.__teamIntroOnly = true;
       if (window.TeamIntro) return window.TeamIntro.start();
-      var t = document.createElement('script'); t.src = base + 'neumann/team-auto.js?v=20261122e'; t.onload = function () { if (window.TeamIntro) window.TeamIntro.start(); }; document.head.appendChild(t);
+      var t = document.createElement('script'); t.src = base + 'neumann/team-auto.js?v=20261201a'; t.onload = function () { if (window.TeamIntro) window.TeamIntro.start(); }; document.head.appendChild(t);
     }
     Duo.init({ id: 'site', offsetBottom: 56, tapHelp: function () { return help; }, comments: comments, extraOpts: [{ label: 'Unser Team vorstellen', fn: team }] });
 

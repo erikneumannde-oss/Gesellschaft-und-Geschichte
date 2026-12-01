@@ -1,8 +1,8 @@
 /*
   Solo: eine einzelne, lebendige Figur für Module, in denen ein eigenes Maskottchen wohnt
-  (Marko, der Markierstift, und Erdi, die Erde). Sie übernehmen dort die Rolle von Tinto und Rolli.
+  (Marko, der Markierstift, Erdi, die Erde, und Smarti, das Smartphone). Sie übernehmen dort die Rolle von Tinto und Rolli.
   Einbinden:  <script src=".../maskottchen/solo.js"></script>, danach
-  Solo.init({ skin:'marko'|'erdi', help:()=>({text,tip}), onTap:fn, comments:[...], color:()=>'#ffd54a', offsetBottom:16 })
+  Solo.init({ skin:'marko'|'erdi'|'smarti', help:()=>({text,tip}), onTap:fn, comments:[...], color:()=>'#ffd54a', offsetBottom:16 })
   API: say(text, mood, ms), react(mood, text), mood(m, ms), tell(text, mood)
   Keine Daten werden übertragen. Animationen laufen immer.
 */
@@ -68,6 +68,27 @@
           face(m, { xl: 50, xr: 70, ey: 79, r: 5.3, cx: 60, my: 93, mw: 11, c: INK, lw: 3.5, w2: 22 }) + '</g></svg>';
       }
     },
+    smarti: {
+      name: 'Smarti', emoji: '📱', color: '#4b3bb5', w: 68, h: 91, aria: 'Smarti, das Smartphone',
+      svg: function (m) {
+        var up = (m === 'excited' || m === 'giggle' || m === 'love' || m === 'surprised');
+        var arms = up
+          ? '<path d="M34 92 Q18 80 14 60" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="58" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M86 92 Q102 80 106 60" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="106" cy="58" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/>'
+          : (m === 'thinking' ? '<path d="M34 96 Q20 102 16 114" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="116" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M86 100 Q92 112 78 108" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="106" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/>'
+          : '<path d="M34 96 Q20 102 16 114" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="116" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M86 96 Q100 102 104 114" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="116" r="6" fill="#fff" stroke="' + INK + '" stroke-width="3"/>');
+        return '<svg viewBox="0 0 120 160" aria-hidden="true" overflow="visible"><defs><linearGradient id="smg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient></defs>' +
+          '<g class="so-feet"><ellipse cx="50" cy="156" rx="9" ry="4" fill="' + INK + '"/><ellipse cx="70" cy="156" rx="9" ry="4" fill="' + INK + '"/></g><g transform="rotate(-3 60 80)">' +
+          '<path d="M52 136 L50 152 M68 136 L70 152" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<rect x="32" y="22" width="56" height="114" rx="12" fill="#4b3bb5" stroke="' + INK + '" stroke-width="3"/>' +
+          '<rect x="37" y="32" width="46" height="94" rx="6" fill="url(#smg)"/>' +
+          '<rect x="52" y="26" width="16" height="3.5" rx="1.7" fill="#b9b3e6"/>' +
+          '<path d="M43 38 q4 -4 8 0 M45.5 40.5 q1.5 -1.5 3 0" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><rect x="68" y="36" width="10" height="5" rx="1.5" fill="none" stroke="' + INK + '" stroke-width="1.4" opacity=".55"/>' +
+          arms +
+          '<circle cx="42" cy="90" r="5" fill="#ff9aa8" opacity=".6"/><circle cx="78" cy="90" r="5" fill="#ff9aa8" opacity=".6"/>' +
+          face(m, { xl: 50, xr: 70, ey: 76, r: 5.3, cx: 60, my: 92, mw: 11, c: INK, lw: 3.5, w2: 22 }) +
+          '<rect x="52" y="115" width="16" height="3" rx="1.5" fill="' + INK + '" opacity=".35"/></g></svg>';
+      }
+    },
     erdi: {
       name: 'Erdi', emoji: '🌍', color: '#1f7a3d', w: 82, h: 90, aria: 'Erdi, die lächelnde Erde',
       svg: function (m) {
@@ -90,8 +111,8 @@
   var NICE = ['Du machst das gut!', 'Schön, dass du dir Zeit nimmst.', 'Ich bin gern bei dir. 💙', 'Weiter so, Schritt für Schritt.', 'Du kannst stolz auf dich sein.'];
   var BORED = ['Hallo? Ist da noch jemand? Ich langweile mich ein bisschen …', 'Wenn du Hilfe brauchst, tippe mich einfach an.', '*gähn* … ich bin noch da, falls du mich brauchst.'];
   var WAKE = ['Oh, du bist wieder da! Ich habe nur kurz die Augen zugemacht.', 'Hoppla, eingenickt! Weiter geht es.'];
-  var TICKLE = { marko: ['Hihi, das kitzelt an der Spitze!', 'Nicht kitzeln, sonst male ich Striche daneben!'], erdi: ['Hihi, das kitzelt! Ich bin ganz kitzlig am Äquator.', 'Stopp, sonst gerät meine Umlaufbahn durcheinander!'] };
-  var DIZZY = { marko: ['Uff, mir wird ganz schwindelig. Ich bin doch kein Kreisel!'], erdi: ['Oh weh, so schnell dreh ich mich sonst nur in 24 Stunden!'] };
+  var TICKLE = { marko: ['Hihi, das kitzelt an der Spitze!', 'Nicht kitzeln, sonst male ich Striche daneben!'], smarti: ['Hihi, das kitzelt auf dem Display! Aber bitte nicht wischen.', 'Stopp, dein Finger hinterlässt Spuren auf meinem Bildschirm!'], erdi: ['Hihi, das kitzelt! Ich bin ganz kitzlig am Äquator.', 'Stopp, sonst gerät meine Umlaufbahn durcheinander!'] };
+  var DIZZY = { smarti: ['Uff, bei so viel Geschüttel dreht sich mein Bildschirm gleich von selbst um!'], marko: ['Uff, mir wird ganz schwindelig. Ich bin doch kein Kreisel!'], erdi: ['Oh weh, so schnell dreh ich mich sonst nur in 24 Stunden!'] };
   var BREAK = ['Du lernst schon eine ganze Weile. Trink einen Schluck Wasser und streck dich kurz! 💧', 'Kleine Pause gefällig? Danach geht es mit frischem Kopf weiter.'];
 
   // ---------------------------------------------------------------- Aufbau

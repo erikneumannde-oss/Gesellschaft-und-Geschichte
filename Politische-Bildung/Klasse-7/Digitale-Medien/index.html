@@ -228,6 +228,33 @@ function render(keep){var y=window.scrollY;renderTabs();var st=ST[S.cur],m=$('#m
 render();
 })();
 </script>
-<script src="../../../maskottchen/duo-app.js"></script>
+<script src="../../../maskottchen/woerterbuch.js?v=20261201a"></script>
+<script src="../../../maskottchen/glossare/allgemein.js?v=20261201a"></script>
+<script src="../../../maskottchen/glossare/Digitale-Medien.js?v=20261201a"></script>
+<script src="../../../maskottchen/solo.js?v=20261201a"></script>
+<script>
+/* Smarti, das Smartphone, begleitet dich frei beweglich durch das Modul */
+(function(){
+  if(!window.Solo)return;
+  var help={text:'Hier geht es um Handy, Chats und Fotos im Netz. Du schätzt, ordnest zu und entscheidest, was in einer Situation passt.',tip:'Überlege bei den Szenen, wie eine Nachricht bei der anderen Person ankommen könnte. Bei der Schätzung gibt es keine Strafe, sie zeigt dir nur, wie nah du lagst.'};
+  Solo.init({skin:'smarti',id:'smarti',offsetBottom:16,help:function(){return help;},comments:[
+    'Ich habe keine Hände zum Tippen, aber du hältst mich ganz schön oft in deinen. 😄',
+    'In einer Textnachricht fehlen Stimme und Gesicht. Ich kann dir höchstens ein Emoji anbieten.',
+    'Bevor du ein Foto von jemandem weiterleitest: Hat die Person zugestimmt?',
+    'Auf meinem Bildschirm läuft ein Feed. Wer bestimmt eigentlich, was darin als Nächstes kommt?'
+  ]});
+  setTimeout(function(){Solo.say(help.text,'interested',9000);},1800);
+  var seen={},lastR=0,nb=0,tm=null;
+  function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+  var TIPS=['Lies die Erklärung unter deiner Antwort in Ruhe durch. Sie sagt, woran man es erkennt.','Bei Chats fehlen Stimme und Gesicht. Frag dich, wie eine Nachricht auch ganz anders gemeint sein könnte.','Fang mit der Zuordnung an, bei der du dir sicher bist. Dann bleiben weniger übrig.'];
+  function scan(){tm=null;var ok=0,bad=0;
+    [].forEach.call(document.querySelectorAll('#main .q'),function(q){var f=q.querySelector('.fb.ok,.fb.bad');if(!f)return;var h=q.querySelector('.qh'),sig=(h?h.textContent:'')+'|'+f.className;if(seen[sig])return;seen[sig]=1;if(f.classList.contains('ok'))ok++;else bad++;});
+    if(!ok&&!bad)return;var now=Date.now();if(now-lastR<2500)return;lastR=now;
+    if(!bad){nb=0;Solo.tell(ok>1?'Alle '+ok+' stimmen. Stark gemacht!':rnd(['Richtig! Das hast du super gelöst. 🎉','Stimmt, richtig gemacht!','Genau so ist es! Stark.']),'excited');return;}
+    Solo.tell(rnd(['Das stimmt noch nicht ganz. Kein Problem, die Erklärung hilft dir weiter.','Nicht ganz, aber das kriegst du hin.','Hm, so noch nicht. Fehler gehören zum Lernen dazu.'])+' '+TIPS[nb%TIPS.length],'oops',9000);nb++;}
+  new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(scan,300);}).observe(document.getElementById('main'),{subtree:true,childList:true});
+  var clicks=0;document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#so-root'))return;if(++clicks%40===0)Solo.react('love','Du bist richtig fleißig. Das läuft gut!');},true);
+})();
+</script>
 </body>
 </html>
