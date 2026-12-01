@@ -87,6 +87,11 @@
       text: 'Hier geht es um dein Handy, um Chats und um Fotos im Netz. Du schätzt, ordnest zu und entscheidest, was in einer Situation passt.',
       tip: 'Überlege bei den Szenen: Wie könnte die Nachricht bei der anderen Person ankommen? Bei der Schätzung gibt es keine Strafe, sie zeigt dir nur, wie nah du lagst.'
     },
+    'Rechtsstaat': {
+      topic: 'rechtsstaat',
+      text: 'Hier erarbeitest du, woran man einen Rechtsstaat erkennt. Du beurteilst Fälle, liest Artikel aus dem Grundgesetz und schlüpfst in die Rolle einer Richterin.',
+      tip: 'Lies bei jedem Fall genau, wer etwas tut und worauf sich das stützt: auf ein Gesetz, auf eine Laune oder auf eine Anweisung von oben?'
+    },
     'Kinderrechte': {
       topic: 'kinderrechte',
       text: 'Hier bekommst du 16 Alltagssituationen. Du entscheidest jeweils, ob sie erlaubt sind oder gegen Kinderrechte verstoßen.',
@@ -130,6 +135,7 @@
     dimensionen: ['Das Wort Politik kommt vom griechischen „polis“, dem Stadtstaat.', 'Inhalt, Form, Prozess: Drei Brillen, durch die man dieselbe Politik anschauen kann.', 'Politik findet nicht nur im Bundestag statt, auch im Klassenrat.'],
     karikatur: ['„Karikatur“ kommt vom italienischen „caricare“: überladen oder übertreiben.', 'Eine gute Karikatur erkennt man oft an dem, was bewusst übertrieben ist.', 'Erst genau hinsehen, dann deuten. Sonst sieht man nur, was man schon erwartet.'],
     digital: ['Fast alle Jugendlichen in Deutschland haben ein eigenes Smartphone.', 'In einer Textnachricht kann man weder Stimme noch Gesicht erkennen. Deshalb gibt es oft Missverständnisse.', 'Ein Foto von einer Person darf man nicht einfach weiterschicken.'],
+    rechtsstaat: ['Das Grundgesetz wurde 1949 beschlossen. Es steht über allen anderen Gesetzen in Deutschland.', 'Auch Politiker und Behörden müssen sich an Gesetze halten. Sonst können Gerichte eingreifen.', 'Richterinnen und Richter dürfen nicht abgesetzt werden, nur weil ihr Urteil jemandem nicht gefällt.'],
     kinderrechte: ['Die UN-Kinderrechtskonvention wurde 1989 beschlossen. Sie gilt für alle unter 18.', 'Kinderrechte gelten überall auf der Welt, auch für dich.', 'Schutz, Förderung, Beteiligung: Daran kann man viele Kinderrechte erkennen.'],
     klima: ['Wetter ist das, was heute draußen passiert. Klima ist der Durchschnitt über viele Jahre.', 'Kleine Änderungen bei der Temperatur können große Wirkung haben, vor allem über lange Zeit.', 'Der CO₂-Regler zeigt, wie eng Ursache und Wirkung zusammenhängen.'],
     lieferkette: ['In einem Smartphone stecken Rohstoffe aus vielen Teilen der Welt.', 'Ein Smartphone ist schon gereist, bevor es bei dir ankommt.', 'Lieferketten sind lang, und genau darum ist es schwer, sie im Blick zu behalten.'],
@@ -165,6 +171,9 @@
     ],
     'Digitale-Medien': [
       { sel: '.fb', tips: ['Lies die Erklärung unter deiner Antwort in Ruhe durch. Sie sagt, woran man es erkennt.', 'Bei Chats fehlen Stimme und Gesicht. Frag dich, wie eine Nachricht auch ganz anders gemeint sein könnte.'] }
+    ],
+    'Rechtsstaat': [
+      { sel: '.fb', tips: ['Lies die Erklärung unter deiner Antwort. Sie nennt den Artikel im Grundgesetz, der dahintersteht.', 'Frag dich: Wer hat hier Macht, und wer kontrolliert diese Macht?', 'Im Rechtsstaat gilt: Auch der Staat muss sich an Gesetze halten.'] }
     ],
     'Kinderrechte': [
       { sel: '#feedback-title', tips: ['Es geht nur darum, ob das Handeln gesetzlich erlaubt ist, nicht darum, ob du es fair findest.', 'Eltern und Lehrkräfte haben einen Erziehungs- und Schutzauftrag. Aber auch dort gibt es Grenzen.', 'Überlege: Geht es um Schutz, um Förderung oder um Beteiligung? Die Rückmeldung nach deiner Entscheidung erklärt dir den Grund.'] }
