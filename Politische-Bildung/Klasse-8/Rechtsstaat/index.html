@@ -85,6 +85,52 @@ details.srcs{margin:10px 0}details.srcs summary{cursor:pointer;font-weight:700;c
 .mk{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
 .mk b{color:var(--pur)}.mk small{color:#546179;display:block}
 .own{background:#f1f7ff;border-left:5px solid var(--pur2);border-radius:8px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}
+.prog{display:flex;gap:6px;margin:4px 0 8px}.prog i{flex:1;height:8px;border-radius:4px;background:#dfe4f6}.prog i.on{background:var(--pur2)}.prog i.ok{background:#4cae78}.prog i.no{background:#dc8e87}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 16px;font-size:1.05rem;min-height:96px;box-shadow:0 6px 0 rgba(0,0,0,.07);margin:6px 0 14px}
+.opt.right,.stampbtn.right{border-color:#4cae78;background:#e9f7ef}.opt.wrong,.stampbtn.wrong{border-color:#dc8e87;background:#fff1f0}
+.stampopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stampbtn{border:3px solid #a13a35;color:#a13a35;border-radius:10px;background:#fff;font:inherit;font-weight:800;font-size:.84rem;padding:10px 6px;cursor:pointer;transform:rotate(-1.5deg);min-height:52px}
+.stampbtn:nth-child(even){transform:rotate(1.2deg)}.stampbtn:disabled{cursor:default}.stampbtn.right{color:#1f7a48;border-color:#1f7a48}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bin{border:3px dashed #b9c0e4;border-radius:14px;padding:8px;min-height:84px;background:#fafbff}
+.bin.target{border-color:var(--pur2);background:#eef2ff;cursor:pointer}
+.bin h4{margin:0 0 6px;font-size:.9rem;color:var(--pur)}
+.pool{display:grid;gap:6px;margin:8px 0}
+.bchip{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;margin:0 0 6px;cursor:pointer;color:var(--ink);min-height:40px}
+.bchip.sel{border-color:var(--pur2);background:#ebe8ff;box-shadow:0 0 0 3px rgba(106,87,214,.25)}
+.bchip.good{border-color:#4cae78;background:#e9f7ef;cursor:default}.bchip.badr{border-color:#dc8e87;background:#fff1f0;cursor:default}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:480px){.mem{grid-template-columns:repeat(2,1fr)}}
+.mcard{min-height:86px;border:2px solid #8f9bd6;border-radius:12px;background:linear-gradient(135deg,var(--pur2),var(--pur));color:#fff;font:inherit;font-size:1.7rem;cursor:pointer;padding:6px}
+.mcard.up{background:#fff;color:var(--ink);font-size:.8rem;text-align:left;line-height:1.3;border-color:var(--pur2)}
+.mcard.found{background:#e9f7ef;border-color:#4cae78;cursor:default}
+.bars{margin:8px 0}.br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.br .l{flex:0 0 92px}.br .b{flex:1;background:#e6e9f8;border-radius:6px;height:20px;overflow:hidden}.br .b i{display:block;height:100%;background:var(--pur2);border-radius:6px;animation:grow 1s ease-out}.br .v{flex:0 0 46px;text-align:right;font-weight:700}
+@keyframes grow{from{width:0}}
+.gav{display:flex;gap:6px;font-size:1.5rem;margin:6px 0 10px}.gav span{opacity:.22}.gav span.on{opacity:1}
+.call{background:#1d2433;color:#fff;border-radius:16px;padding:10px 14px;margin:6px 0 10px}.call b{color:#f5b82e}
+.post{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.post .tp{font-size:1.6rem}.post small{display:block;color:#546179}.post .heart{margin-left:auto;border:none;background:none;font-size:1.7rem;cursor:pointer;min-width:46px;min-height:46px}
+.post.liked{background:#fff5f7;border-color:#f0a3b4}.post.flash{animation:fl .8s}@keyframes fl{from{background:#fff1c9;transform:translateX(8px)}to{transform:none}}
+.feedh{font-weight:700;color:var(--pur);margin:4px 0}
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chipbar button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:44px}.chipbar button.on{border-color:var(--pur2);background:#ebe8ff;font-weight:700}
+.paper{background:#fffdf6;border:2px solid #d9d2b8;border-radius:10px;padding:12px 14px;font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+.ptitle{font-weight:800;border-bottom:2px solid #1d2433;margin-bottom:8px;letter-spacing:.04em;font-size:.95rem}
+.paper p{margin:0 0 8px}
+.hs{cursor:pointer;border-radius:4px;padding:1px 2px;border-bottom:2px dotted #b9a860}
+.hs.sel{background:#ffe48a}.hs.hit{background:#c9ecd6;border-bottom-color:#4cae78}.hs.miss{outline:2px dashed #e0a100;background:#fff7de}.hs.wr{background:#f9d3cf;border-bottom-color:#dc8e87}
+.gaptext{line-height:2.4;margin:4px 0 8px}
+.gp{font:inherit;min-width:96px;border:2px dashed #8f9bd6;border-radius:8px;background:#fff;padding:1px 8px;margin:0 3px;cursor:pointer;color:var(--ink)}
+.gp.f{border-style:solid;background:#ebe8ff;font-weight:700}.gp.cur{box-shadow:0 0 0 3px rgba(100,100,220,.3)}
+.gp.good{background:#e9f7ef;border:2px solid #4cae78}.gp.badr{background:#fff1f0;border:2px solid #dc8e87}
+.wbank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.wb{font:inherit;border:2px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;cursor:pointer;color:var(--ink);min-height:40px}
+.wb:disabled{opacity:.3;cursor:default}
+.lkrow{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-weight:700}
+.lk{font:inherit;font-size:1.1rem;padding:9px 10px;border:2px solid #b9c0e4;border-radius:10px;width:130px;min-height:44px}
+.chk{display:flex;align-items:flex-start;gap:8px;margin:7px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.cmptabs{display:flex;gap:6px;margin-bottom:8px}
+.cmptab{flex:1;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;color:var(--ink);min-height:48px}
+.cmptab.act{border-color:var(--pur2);background:#ebe8ff}
+.cmpstep{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0}
 </style>
 </head>
 <body>
@@ -119,56 +165,83 @@ var MK=['Gewaltenteilung','Bindung an Gesetz und Recht','Grundrechte binden den 
 
 var ST=[
 {id:'s1',tab:'1 Willkür',title:'Kann das so sein?',place:'Station 1 · Einstieg',
- intro:'<p>Stell dir sechs Situationen aus verschiedenen Staaten vor. Die Namen sind erfunden. Entscheide jeweils, ob du das in einem Staat in Ordnung findest.</p>',
+ intro:'<p>Eine Zeitung aus dem erfundenen Königreich Kalimar berichtet über die Woche. Lies genau und achte darauf, was dir in einem Staat nicht in Ordnung vorkommt.</p>',
  qs:[
-  {id:'s1a',t:'yn',q:'König Kalimar lässt den Bäcker Jan einsperren, weil ihm dessen Brot nicht schmeckt. Ein Gericht war nicht beteiligt.',c:1,why:'Jan wird nach der Laune des Königs bestraft. Kein Gesetz, kein Gericht, keine Verteidigung. Das nennt man Willkür.'},
-  {id:'s1b',t:'yn',q:'Eine Richterin spricht einen Angeklagten frei, weil das Gesetz für seine Tat keine Strafe vorsieht. Sie findet ihn trotzdem unsympathisch.',c:0,why:'Das ist in Ordnung. Sie entscheidet nach dem Gesetz und nicht nach Sympathie.'},
-  {id:'s1c',t:'yn',q:'Ein neues Gesetz bestraft Dinge, die gestern noch erlaubt waren. Es soll auch für gestern gelten.',c:1,why:'Niemand kann sich nach Regeln richten, die es noch nicht gab. Wer heute etwas Erlaubtes tut, müsste sonst befürchten, dass es morgen verboten wird.'},
-  {id:'s1d',t:'yn',q:'Der Minister ruft eine Richterin an und sagt ihr, wie sie im Prozess urteilen soll.',c:1,why:'Dann entscheidet nicht mehr das Gericht, sondern die Regierung. Ein Prozess wäre nur noch Schein.'},
-  {id:'s1e',t:'yn',q:'Ein Gericht verurteilt den Bürgermeister zu einer Geldstrafe, weil er gegen ein Gesetz verstoßen hat.',c:0,why:'Das ist in Ordnung. Auch wer ein Amt hat, muss sich an Gesetze halten.'},
-  {id:'s1f',t:'yn',q:'Das Rathaus verweigert Mira eine Genehmigung. Sie hat keine Möglichkeit, dagegen zu klagen.',c:1,why:'Wer sich ungerecht behandelt fühlt, muss die Entscheidung überprüfen lassen können. Sonst entscheidet das Rathaus allein über sich selbst.'},
+  {id:'s1h',t:'hunt',q:'Lies die Zeitungsseite. Markiere alle Stellen, die du in einem Staat nicht in Ordnung findest.',title:'KALIMAR-KURIER · DIE MELDUNGEN DER WOCHE',hint:'Tippe auf Textstellen, um sie zu markieren. Ein zweiter Tipp nimmt die Markierung zurück. Die Namen sind erfunden.',
+   paras:[
+    [['Ein Gericht verurteilte den Bürgermeister zu einer Geldstrafe, weil er gegen ein Gesetz verstoßen hat.',0,'Das ist in Ordnung. Auch wer ein Amt hat, muss sich an Gesetze halten.'],'Im Nachbarort bleibt es ruhig.'],
+    [['König Kalimar lässt den Bäcker Jan einsperren, weil ihm dessen Brot nicht schmeckt. Ein Gericht war nicht beteiligt.',1,'Jan wird nach der Laune des Königs bestraft. Kein Gesetz, kein Gericht, keine Verteidigung. Das nennt man Willkür.'],'Die Bäckerei bleibt vorerst geschlossen.'],
+    [['Der Minister ruft eine Richterin an und sagt ihr, wie sie im Prozess urteilen soll.',1,'Dann entscheidet nicht mehr das Gericht, sondern die Regierung. Ein Prozess wäre nur noch Schein.']],
+    [['Eine Richterin spricht einen Angeklagten frei, weil das Gesetz für seine Tat keine Strafe vorsieht. Sie findet ihn trotzdem unsympathisch.',0,'Das ist in Ordnung. Sie entscheidet nach dem Gesetz und nicht nach Sympathie.']],
+    [['Ein neues Gesetz bestraft Dinge, die gestern noch erlaubt waren. Es soll auch für gestern gelten.',1,'Niemand kann sich nach Regeln richten, die es noch nicht gab. Wer heute etwas Erlaubtes tut, müsste sonst befürchten, dass es morgen verboten wird.'],'Das Wetter bleibt wechselhaft.'],
+    [['Das Rathaus verweigert Mira eine Genehmigung. Sie hat keine Möglichkeit, dagegen zu klagen.',1,'Wer sich ungerecht behandelt fühlt, muss die Entscheidung überprüfen lassen können. Sonst entscheidet das Rathaus allein über sich selbst.']]
+   ],
+   why:'Hier steht, woran man erkennt, dass ein Staat nicht nach klaren Regeln arbeitet.'},
   {id:'s1o',t:'open',q:'Du darfst die Regeln für ein neues Land aufstellen. Welche Regeln braucht ein Staat, damit solche Fälle nicht vorkommen? Schreibe 2 bis 3 Regeln auf.',ph:'Regel 1: …',note:'Dein Text bleibt auf diesem Gerät. Am Ende der Einheit siehst du ihn noch einmal.'}
  ]},
 {id:'s2',tab:'2 Aufgaben',title:'Wer macht was im Staat?',place:'Station 2 · Aufgaben verteilen',
  intro:'<p>Im Grundgesetz steht, wer die Macht im Staat ausübt. Lies die Stelle, bevor du die Aufgaben verteilst.</p>'+GG.a20_2+GGNOTE,
  qs:[
-  {id:'s2m',t:'match',q:'Welches Organ übernimmt welche Aufgabe?',opts:['Parlament','Regierung und Verwaltung','Gerichte'],
-   rows:[['Beschließt ein neues Jugendschutzgesetz.',0],['Stellt dir deinen Personalausweis aus.',1],['Entscheidet, ob ein Bußgeld rechtmäßig war.',2],['Beschließt, wie viel Geld der Staat ausgeben darf.',0],['Kontrolliert mit der Polizei den Straßenverkehr.',1],['Verurteilt eine Person, die gegen ein Strafgesetz verstoßen hat.',2],['Ändert ein bestehendes Gesetz.',0],['Setzt ein beschlossenes Gesetz im Alltag um.',1]],
-   why:'Das Parlament macht die Gesetze (Legislative). Regierung und Verwaltung führen sie aus (Exekutive). Die Gerichte sprechen Recht (Judikative). Zusammen nennt man das Gewaltenteilung.'},
-  {id:'s2o',t:'order',q:'Lale ist mit einer Entscheidung der Stadt nicht einverstanden. Bringe den Weg in die richtige Reihenfolge.',items:['Das Parlament beschließt ein Gesetz.','Eine Behörde wendet das Gesetz auf Lales Fall an.','Lale hält die Entscheidung für falsch und klagt.','Ein Gericht prüft die Entscheidung der Behörde.'],perm:[2,0,3,1],
+  {id:'s2v',t:'compare',q:'Probiere beide Varianten aus und beobachte, was mit Bäcker Jan passiert.',
+   modes:[
+    {name:'Ein Herrscher entscheidet alles',start:'Der Herrscher von Kalimar hat keinen Rat und keine Gerichte neben sich. Er mag Jans Brot nicht.',icons:['📜','👮','⚖️','🔒'],
+     steps:['Der Herrscher erlässt ein Gesetz: „Wer schlechtes Brot backt, kommt ins Gefängnis.“ Niemand muss zustimmen.','Seine Leute nehmen Jan sofort fest. Der Herrscher hat es ihnen befohlen.','Der Herrscher urteilt selbst: Jan bleibt ein Jahr im Gefängnis.','Jan hat nirgends die Möglichkeit, sich zu beschweren. Niemand kontrolliert den Herrscher.']},
+    {name:'Drei Organe teilen sich die Macht',start:'In Brotheim gibt es ein Parlament, eine Verwaltung mit Polizei und unabhängige Gerichte. Der Bürgermeister mag Jans Brot nicht.',icons:['📜','👮','⚖️','🔓'],
+     steps:['Der Bürgermeister will ein Gesetz gegen schlechtes Brot. Das Parlament lehnt ab, weil es dafür keinen guten Grund gibt.','Die Polizei kann Jan nicht festnehmen, denn ohne Gesetz hat sie dafür keine Grundlage.','Der Bürgermeister versucht es trotzdem. Jan klagt, und ein unabhängiges Gericht prüft den Fall.','Das Gericht stellt fest: Kein Gesetz verbietet schlechtes Brot. Jan ist frei.']}
+   ]},
+  {id:'s2w',t:'selfcheck',after:'s2v',q:'Vergleiche die beiden Varianten. Was ist für Jan anders, und woran liegt das?',ph:'Meine Erklärung: …',
+   model:'In der ersten Variante macht, führt aus und urteilt dieselbe Person. Deshalb kann niemand sie stoppen. In der zweiten Variante sind die Aufgaben verteilt. Parlament, Verwaltung und Gerichte kontrollieren sich gegenseitig, und Jan ist geschützt.',
+   crit:['Ich habe geschrieben, dass in der ersten Variante eine Person alles allein macht','Ich habe geschrieben, dass sich die Organe in der zweiten Variante gegenseitig kontrollieren'],
+   why:'Wer Gesetze macht, ausführt und darüber urteilt, hätte unbegrenzte Macht. Die Aufteilung verhindert das. Man nennt sie Gewaltenteilung (Art. 20 Abs. 2).'},
+  {id:'s2g',t:'gap',after:'s2w',q:'Setze die passenden Wörter ein.',
+   parts:['Im Staat gibt es drei Aufgaben. Das ',0,' beschließt die Gesetze. Die Regierung und die ',1,' setzen sie im Alltag um. Bei Streit entscheiden die ',2,'. Diese Verteilung der Macht heißt ',3,'.'],
+   words:['Gerichte','Gewaltenteilung','Parlament','Volksabstimmung','Verwaltung','Schulen'],ans:[2,4,0,1],
+   why:'Das Parlament macht die Gesetze (Legislative). Regierung und Verwaltung führen sie aus (Exekutive). Die Gerichte sprechen Recht (Judikative).'},
+  {id:'s2o',t:'order',after:'s2g',q:'Lale ist mit einer Entscheidung der Stadt nicht einverstanden. Bringe den Weg in die richtige Reihenfolge.',items:['Das Parlament beschließt ein Gesetz.','Eine Behörde wendet das Gesetz auf Lales Fall an.','Lale hält die Entscheidung für falsch und klagt.','Ein Gericht prüft die Entscheidung der Behörde.'],perm:[2,0,3,1],
    why:'Erst entsteht das Gesetz, dann wird es angewendet. Wer damit nicht einverstanden ist, kann klagen, und ein Gericht prüft nach.'},
-  {id:'s2c',t:'mc',q:'Warum werden diese Aufgaben auf verschiedene Organe verteilt?',o:['Weil ein einzelner Mensch unmöglich alle Gesetze lesen und alle Fälle bearbeiten kann','Damit Entscheidungen möglichst lange dauern und im Staat nichts mehr verändert wird','Damit die Gewalten sich selbst wählen können und das Volk keine Wahlen mehr braucht','Damit niemand allein alle Macht hat und die Gewalten sich gegenseitig kontrollieren'],c:3,
-   why:'Wer Gesetze macht, ausführt und darüber urteilt, hätte unbegrenzte Macht. Die Aufteilung verhindert das, weil jedes Organ die anderen kontrollieren kann.'}
  ]},
 {id:'s3',tab:'3 Grundgesetz',title:'Was sagt das Grundgesetz?',place:'Station 3 · Quellen lesen',
- intro:'<p>Das Grundgesetz ist die Verfassung der Bundesrepublik Deutschland. Hier stehen die Regeln, an die sich der Staat halten muss. Lies die Artikel und beantworte die Fragen.</p><details class="srcs" open><summary>Die Artikel im Wortlaut</summary>'+GG.a20_3+GG.a97+GG.a101+GG.a19+GG.a103_1+GG.a103_2+GG.a1_3+GG.a20_2+GGNOTE+'</details>',
+ intro:'<p>Das Grundgesetz ist die Verfassung der Bundesrepublik Deutschland. Hier stehen die Regeln, an die sich der Staat halten muss. Lies die Artikel, suche dann Stellen heraus und spiele Memory.</p><details class="srcs" open><summary>Die Artikel im Wortlaut</summary>'+GG.a20_3+GG.a97+GG.a101+GG.a19+GG.a103_1+GG.a103_2+GG.a1_3+GG.a20_2+GGNOTE+'</details>',
  qs:[
-  {id:'s3a',t:'mc',q:'Wer muss sich nach Art. 20 Abs. 3 an Gesetz und Recht halten?',o:['Nur die Bürgerinnen und Bürger, der Staat steht über den Gesetzen','Nur die Gerichte, weil sie über die Gesetze entscheiden müssen','Auch Regierung, Verwaltung und Gerichte, nicht nur die Bürger','Nur das Parlament, weil es die Gesetze selbst gemacht hat'],c:2,
-   why:'Nicht nur die Bürger, sondern auch der Staat ist gebunden. Das Parlament muss sich an die Verfassung halten, Verwaltung und Gerichte an Gesetz und Recht.'},
-  {id:'s3b',t:'mc',q:'Was bedeutet es für Richter, „unabhängig und nur dem Gesetze unterworfen“ zu sein (Art. 97)?',o:['Sie entscheiden nach dem Gesetz und folgen keinen Anweisungen der Regierung','Sie dürfen nach eigenem Gefühl urteilen, auch wenn das Gesetz etwas anderes sagt','Sie müssen so urteilen, wie die Mehrheit der Bevölkerung es gerade möchte','Sie bekommen vor jedem Urteil die Meinung der Regierung mitgeteilt und folgen ihr'],c:0,
-   why:'Richter haben nur das Gesetz über sich. Weder die Regierung noch die öffentliche Meinung darf ihr Urteil bestimmen.'},
-  {id:'s3c',t:'mc',q:'Am 1. März fährt Ben mit dem Skateboard über den Marktplatz. Das ist erlaubt. Am 1. April beschließt der Stadtrat ein Verbot. Darf Ben für den 1. März bestraft werden?',o:['Ja, denn neue Gesetze gelten immer rückwirkend, also auch für die Zeit davor','Nein, die Strafbarkeit muss vor der Tat gesetzlich bestimmt gewesen sein','Ja, wenn die Richterin das Verhalten von Ben im Nachhinein besonders schlimm findet','Nein, aber nur, weil Ben sich vorher bei der Stadt entschuldigt und alles erklärt hat'],c:1,
-   why:'Art. 103 Abs. 2: Strafbar ist nur, was schon vor der Tat durch ein Gesetz als strafbar bestimmt war.'},
-  {id:'s3d',t:'match',q:'Welches Stichwort passt zu welcher Stelle im Grundgesetz?',opts:['Gewaltenteilung','Bindung an Gesetz und Recht','Grundrechte binden den Staat','Rechtsweg offen','Keine Strafe ohne Gesetz','Unabhängige Gerichte'],
-   rows:[['Art. 97 Abs. 1: „Die Richter sind unabhängig und nur dem Gesetze unterworfen.“',5],['Art. 1 Abs. 3: „Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung […]“',2],['Art. 20 Abs. 2: „[…] besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung […]“',0],['Art. 103 Abs. 2: „Eine Tat kann nur bestraft werden, wenn die Strafbarkeit gesetzlich bestimmt war, bevor die Tat begangen wurde.“',4],['Art. 19 Abs. 4: „[…] so steht ihm der Rechtsweg offen.“',3],['Art. 20 Abs. 3: „[…] sind an Gesetz und Recht gebunden.“',1]],
+  {id:'s3a',t:'lookup',q:'Eine Bürgerin fühlt sich vom Staat in ihren Rechten verletzt und will vor Gericht ziehen. In welchem Artikel steht, dass ihr der Rechtsweg offensteht?',acc:['19'],show:'19',
+   why:'Art. 19 Abs. 4: „Wird jemand durch die öffentliche Gewalt in seinen Rechten verletzt, so steht ihm der Rechtsweg offen.“'},
+  {id:'s3b',t:'lookup',q:'In welchem Artikel steht, dass Richter unabhängig und nur dem Gesetz unterworfen sind?',acc:['97'],show:'97',
+   why:'Art. 97 Abs. 1: Die Richter sind unabhängig und nur dem Gesetze unterworfen. Die Regierung darf ihnen nichts vorschreiben.'},
+  {id:'s3c',t:'lookup',q:'In welchem Artikel steht, dass eine Tat nur bestraft werden kann, wenn das Gesetz schon vor der Tat galt?',acc:['103'],show:'103',
+   why:'Art. 103 Abs. 2: Eine Tat kann nur bestraft werden, wenn die Strafbarkeit gesetzlich bestimmt war, bevor die Tat begangen wurde.'},
+  {id:'s3d',t:'memory',q:'Memory: Welches Stichwort gehört zu welcher Stelle?',perm:[7,2,10,0,5,9,1,8,11,3,4,6],pairs:[
+   ['Art. 97 Abs. 1: „Die Richter sind unabhängig und nur dem Gesetze unterworfen.“','Unabhängige Gerichte'],
+   ['Art. 1 Abs. 3: „Die nachfolgenden Grundrechte binden Gesetzgebung, vollziehende Gewalt und Rechtsprechung […]“','Grundrechte binden den Staat'],
+   ['Art. 20 Abs. 2: „[…] besondere Organe der Gesetzgebung, der vollziehenden Gewalt und der Rechtsprechung […]“','Gewaltenteilung'],
+   ['Art. 103 Abs. 2: „Eine Tat kann nur bestraft werden, wenn die Strafbarkeit gesetzlich bestimmt war […]“','Keine Strafe ohne Gesetz'],
+   ['Art. 19 Abs. 4: „[…] so steht ihm der Rechtsweg offen.“','Rechtsweg offen'],
+   ['Art. 20 Abs. 3: „[…] sind an Gesetz und Recht gebunden.“','Bindung an Gesetz und Recht']],
    why:'Diese sechs Merkmale zeigen, woran man einen Rechtsstaat erkennt. Du wendest sie in den nächsten Stationen an.'}
  ]},
 {id:'s4',tab:'4 Richterin',title:'Richterin für einen Tag',place:'Station 4 · Rollenspiel',
  intro:'<div class="scene"><b>Der Fall (erfunden):</b> Bäckerin Lale verkauft sonntags Brötchen. In der Stadt Brotheim verbietet ein Gesetz das. Es sieht ein Bußgeld von bis zu 500 Euro vor. Die Stadt verlangt von Lale 800 Euro. Lale klagt vor Gericht. <b>Du bist die Richterin.</b></div>',
  qs:[
-  {id:'s4a',t:'mc',q:'Was prüfst du zuerst?',o:['Was die Zeitung über den Fall in ihrer Wochenendausgabe schreibt','Wen die Bürgermeisterin in der Stadt persönlich lieber mag','Was im Gesetz zur Höhe des Bußgelds steht','Wie sehr dir Lale als Bäckerin persönlich leidtut'],c:2,
-   why:'Auch die Stadt darf nur das fordern, was im Gesetz steht. Als Richterin schaust du, ob sie sich daran gehalten hat.'},
-  {id:'s4b',t:'mc',after:'s4a',q:'Der Bürgermeister ruft dich an: „Weisen Sie die Klage ab, sonst bekommen Sie Ärger.“ Wie reagierst du?',o:['Ich weise die Klage ab, um Ärger zu vermeiden','Ich lehne ab und entscheide allein nach dem Gesetz','Ich frage Lale, ob sie nicht doch etwas zahlen würde','Ich verschiebe den Fall, bis der Bürgermeister nicht mehr im Amt ist'],c:1,
+  {id:'s4a',t:'hunt',ctx:'<div class="call">📁 <b>Akte Brotheim gegen Lale</b></div>',q:'Du prüfst die Akte. Tippe die Stelle an, an der sich die Stadt nicht an das Gesetz hält.',title:'AKTE · BROTHEIM GEGEN LALE',hint:'Lies beide Schriftstücke. Tippe die Stelle an, an der etwas nicht zusammenpasst.',
+   paras:[
+    ['Gesetz der Stadt Brotheim, § 2:','Wer sonntags Backwaren verkauft, begeht eine Ordnungswidrigkeit. Es kann ein Bußgeld',['bis zu 500 Euro',0,'Das ist die Grenze, die das Gesetz zieht.'],'verhängt werden.'],
+    ['Bescheid an Lale B.:','Sie haben am Sonntag',['Brötchen verkauft.',0,'Dass sie sonntags verkauft hat, bestreitet Lale nicht.'],'Wir verlangen von Ihnen ein Bußgeld von',['800 Euro.',1,'Das Gesetz erlaubt höchstens 500 Euro. Auch die Stadt darf nur das fordern, was im Gesetz steht.']]
+   ],
+   why:'Als Richterin schaust du zuerst, ob sich die Stadt an das Gesetz gehalten hat.'},
+  {id:'s4b',t:'selfcheck',after:'s4a',ctx:'<div class="call">📞 <b>Anruf vom Bürgermeister:</b> „Weisen Sie die Klage ab, sonst bekommen Sie Ärger.“</div>',q:'Was antwortest du dem Bürgermeister? Schreibe deine Antwort auf.',ph:'Meine Antwort: …',
+   model:'Ich entscheide allein nach dem Gesetz. Anweisungen oder Drohungen von Ihnen darf ich nicht befolgen. Das Gericht ist unabhängig.',
+   crit:['Ich habe die Anweisung abgelehnt','Ich habe geschrieben, dass ich nur nach dem Gesetz entscheide'],
    why:'Richter sind unabhängig. Anweisungen oder Drohungen von der Regierung oder aus der Stadt darf sie nicht befolgen (Art. 97 Abs. 1).'},
-  {id:'s4c',t:'mc',after:'s4b',q:'Die Stadt möchte, dass du ohne Verhandlung entscheidest. Was muss geschehen, bevor du urteilst?',o:['Nur die Stadt wird angehört, weil sie die Behörde ist','Das Gericht schaut nur in die Akten und fragt niemanden','Lale muss beweisen, dass die Stadt nicht lügt, sonst wird nicht verhandelt','Lale und die Stadt dürfen vor Gericht ihre Sicht darlegen'],c:3,
+  {id:'s4c',t:'mc',after:'s4b',ctx:'<div class="call">🏛️ <b>Die Stadt lässt ausrichten:</b> „Entscheiden Sie bitte ohne Verhandlung.“</div>',q:'Was muss geschehen, bevor du urteilst?',o:['Nur die Stadt wird angehört, weil sie die Behörde ist','Das Gericht schaut nur in die Akten und fragt niemanden','Lale muss beweisen, dass die Stadt nicht lügt, sonst wird nicht verhandelt','Lale und die Stadt dürfen vor Gericht ihre Sicht darlegen'],c:3,
    why:'Vor Gericht hat jedermann Anspruch auf rechtliches Gehör (Art. 103 Abs. 1). Beide Seiten müssen zu Wort kommen.'},
-  {id:'s4d',t:'mc',after:'s4c',q:'Alle sind gehört worden. Wie lautet dein Urteil?',o:['Das Bußgeld sinkt auf höchstens 500 Euro, wie es im Gesetz steht','Lale muss die 800 Euro zahlen, denn die Stadt hat so entschieden','Lale muss nichts zahlen, weil sie in der Stadt sehr beliebt ist','Die Klage wird verworfen, weil man gegen eine Stadt nicht klagen darf'],c:0,
+  {id:'s4d',t:'gap',after:'s4c',ctx:'<div class="call">⚖️ <b>Die Verhandlung ist beendet.</b> Alle Seiten wurden gehört. Jetzt bist du dran.</div>',q:'Formuliere dein Urteil.',
+   parts:['Urteil: Das Bußgeld darf höchstens ',0,' betragen, weil ',1,'.'],
+   words:['die Stadt es so entschieden hat','800 Euro','500 Euro','das Gesetz es so festlegt','Lale in der Stadt beliebt ist','1000 Euro'],ans:[2,3],
    why:'Das Gesetz erlaubt höchstens 500 Euro. Mit mehr hat die Stadt sich nicht an das Gesetz gehalten. Dass Lale klagen konnte, gehört zum Rechtsstaat (Art. 19 Abs. 4).'}
  ]},
 {id:'s5',tab:'5 Rechtsstaats-TÜV',title:'Der Rechtsstaats-TÜV',place:'Station 5 · Anwenden und zusammenfassen',
- intro:'<p>Sieben Staaten im Test. Bei jedem Fall wird gegen ein Merkmal des Rechtsstaats verstoßen. Welches ist es? Manche Merkmale kommen zweimal vor.</p>',
+ intro:'<p>Sieben Akten liegen auf deinem Tisch. In jedem Fall wird gegen ein Merkmal des Rechtsstaats verstoßen. Setze den passenden Stempel. Manche Stempel brauchst du zweimal.</p>',
  qs:[
-  {id:'s5m',t:'tuev',q:'Gegen welches Merkmal wird verstoßen?',opts:MK,
+  {id:'s5m',t:'tuev',style:'stamp',q:'Welcher Stempel kommt auf diese Akte?',opts:MK,
    rows:[['Das Parlament erklärt eine Handlung vom letzten Jahr nachträglich für strafbar.',4,'Art. 103 Abs. 2: Strafbar ist nur, was vorher gesetzlich bestimmt war.'],
          ['Ein Präsident erlässt Gesetze, führt sie aus und urteilt selbst über alle Streitfälle.',0,'Art. 20 Abs. 2: Gesetzgebung, vollziehende Gewalt und Rechtsprechung liegen bei verschiedenen Organen.'],
          ['Die Regierung bestimmt, welcher Richter über einen unbequemen Angeklagten urteilt.',5,'Art. 101 Abs. 1 und Art. 97: Niemand darf seinem gesetzlichen Richter entzogen werden, Gerichte sind unabhängig.'],
@@ -176,6 +249,7 @@ var ST=[
          ['Ein Bürger wird von einer Behörde benachteiligt. Der Staat lässt keine Klage dagegen zu.',3,'Art. 19 Abs. 4: Wer vom Staat in seinen Rechten verletzt wird, dem steht der Rechtsweg offen.'],
          ['Ein Minister verbietet eine Zeitung, obwohl kein Gesetz das erlaubt.',1,'Art. 20 Abs. 3: Die vollziehende Gewalt ist an Gesetz und Recht gebunden.'],
          ['Eine Richterin wird versetzt, weil ihr Urteil der Regierung nicht gefiel.',5,'Art. 97: Richter sind unabhängig und nur dem Gesetze unterworfen.']]},
+  {id:'s5k',t:'open',optional:true,q:'Erfinde selbst einen Fall (2 Sätze), in dem ein Merkmal des Rechtsstaats verletzt wird. Dein Fall kann in der nächsten Stunde von anderen erraten werden.',ph:'In einem Land …',note:'Freiwillig. Dein Text bleibt auf diesem Gerät.'},
   {id:'s5z',t:'summary'}
  ]}
 ];
@@ -186,29 +260,17 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var tmp={};
 
 function allQs(st){return st.qs||[];}
-function qIsAnswered(q){var a=S.a[q.id];if(q.t==='summary')return true;if(q.t==='open')return !!(a&&a.v&&a.v.trim().length);return a&&a.v!=null;}
+function qIsAnswered(q){var a=S.a[q.id];if(q.t==='summary'||q.optional)return true;if(q.t==='open')return !!(a&&a.v&&a.v.trim().length);return !!(a&&(a.done!==undefined?a.done:a.v!=null));}
 function stDone(st){return allQs(st).every(qIsAnswered);}
 function visible(q,st){if(!q.after)return true;return !!S.a[q.after];}
 
 function renderTabs(){var n=$('#tabs');n.innerHTML='';ST.forEach(function(st,i){var any=allQs(st).some(function(q){return S.a[q.id];});var b=el('button',i===S.cur?'act':'',esc(st.tab)+(stDone(st)&&any?'<span class="ck">✓</span>':''));b.onclick=function(){S.cur=i;save();render();window.scrollTo(0,0);};n.appendChild(b);});}
 function feedback(box,cls,verdict,why){var f=el('div','fb '+cls,esc(verdict));if(why)f.appendChild(el('div','why',esc(why)));box.appendChild(f);}
 
-function rYn(q,box){var a=S.a[q.id];var wrap=el('div','opts');
- ['In Ordnung','Nicht in Ordnung'].forEach(function(txt,i){var cls='opt';if(a){if(i===q.c)cls+=' right';else if(a.v===i)cls+=' wrong';}var b=el('button',cls,txt);if(a)b.disabled=true;b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
- box.appendChild(wrap);if(a){var ok=a.v===q.c;feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',q.why);}}
 function rMc(q,box){var a=S.a[q.id];var wrap=el('div','opts');
  q.o.forEach(function(txt,i){var b=el('button','opt',esc(txt));if(a){b.disabled=true;if(i===q.c)b.className+=' right';else if(i===a.v)b.className+=' wrong';}
   b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
  box.appendChild(wrap);if(a){var ok=a.v===q.c;feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',q.why);}}
-function rMatch(q,box,withRowWhy){var a=S.a[q.id];var rows=el('div');var sels=[];
- q.rows.forEach(function(r,i){var row=el('div','mrow'+(a?(a.v[i]===r[1]?' good':' badr'):''));row.appendChild(el('div','',esc(r[0])));
-  var s=el('select');s.disabled=!!a;s.innerHTML='<option value="-1">Bitte wählen</option>'+q.opts.map(function(o,k){return '<option value="'+k+'"'+(a&&a.v[i]===k?' selected':'')+'>'+esc(o)+'</option>';}).join('');
-  s.onchange=function(){chk.disabled=sels.some(function(x){return x.value==='-1';});};sels.push(s);row.appendChild(s);
-  if(a){var extra='';if(a.v[i]!==r[1])extra='Hier passt: '+q.opts[r[1]]+'. ';if(withRowWhy&&r[2])extra+=r[2];if(extra)row.appendChild(el('div','sol',esc(extra)));}
-  rows.appendChild(row);});
- box.appendChild(rows);var chk=el('button','btn','Prüfen');chk.disabled=true;chk.style.marginTop='10px';
- chk.onclick=function(){S.a[q.id]={v:sels.map(function(x){return +x.value;})};save();render(true);};
- if(!a)box.appendChild(chk);else{var n=0;q.rows.forEach(function(r,i){if(a.v[i]===r[1])n++;});var all=n===q.rows.length;feedback(box,all?'ok':'bad',all?'Alles richtig.':n+' von '+q.rows.length+' richtig.',q.why);}}
 function rOrder(q,box){var a=S.a[q.id];var n=q.items.length;var placed=tmp[q.id]||(tmp[q.id]=[]);
  var wrap=el('div','ordwrap');var l=el('div'),r=el('div');l.appendChild(el('h4','','Zur Auswahl'));r.appendChild(el('h4','','Deine Reihenfolge'));
  q.perm.forEach(function(idx){var used=a?true:placed.indexOf(idx)>-1;var b=el('button','chip'+(used?' used':''),esc(q.items[idx]));b.disabled=used;
@@ -224,11 +286,84 @@ function rOrder(q,box){var a=S.a[q.id];var n=q.items.length;var placed=tmp[q.id]
 function rOpen(q,box){var a=S.a[q.id];var ta=el('textarea');ta.placeholder=q.ph||'';ta.value=a&&a.v?a.v:'';box.appendChild(ta);
  var b=el('button','btn gold','Festhalten');b.style.marginTop='8px';b.onclick=function(){S.a[q.id]={v:ta.value};save();render(true);};box.appendChild(b);
  if(a&&a.v&&a.v.trim())box.appendChild(el('div','hint','✓ Festgehalten.'));if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
-function rTuev(q,box){rMatch(q,box,true);var a=S.a[q.id];
- var st=el('div','stamps');var got={};if(a)q.rows.forEach(function(r,i){if(a.v[i]===r[1])got[r[1]]=1;});
- MK.forEach(function(m,k){st.appendChild(el('div','stamp'+(a&&got[k]?' on':''),a?(got[k]?'✔ '+esc(m):esc(m)):'?'));});
- if(a){box.appendChild(el('div','hint','Dein Stempelpass: Ein Stempel leuchtet, wenn du das Merkmal erkannt hast.'));box.appendChild(st);}}
-function rSummary(q,box,st){var a=S.a.s5m;if(!a){box.style.display='none';return;}
+function setAns(id,o){S.a[id]=o;save();}
+function rCards(q,box){var a=S.a[q.id]||null,n=q.rows.length,len=a?a.v.length:0,fbm=tmp[q.id]==='fb',show=fbm?len-1:len,stamp=q.style==='stamp';
+ var pg=el('div','prog');for(var i=0;i<n;i++){var c='';if(i<len&&!(i===show&&!fbm))c=a.v[i]===q.rows[i][1]?'ok':'no';else if(i===show)c='on';pg.appendChild(el('i',c));}box.appendChild(pg);
+ if(len>=n&&!fbm){var okn=0;q.rows.forEach(function(r,i){if(a.v[i]===r[1])okn++;});
+  var all=okn===n;feedback(box,all?'ok':'bad',all?'Alles richtig.':okn+' von '+n+' richtig.',q.why);
+  q.rows.forEach(function(r,i){var good=a.v[i]===r[1];if(good&&!stamp)return;var d=el('div','box');d.innerHTML=(good?'✔ ':'✘ ')+'<b>'+esc(r[0])+'</b><br>'+(good?'':'Besser: '+esc(q.opts[r[1]])+'. ')+esc(r[2]||'');box.appendChild(d);});return;}
+ var r=q.rows[show];box.appendChild(el('div','card',esc(r[0])));
+ var wrap=el('div',stamp?'stampopts':'opts');
+ q.opts.forEach(function(txt,i){var b=el('button',stamp?'stampbtn':'opt',esc(txt));
+  if(fbm){b.disabled=true;if(i===r[1])b.className+=' right';else if(i===a.v[show])b.className+=' wrong';}
+  else b.onclick=function(){var A=S.a[q.id]||{v:[],done:false};A.v.push(i);if(A.v.length>=n)A.done=true;tmp[q.id]='fb';setAns(q.id,A);render(true);};
+  wrap.appendChild(b);});box.appendChild(wrap);
+ if(fbm){var ok=a.v[show]===r[1];feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',r[2]||q.why);
+  var nx=el('button','btn gold',len>=n?'Ergebnis ansehen ›':'Nächste Karte ›');nx.style.marginTop='10px';nx.onclick=function(){tmp[q.id]=null;render(true);};box.appendChild(nx);}}
+function rMemory(q,box){var a=S.a[q.id],N=q.pairs.length;var T=tmp[q.id]||(tmp[q.id]={open:[],found:{},moves:0,lock:false});
+ if(!a)box.appendChild(el('div','hint','Decke zwei Karten auf. Zu jedem Zitat gehört genau ein Stichwort. Gefundene Paare bleiben liegen.'));
+ var g=el('div','mem');
+ q.perm.forEach(function(k){var pr=k%N,txt=k<N?q.pairs[pr][0]:q.pairs[pr][1];var isF=a||T.found[pr],isO=T.open.indexOf(k)>-1;
+  var b=el('button','mcard'+(isF?' up found':(isO?' up':'')),(isF||isO)?esc(txt):'?');
+  if(!isF&&!isO)b.onclick=function(){if(T.lock||T.open.length>1)return;T.open.push(k);
+   if(T.open.length===2){T.moves++;if(T.open[0]%N===T.open[1]%N){T.found[pr]=1;T.open=[];if(Object.keys(T.found).length===N){setAns(q.id,{v:T.moves,done:true});delete tmp[q.id];}}
+    else{T.lock=true;render(true);setTimeout(function(){T.open=[];T.lock=false;render(true);},1200);return;}}
+   render(true);};
+  g.appendChild(b);});box.appendChild(g);
+ if(a)feedback(box,'info','Geschafft in '+a.v+' Zügen.',q.why);}
+function rGap(q,box){var a=S.a[q.id];var T=tmp[q.id]||(tmp[q.id]={v:q.ans.map(function(){return -1;}),cur:0});var v=a?a.v:T.v;
+ if(!a)box.appendChild(el('div','hint','Tippe ein Wort an, um die markierte Lücke zu füllen. Ein Tipp auf eine gefüllte Lücke leert sie.'));
+ var p=el('div','gaptext');
+ q.parts.forEach(function(x){if(typeof x==='string'){p.appendChild(document.createTextNode(x));return;}
+  var g=x,wi=v[g];var b=el('button','gp'+(wi>-1?' f':'')+(!a&&T.cur===g?' cur':'')+(a?(wi===q.ans[g]?' good':' badr'):''),wi>-1?esc(q.words[wi]):'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;');
+  if(!a)b.onclick=function(){v[g]=-1;T.cur=g;render(true);};p.appendChild(b);});
+ box.appendChild(p);
+ if(!a){var bank=el('div','wbank');q.words.forEach(function(w,wi){var b=el('button','wb',esc(w));b.disabled=v.indexOf(wi)>-1;
+   b.onclick=function(){var g=v[T.cur]===-1?T.cur:v.indexOf(-1);if(g<0)return;v[g]=wi;var nx=v.indexOf(-1);T.cur=nx<0?g:nx;render(true);};bank.appendChild(b);});box.appendChild(bank);
+  var chk=el('button','btn','Prüfen');chk.disabled=v.indexOf(-1)>-1;chk.onclick=function(){setAns(q.id,{v:v.slice(),done:true});delete tmp[q.id];render(true);};box.appendChild(chk);return;}
+ var n=0;q.ans.forEach(function(c,g){if(v[g]===c)n++;});var all=n===q.ans.length;
+ feedback(box,all?'ok':'bad',all?'Alles richtig.':n+' von '+q.ans.length+' Lücken richtig.',q.why);
+ if(!all){var l=[];q.ans.forEach(function(c,g){if(v[g]!==c)l.push(q.words[c]);});box.appendChild(el('div','hint','Richtig wäre: '+esc(l.join(', '))+'.'));}}
+function rSelf(q,box){var a=S.a[q.id];var ta=el('textarea');ta.placeholder=q.ph||'Schreibe hier …';ta.value=a?a.v:'';if(a)ta.readOnly=true;box.appendChild(ta);
+ if(!a){var b=el('button','btn gold','Vorschlag ansehen');b.style.marginTop='8px';b.onclick=function(){if(ta.value.trim().length<4){ta.focus();return;}setAns(q.id,{v:ta.value,done:true,ch:[]});render(true);};box.appendChild(b);
+  box.appendChild(el('div','hint','Schreibe zuerst deine eigene Antwort. Danach siehst du einen Vorschlag zum Vergleichen.'));return;}
+ box.appendChild(el('div','box fact','<b>So könnte eine Antwort aussehen:</b><br>'+esc(q.model)));
+ if(q.crit){box.appendChild(el('div','hint','Vergleiche mit deiner Antwort. Was hattest du auch?'));
+  q.crit.forEach(function(c,i){var l=el('label','chk');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!(a.ch&&a.ch[i]);cb.onchange=function(){a.ch=a.ch||[];a.ch[i]=cb.checked;save();};l.appendChild(cb);l.appendChild(el('span','',esc(c)));box.appendChild(l);});}
+ if(q.why)box.appendChild(el('div','box',esc(q.why)));}
+function rHunt(q,box){var a=S.a[q.id];var T=tmp[q.id]||(tmp[q.id]={sel:{}});var sel=function(i){return a?a.v.indexOf(i)>-1:!!T.sel[i];};
+ if(!a)box.appendChild(el('div','hint',q.hint||'Tippe auf Textstellen, um sie zu markieren. Ein zweiter Tipp nimmt die Markierung zurück.'));
+ var sheet=el('div','paper');if(q.title)sheet.appendChild(el('div','ptitle',esc(q.title)));
+ var k=0,tot=0,hit=0,wr=0,notes=[];
+ q.paras.forEach(function(pa){var p=el('p','');pa.forEach(function(s){if(typeof s==='string'){p.appendChild(document.createTextNode(s+' '));return;}
+  var i=k++,isT=!!s[1],on=sel(i);if(isT)tot++;var c='hs';
+  if(a){if(on&&isT){c+=' hit';hit++;}else if(isT){c+=' miss';}else if(on){c+=' wr';wr++;}if(isT||on)notes.push([s[0],isT,on,s[2]]);}else if(on)c+=' sel';
+  var sp=el('span',c,esc(s[0]));if(!a)sp.onclick=function(){T.sel[i]=!T.sel[i];render(true);};p.appendChild(sp);p.appendChild(document.createTextNode(' '));});sheet.appendChild(p);});
+ box.appendChild(sheet);
+ if(!a){var b=el('button','btn','Prüfen');b.style.marginTop='10px';b.disabled=!Object.keys(T.sel).some(function(x){return T.sel[x];});
+  b.onclick=function(){setAns(q.id,{v:Object.keys(T.sel).filter(function(x){return T.sel[x];}).map(Number),done:true});delete tmp[q.id];render(true);};box.appendChild(b);return;}
+ var all=hit===tot&&wr===0;feedback(box,all?'ok':'bad',all?'Alles gefunden.':hit+' von '+tot+' Stellen gefunden'+(wr?', '+wr+' zu Unrecht markiert.':'.'),q.why);
+ notes.forEach(function(n){var d=el('div','box');d.innerHTML=(n[1]&&n[2]?'✔ ':n[1]?'➕ übersehen: ':'✘ ')+'<b>'+esc(n[0])+'</b><br>'+esc(n[3]||'');box.appendChild(d);});}
+function rLookup(q,box){var a=S.a[q.id];var T=tmp[q.id]||(tmp[q.id]={tries:0,msg:''});
+ var row=el('div','lkrow','<span>Artikel</span>');var inp=el('input','lk');inp.type='text';inp.setAttribute('inputmode','numeric');inp.placeholder='Nr.';inp.value=a?a.v:'';if(a)inp.disabled=true;row.appendChild(inp);box.appendChild(row);
+ if(!a){var b=el('button','btn','Prüfen');var go=function(){var m=String(inp.value).match(/\d+/);var ok=!!(m&&q.acc.indexOf(m[0])>-1);T.tries++;
+   if(ok||T.tries>=2){setAns(q.id,{v:inp.value||'–',done:true,ok:ok});delete tmp[q.id];}else T.msg='Noch nicht. Suche im Wortlaut der Artikel noch einmal.';render(true);};
+  b.onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go();};box.appendChild(b);if(T.msg)feedback(box,'bad',T.msg);return;}
+ feedback(box,a.ok?'ok':'bad',a.ok?'Richtig.':'Nicht ganz. Gesucht war Artikel '+q.show+'.',q.why);}
+function rCompare(q,box){var a=S.a[q.id];var T=tmp[q.id]||(tmp[q.id]={m:0,st:q.modes.map(function(){return 0;})});var steps=function(i){return a?q.modes[i].steps.length:T.st[i];};
+ var tabs=el('div','cmptabs');q.modes.forEach(function(m,i){var b=el('button','cmptab'+(T.m===i?' act':''),esc(m.name)+(steps(i)>=m.steps.length?' ✓':''));b.onclick=function(){T.m=i;render(true);};tabs.appendChild(b);});box.appendChild(tabs);
+ var m=q.modes[T.m],n=steps(T.m);if(n===0)box.appendChild(el('div','hint',esc(m.start)));
+ for(var i=0;i<n;i++)box.appendChild(el('div','cmpstep','<b>'+esc(m.icons[i])+'</b> '+esc(m.steps[i])));
+ if(n<m.steps.length){var b=el('button','btn gold',n===0?'Fall starten ›':'Weiter ›');b.onclick=function(){T.st[T.m]++;if(T.st.every(function(x,j){return x>=q.modes[j].steps.length;})){setAns(q.id,{done:true});delete tmp[q.id];}render(true);};box.appendChild(b);}
+ else if(!a)box.appendChild(el('div','hint','Probiere jetzt die andere Variante aus.'));}
+function barsHtml(rows,max,unit){var h='<div class="bars">';rows.forEach(function(r){h+='<div class="br"><span class="l">'+esc(r[0])+'</span><span class="b"><i style="width:'+Math.round(r[1]/max*100)+'%"></i></span><span class="v">'+fmt(r[1])+(unit||'')+'</span></div>';});return h+'</div>';}
+function fmt(x){return String(x).replace('.',',');}
+function chat(title,lines){var h='<div class="chat"><div class="t">'+esc(title)+'</div>';lines.forEach(function(l){h+='<div class="bub '+(l[0]==='r'?'r':'l')+'"><b>'+esc(l[1])+'</b>'+esc(l[2])+'</div>';});return h+'</div>';}
+function rTuev(q,box){rCards(q,box);var a=S.a[q.id];
+ if(a&&a.done&&tmp[q.id]!=='fb'){var st=el('div','stamps');var got={};q.rows.forEach(function(r,i){if(a.v[i]===r[1])got[r[1]]=1;});
+  MK.forEach(function(m,k){st.appendChild(el('div','stamp'+(got[k]?' on':''),got[k]?'✔ '+esc(m):esc(m)));});
+  box.appendChild(el('div','hint','Dein Stempelpass: Ein Stempel leuchtet, wenn du das Merkmal erkannt hast.'));box.appendChild(st);}}
+function rSummary(q,box,st){var a=S.a.s5m;if(!a||!a.done){box.style.display='none';return;}
  box.className='box fact';box.appendChild(el('h3','','Das macht einen Rechtsstaat aus'));
  var defs=[['Gewaltenteilung','Gesetze machen, ausführen und Recht sprechen: Das tun verschiedene Organe, die sich kontrollieren.','Art. 20 Abs. 2'],
   ['Bindung an Gesetz und Recht','Auch der Staat muss sich an die Gesetze halten, nicht nur die Bürger.','Art. 20 Abs. 3'],
@@ -240,12 +375,13 @@ function rSummary(q,box,st){var a=S.a.s5m;if(!a){box.style.display='none';return
  box.appendChild(el('p','','<b>Ein Rechtsstaat</b> ist ein Staat, in dem auch die Staatsgewalt an Recht und Gesetz gebunden ist. So werden die Bürgerinnen und Bürger vor Willkür geschützt.'));
  var own=S.a.s1o;if(own&&own.v&&own.v.trim()){box.appendChild(el('h3','','Deine Regeln aus Station 1'));box.appendChild(el('div','own',esc(own.v)));box.appendChild(el('div','hint','Vergleiche mit den sechs Merkmalen. Was hattest du schon? Was kommt neu dazu?'));}}
 
-var R={yn:rYn,mc:rMc,match:function(q,b){rMatch(q,b,false);},order:rOrder,open:rOpen,tuev:rTuev,summary:rSummary};
-function renderQ(q,parent,st){if(!visible(q,st))return;var box=el('div','q'+(['mc','match','order','yn','tuev'].indexOf(q.t)>-1&&S.a[q.id]?' done':''));if(q.q)box.appendChild(el('div','qh',esc(q.q)));R[q.t](q,box,st);parent.appendChild(box);}
+var R={mc:rMc,order:rOrder,open:rOpen,cards:rCards,memory:rMemory,tuev:rTuev,hunt:rHunt,gap:rGap,lookup:rLookup,compare:rCompare,selfcheck:rSelf,summary:rSummary};
+function renderQ(q,parent,st){if(!visible(q,st))return;var box=el('div','q'+(['mc','order','cards','memory','tuev','hunt','gap','lookup','compare','selfcheck'].indexOf(q.t)>-1&&qIsAnswered(q)?' done':''));if(q.ctx)box.appendChild(el('div','',q.ctx));if(q.q)box.appendChild(el('div','qh',esc(q.q)));R[q.t](q,box,st);parent.appendChild(box);}
 
 function render(keep){var y=window.scrollY;renderTabs();var st=ST[S.cur],m=$('#main');m.innerHTML='';
  m.appendChild(el('h2','',esc(st.title)));m.appendChild(el('p','place',esc(st.place)));
  if(st.intro)m.appendChild(el('div','box',st.intro));
+ if(st.id==='s4'){var gv=el('div','gav');['s4a','s4b','s4c','s4d'].forEach(function(id){gv.appendChild(el('span',S.a[id]?'on':'','⚖️'));});m.appendChild(gv);}
  allQs(st).forEach(function(q){renderQ(q,m,st);});
  var nb=el('div','nextbar');
  if(S.cur>0){var p=el('button','btn ghost','‹ Zurück');p.onclick=function(){S.cur--;save();render();window.scrollTo(0,0);};nb.appendChild(p);}else nb.appendChild(el('span'));

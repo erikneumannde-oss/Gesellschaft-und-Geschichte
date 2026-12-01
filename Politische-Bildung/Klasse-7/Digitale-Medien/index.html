@@ -73,6 +73,52 @@ textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:2px solid #
 .nextbar{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
 ul.take{margin:6px 0 0;padding-left:20px}ul.take li{margin:5px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.prog{display:flex;gap:6px;margin:4px 0 8px}.prog i{flex:1;height:8px;border-radius:4px;background:#dfe4f6}.prog i.on{background:var(--pur2)}.prog i.ok{background:#4cae78}.prog i.no{background:#dc8e87}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 16px;font-size:1.05rem;min-height:96px;box-shadow:0 6px 0 rgba(0,0,0,.07);margin:6px 0 14px}
+.opt.right,.stampbtn.right{border-color:#4cae78;background:#e9f7ef}.opt.wrong,.stampbtn.wrong{border-color:#dc8e87;background:#fff1f0}
+.stampopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stampbtn{border:3px solid #a13a35;color:#a13a35;border-radius:10px;background:#fff;font:inherit;font-weight:800;font-size:.84rem;padding:10px 6px;cursor:pointer;transform:rotate(-1.5deg);min-height:52px}
+.stampbtn:nth-child(even){transform:rotate(1.2deg)}.stampbtn:disabled{cursor:default}.stampbtn.right{color:#1f7a48;border-color:#1f7a48}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bin{border:3px dashed #b9c0e4;border-radius:14px;padding:8px;min-height:84px;background:#fafbff}
+.bin.target{border-color:var(--pur2);background:#eef2ff;cursor:pointer}
+.bin h4{margin:0 0 6px;font-size:.9rem;color:var(--pur)}
+.pool{display:grid;gap:6px;margin:8px 0}
+.bchip{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;margin:0 0 6px;cursor:pointer;color:var(--ink);min-height:40px}
+.bchip.sel{border-color:var(--pur2);background:#ebe8ff;box-shadow:0 0 0 3px rgba(106,87,214,.25)}
+.bchip.good{border-color:#4cae78;background:#e9f7ef;cursor:default}.bchip.badr{border-color:#dc8e87;background:#fff1f0;cursor:default}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:480px){.mem{grid-template-columns:repeat(2,1fr)}}
+.mcard{min-height:86px;border:2px solid #8f9bd6;border-radius:12px;background:linear-gradient(135deg,var(--pur2),var(--pur));color:#fff;font:inherit;font-size:1.7rem;cursor:pointer;padding:6px}
+.mcard.up{background:#fff;color:var(--ink);font-size:.8rem;text-align:left;line-height:1.3;border-color:var(--pur2)}
+.mcard.found{background:#e9f7ef;border-color:#4cae78;cursor:default}
+.bars{margin:8px 0}.br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.br .l{flex:0 0 92px}.br .b{flex:1;background:#e6e9f8;border-radius:6px;height:20px;overflow:hidden}.br .b i{display:block;height:100%;background:var(--pur2);border-radius:6px;animation:grow 1s ease-out}.br .v{flex:0 0 46px;text-align:right;font-weight:700}
+@keyframes grow{from{width:0}}
+.gav{display:flex;gap:6px;font-size:1.5rem;margin:6px 0 10px}.gav span{opacity:.22}.gav span.on{opacity:1}
+.call{background:#1d2433;color:#fff;border-radius:16px;padding:10px 14px;margin:6px 0 10px}.call b{color:#f5b82e}
+.post{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.post .tp{font-size:1.6rem}.post small{display:block;color:#546179}.post .heart{margin-left:auto;border:none;background:none;font-size:1.7rem;cursor:pointer;min-width:46px;min-height:46px}
+.post.liked{background:#fff5f7;border-color:#f0a3b4}.post.flash{animation:fl .8s}@keyframes fl{from{background:#fff1c9;transform:translateX(8px)}to{transform:none}}
+.feedh{font-weight:700;color:var(--pur);margin:4px 0}
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chipbar button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:44px}.chipbar button.on{border-color:var(--pur2);background:#ebe8ff;font-weight:700}
+.paper{background:#fffdf6;border:2px solid #d9d2b8;border-radius:10px;padding:12px 14px;font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+.ptitle{font-weight:800;border-bottom:2px solid #1d2433;margin-bottom:8px;letter-spacing:.04em;font-size:.95rem}
+.paper p{margin:0 0 8px}
+.hs{cursor:pointer;border-radius:4px;padding:1px 2px;border-bottom:2px dotted #b9a860}
+.hs.sel{background:#ffe48a}.hs.hit{background:#c9ecd6;border-bottom-color:#4cae78}.hs.miss{outline:2px dashed #e0a100;background:#fff7de}.hs.wr{background:#f9d3cf;border-bottom-color:#dc8e87}
+.gaptext{line-height:2.4;margin:4px 0 8px}
+.gp{font:inherit;min-width:96px;border:2px dashed #8f9bd6;border-radius:8px;background:#fff;padding:1px 8px;margin:0 3px;cursor:pointer;color:var(--ink)}
+.gp.f{border-style:solid;background:#ebe8ff;font-weight:700}.gp.cur{box-shadow:0 0 0 3px rgba(100,100,220,.3)}
+.gp.good{background:#e9f7ef;border:2px solid #4cae78}.gp.badr{background:#fff1f0;border:2px solid #dc8e87}
+.wbank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.wb{font:inherit;border:2px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;cursor:pointer;color:var(--ink);min-height:40px}
+.wb:disabled{opacity:.3;cursor:default}
+.lkrow{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-weight:700}
+.lk{font:inherit;font-size:1.1rem;padding:9px 10px;border:2px solid #b9c0e4;border-radius:10px;width:130px;min-height:44px}
+.chk{display:flex;align-items:flex-start;gap:8px;margin:7px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.cmptabs{display:flex;gap:6px;margin-bottom:8px}
+.cmptab{flex:1;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;color:var(--ink);min-height:48px}
+.cmptab.act{border-color:var(--pur2);background:#ebe8ff}
+.cmpstep{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin:7px 0}
 </style>
 </head>
 <body>
@@ -98,33 +144,42 @@ var ST=[
 {id:'s1',tab:'1 Dein Handy',title:'Wie viel Handy ist normal?',place:'Station 1 · Zahlen und Schätzungen',
  intro:'<p>Fast alle Jugendlichen in Deutschland haben ein Smartphone. Wie viel Zeit es täglich beansprucht und welche Apps sie nutzen, wird jedes Jahr in der JIM-Studie untersucht. Dafür wurden 2025 insgesamt 1.200 Jugendliche zwischen 12 und 19 Jahren befragt.</p><p>Schätze zuerst, danach siehst du die Zahlen.</p>',
  qs:[
-  {id:'s1e',t:'est',q:'Wie viele Stunden am Tag sind Jugendliche zwischen 12 und 19 Jahren im Durchschnitt am Smartphone?',min:0,max:10,step:0.5,unit:' Stunden',target:4,
+  {id:'s1e',t:'est',q:'Wie viele Stunden am Tag sind Jugendliche zwischen 12 und 19 Jahren im Durchschnitt am Smartphone?',min:0,max:10,step:0.5,unit:' Stunden',target:4,res:'Die Studie nennt etwa 4 Stunden.',
    why:'Laut JIM-Studie 2025 nutzen Jugendliche das Smartphone im Durchschnitt etwa vier Stunden täglich. Das ist ein Durchschnitt: Manche sind weniger, manche deutlich länger am Handy.',src:'JIM-Studie 2025, berichtet von ZDFheute'},
   {id:'s1o',t:'order',q:'Welche Apps nutzen Jugendliche in Deutschland am häufigsten regelmäßig? Bringe sie in die Reihenfolge (zuerst die meistgenutzte).',
-   items:['WhatsApp','Instagram','Snapchat','TikTok'],perm:[2,0,3,1],
+   items:['WhatsApp','Instagram','Snapchat','TikTok'],perm:[2,0,3,1],bars:[['WhatsApp',96],['Instagram',63],['Snapchat',56],['TikTok',53]],
    why:'Laut JIM-Studie 2025: WhatsApp 96 Prozent, Instagram 63 Prozent, Snapchat 56 Prozent, TikTok 53 Prozent. Snapchat liegt damit erstmals seit 2020 wieder vor TikTok.',src:'JIM-Studie 2025, berichtet von ZDFheute'},
   {id:'s1c',t:'choice',q:'Wofür nutzt du dein Smartphone am meisten?',o:['Nachrichten schreiben','Videos ansehen','Spielen','Musik oder Podcasts hören'],
    note:'Hier gibt es kein Richtig oder Falsch. Deine Antwort bleibt auf diesem Gerät und ist nur für dich.'}
  ]},
 {id:'s2',tab:'2 Begriffe',title:'Was ist was?',place:'Station 2 · Wichtige Begriffe',
- intro:'<p>In der Welt der Apps begegnen dir immer wieder dieselben Wörter. Ordne die Begriffe den passenden Erklärungen zu.</p>',
+ intro:'<p>Probiere zuerst einen kleinen Feed aus. Danach setzt du wichtige Begriffe aus der Welt der Apps in eine Geschichte ein.</p>',
  qs:[
-  {id:'s2m',t:'match',q:'Welcher Begriff passt zu welcher Erklärung?',
-   opts:['Messenger','Soziales Netzwerk','Feed','Algorithmus','Follower','Influencer'],
-   rows:[['Eine Rechenvorschrift, die auswählt, welche Beiträge dir angezeigt werden.',3],['Eine App, mit der man Nachrichten, Bilder und Videos an eine Person oder Gruppe schickt.',0],['Nutzer, die die Beiträge eines Kontos regelmäßig sehen wollen.',4],['Die Liste von Beiträgen, die dir eine App nacheinander zeigt.',2],['Eine Person, die viele Menschen erreicht und damit oft Geld verdient.',5],['Eine Plattform, auf der Nutzer eigene Beiträge veröffentlichen und die der anderen sehen.',1]],
-   why:'Messenger sind zum Schreiben da, soziale Netzwerke zum Veröffentlichen. Den Feed bestimmt ein Algorithmus, und viele Follower machen jemanden zum Influencer. Wie ein Algorithmus arbeitet, klärt ihr später in der Einheit.'}
+  {id:'s2f',t:'feed',need:3,q:'Probiere es aus: Tippe auf ❤️ bei mindestens drei Beiträgen, die dir gefallen.',posts:[{t:0,e:'⚽',w:'@mia_kickt',x:'Elfmeter in der Nachspielzeit! Wer hat das Spiel gesehen?'},{t:1,e:'🎮',w:'@level_lars',x:'Neues Level nach drei Stunden geschafft!'},{t:2,e:'🐶',w:'@pfoten_paula',x:'Mein Hund lernt gerade „Pfote geben“.'},{t:3,e:'👗',w:'@style_sena',x:'Outfit-Idee für den Herbst'},{t:0,e:'⚽',w:'@tor_tim',x:'Training heute: 20 Minuten Dribbling-Tricks'},{t:1,e:'🎮',w:'@zock_zoe',x:'Diese Spiele laufen auch auf älteren Handys'},{t:2,e:'🐶',w:'@katzen_karl',x:'Katzenvideo des Tages: Karton gegen Kater'},{t:3,e:'👗',w:'@shirt_shari',x:'So färbst du alte Shirts neu'}]},
+  {id:'s2g',t:'selfcheck',after:'s2f',q:'Warum sieht dein Feed jetzt anders aus als am Anfang? Schreibe deine Erklärung auf.',ph:'Ich denke, das liegt daran, dass …',
+   model:'Die App hat gemerkt, bei welchen Beiträgen ich ein ❤️ gesetzt habe, und zeigt mir davon jetzt mehr. Das macht ein Algorithmus: Er wählt aus, was ich als Nächstes sehe.',
+   crit:['Ich habe geschrieben, dass die App merkt, was ich anklicke oder mit ❤️ markiere','Ich habe den Begriff Algorithmus benutzt oder umschrieben'],
+   why:'Das ist praktisch, kann aber auch dazu führen, dass du immer mehr vom Gleichen siehst.'},
+  {id:'s2m',t:'gap',after:'s2g',q:'Setze die Begriffe in Lenas Geschichte ein.',
+   parts:['Lena schreibt zuerst mit ihrer Klasse im ',0,'. Danach öffnet sie Instagram, ein ',1,', auf dem alle eigene Beiträge veröffentlichen und die der anderen sehen. Dort scrollt sie durch den ',2,', also die Liste von Beiträgen, die ihr die App zeigt. Welche Beiträge zuerst kommen, bestimmt ein ',3,'. Lena folgt einem Fußballer, den mehr als eine Million ',4,' regelmäßig sehen wollen. Er verdient mit Werbung Geld und ist damit ein ',5,'.'],
+   words:['Follower','Hashtag','Messenger','Influencer','Feed','Account','soziales Netzwerk','Algorithmus'],ans:[2,6,4,7,0,3],
+   why:'Messenger sind zum Schreiben da, soziale Netzwerke zum Veröffentlichen. Den Feed bestimmt ein Algorithmus, und viele Follower machen jemanden zum Influencer.'},
  ]},
 {id:'s3',tab:'3 Szenen',title:'Drei Situationen',place:'Station 3 · Kommunikation im Netz',
  blocks:[
  {h:'Szene 1 · Ein Chat',intro:chat('Chat „Training“',[['l','Mia','Kommst du heute zum Training?'],['r','Jonas','Na toll.'],['l','Mia','Was soll das heißen?']]),qs:[
   {id:'s3a',t:'multi-open',q:'Was kann Jonas mit „Na toll.“ gemeint haben? Wähle alles aus, was dir möglich erscheint.',o:['Er freut sich auf das Training.','Er ist genervt oder enttäuscht.','Er macht einen Witz.','Er ist beleidigt.'],
-   why:'Alle vier Deutungen sind möglich. In einer Textnachricht fehlen Stimme, Gesicht und Gesten. Deshalb versteht man dieselben Wörter oft unterschiedlich. Das ist ein Grund, warum es im Netz schnell zu Streit kommt.'}]},
+   why:'Alle vier Deutungen sind möglich. In einer Textnachricht fehlen Stimme, Gesicht und Gesten. Deshalb versteht man dieselben Wörter oft unterschiedlich. Das ist ein Grund, warum es im Netz schnell zu Streit kommt.'},
+  {id:'s3p',t:'chatplay',after:'s3a',optional:true,q:'Selbstversuch: Wie wirkt dieselbe Antwort mit Emoji?',v:['Na toll.','Na toll. 😀','Na toll. 🙄','Na toll!!! 😍']},
+  {id:'s3w',t:'selfcheck',after:'s3a',optional:true,q:'Schreibe es besser: Wie hätte Jonas antworten können, damit Mia ihn sicher richtig versteht?',ph:'Jonas schreibt: …',
+   model:'Zum Beispiel: „Ich bin heute müde und hatte einen schlechten Tag. Ich komme trotzdem zum Training.“ So erkennt Mia, wie es Jonas geht.',
+   crit:['Man erkennt, wie Jonas sich fühlt','Mia kann die Nachricht nicht falsch verstehen']},]},
  {h:'Szene 2 · Das Foto',intro:chat('Gruppenchat „8b“',[['l','Lena','Habt ihr Tom gesehen? 😂 [Foto: Tom fällt im Sportunterricht hin]'],['l','Nico','Hahaha 😂'],['l','Lena','Ich schicke es auch an die anderen Klassen.']]),qs:[
-  {id:'s3b',t:'fchoice',q:'Was würdest du in dieser Situation tun?',o:['Ich leite das Foto weiter, ist ja nur lustig.','Ich schreibe auch 😂 und mache sonst nichts.','Ich leite nichts weiter und schreibe Tom, dass ich das Foto doof finde.','Ich sage Lena, dass sie das Foto löschen soll, weil Tom nicht gefragt wurde.'],ok:[0,0,1,1],
+  {id:'s3b',t:'fchoice',resp:[chat('Später, Chat mit Tom',[['l','Tom','Hast du das Foto weitergeschickt? Jetzt lachen schon andere Klassen.'],['l','Tom','Das ist mir echt peinlich.']]),chat('Später im Gruppenchat',[['l','Lena','Läuft! Schon drei Klassen haben es gesehen.'],['l','Tom','Warum lachen alle über mich?']]),chat('Chat mit Tom',[['r','Du','Ich habe das Foto nicht weitergeleitet. Alles okay bei dir?'],['l','Tom','Danke. Gut zu wissen, dass jemand auf meiner Seite ist.']]),chat('Gruppenchat „8b“',[['r','Du','Lena, bitte lösch das Foto. Tom wurde nicht gefragt.'],['l','Lena','Hm, stimmt. Ich nehme es raus.']])].map(function(h){return '<div class="hint">So könnte es weitergehen:</div>'+h;}),q:'Was würdest du in dieser Situation tun?',o:['Ich leite das Foto weiter, ist ja nur lustig.','Ich schreibe auch 😂 und mache sonst nichts.','Ich leite nichts weiter und schreibe Tom, dass ich das Foto doof finde.','Ich sage Lena, dass sie das Foto löschen soll, weil Tom nicht gefragt wurde.'],ok:[0,0,1,1],
    fb:['Das ist riskant. Tom hat dem Foto nicht zugestimmt. Wer es weiterleitet, macht die Sache größer und kann ihn verletzen.','Das lässt das Foto stehen. Für Tom bleibt es peinlich, und dein Emoji zeigt, dass du es mitmachst.','Gut. Du verbreitest das Foto nicht und gibst Tom Rückhalt. Er weiß dann, dass jemand auf seiner Seite ist.','Gut. Du sagst, was dich stört, und gibst Lena die Chance, das Foto zu löschen.'],
    fact:'Das Recht am eigenen Bild gilt für Fotos und Videos, auf denen jemand zu erkennen ist. In § 22 des Kunsturhebergesetzes steht: „Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden.“ Jede Person entscheidet also selbst, ob Bilder von ihr verwendet werden.',factSrc:'§ 22 Kunsturhebergesetz (KUG)'}]},
  {h:'Szene 3 · Das Alter',intro:'',qs:[
-  {id:'s3c',t:'mc',q:'Ab welchem Alter erlauben Instagram, TikTok, Snapchat und WhatsApp (in Europa) in ihren Regeln ein eigenes Konto?',o:['ab 10 Jahren','ab 13 Jahren','ab 16 Jahren','ab 18 Jahren'],c:1,
+  {id:'s3c',t:'est',q:'Ab welchem Alter erlauben Instagram, TikTok, Snapchat und WhatsApp (in Europa) in ihren Regeln ein eigenes Konto? Schätze das Mindestalter.',min:8,max:18,step:1,unit:' Jahre',target:13,res:'Die Plattformen nennen in ihren Regeln 13 Jahre.',
    why:'Die großen Plattformen nennen in ihren Regeln 13 Jahre. WhatsApp hat die Grenze in Europa von 16 auf 13 gesenkt. Die EU-Kommission will, dass die Grenze auch wirklich durchgesetzt wird. Wie das aussehen soll, ist noch offen.',src:'Nach: Mimikama; Techbook; CIO.de'}]}
  ]},
 {id:'s4',tab:'4 Deine Fragen',title:'Was möchtest du klären?',place:'Station 4 · Wie geht es weiter?',
@@ -143,7 +198,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var tmp={};
 
 function allQs(st){var l=[];(st.qs||[]).forEach(function(q){l.push(q);});(st.blocks||[]).forEach(function(b){b.qs.forEach(function(q){l.push(q);});});return l;}
-function qIsAnswered(q){var a=S.a[q.id];if(q.t==='take')return true;if(q.optional)return true;if(q.t==='open')return !!(a&&a.v&&a.v.trim().length);return a&&a.v!=null;}
+function qIsAnswered(q){var a=S.a[q.id];if(q.t==='take')return true;if(q.optional)return true;if(q.t==='open')return !!(a&&a.v&&a.v.trim().length);return !!(a&&(a.done!==undefined?a.done:a.v!=null));}
 function stDone(st){return allQs(st).every(qIsAnswered);}
 
 function renderTabs(){var n=$('#tabs');n.innerHTML='';ST.forEach(function(st,i){var b=el('button',i===S.cur?'act':'',esc(st.tab)+(stDone(st)&&allQs(st).some(function(q){return S.a[q.id];})?'<span class="ck">✓</span>':''));b.onclick=function(){S.cur=i;save();render();window.scrollTo(0,0);};n.appendChild(b);});}
@@ -154,7 +209,7 @@ function rEst(q,box){var a=S.a[q.id];var val=a?a.v:(q.min+q.max)/2;
  var out=el('div','slval',fmt(val)+q.unit);var sl=el('input','sl');sl.type='range';sl.min=q.min;sl.max=q.max;sl.step=q.step;sl.value=val;sl.disabled=!!a;
  sl.oninput=function(){out.textContent=fmt(sl.value)+q.unit;};box.appendChild(out);box.appendChild(sl);
  if(!a){var b=el('button','btn','Schätzung festlegen');b.onclick=function(){S.a[q.id]={v:parseFloat(sl.value)};save();render(true);};box.appendChild(b);}
- else{var d=a.v-q.target;feedback(box,'info','Du hast '+fmt(a.v)+' Stunden geschätzt. Die Studie nennt etwa '+fmt(q.target)+' Stunden.',q.why,q.src);}}
+ else{box.appendChild(el('div','',barsHtml([['Dein Tipp',a.v],['Tatsächlich',q.target]],q.max,'')));feedback(box,'info','Du hast '+fmt(a.v)+q.unit+' geschätzt. '+q.res,q.why,q.src);}}
 function rChoice(q,box){var a=S.a[q.id];var wrap=el('div','opts');
  q.o.forEach(function(txt,i){var b=el('button','opt'+(a&&a.v===i?' sel':''),esc(txt));b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
  box.appendChild(wrap);if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
@@ -162,19 +217,37 @@ function rMc(q,box){var a=S.a[q.id];var wrap=el('div','opts');
  q.o.forEach(function(txt,i){var b=el('button','opt',esc(txt));if(a){b.disabled=true;if(i===q.c)b.className+=' right';else if(i===a.v)b.className+=' wrong';}
   b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
  box.appendChild(wrap);if(a){var ok=a.v===q.c;feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',q.why,q.src);}}
-function rFchoice(q,box){var a=S.a[q.id];var wrap=el('div','opts');
- q.o.forEach(function(txt,i){var b=el('button','opt'+(a?(q.ok[i]?(a.v===i?' right':''):(a.v===i?' wrong':'')):''),esc(txt));if(a)b.disabled=true;
-  b.onclick=function(){S.a[q.id]={v:i};save();render(true);};wrap.appendChild(b);});
+function rFchoice(q,box){var a=S.a[q.id];var tv=tmp[q.id];var view=(tv!=null)?tv:(a?a.v:null);var wrap=el('div','opts');
+ q.o.forEach(function(txt,i){var cls='opt';if(view!=null&&i===view)cls+=q.ok[i]?' right':' wrong';var b=el('button',cls,esc(txt));
+  b.onclick=function(){if(!a){S.a[q.id]={v:i};save();tmp[q.id]=null;}else tmp[q.id]=i;render(true);};wrap.appendChild(b);});
  box.appendChild(wrap);
- if(a){feedback(box,q.ok[a.v]?'ok':'bad',q.fb[a.v]);var f=el('div','box fact',esc(q.fact));f.appendChild(el('div','hint','Quelle: '+esc(q.factSrc)));box.appendChild(f);}}
-function rMatch(q,box){var a=S.a[q.id];var rows=el('div');var sels=[];
- q.rows.forEach(function(r,i){var row=el('div','mrow'+(a?(a.v[i]===r[1]?' good':' badr'):''));row.appendChild(el('div','',esc(r[0])));
-  var s=el('select');s.disabled=!!a;s.innerHTML='<option value="-1">Bitte wählen</option>'+q.opts.map(function(o,k){return '<option value="'+k+'"'+(a&&a.v[i]===k?' selected':'')+'>'+esc(o)+'</option>';}).join('');
-  s.onchange=function(){chk.disabled=sels.some(function(x){return x.value==='-1';});};sels.push(s);row.appendChild(s);
-  if(a&&a.v[i]!==r[1])row.appendChild(el('div','sol','Hier passt: '+esc(q.opts[r[1]])));rows.appendChild(row);});
- box.appendChild(rows);var chk=el('button','btn','Prüfen');chk.disabled=true;chk.style.marginTop='10px';
- chk.onclick=function(){S.a[q.id]={v:sels.map(function(x){return +x.value;})};save();render(true);};
- if(!a)box.appendChild(chk);else{var n=0;q.rows.forEach(function(r,i){if(a.v[i]===r[1])n++;});var all=n===q.rows.length;feedback(box,all?'ok':'bad',all?'Alles richtig.':n+' von '+q.rows.length+' richtig.',q.why);}}
+ if(view!=null){box.appendChild(el('div','',q.resp[view]));feedback(box,q.ok[view]?'ok':'bad',q.fb[view]);var f=el('div','box fact',esc(q.fact));f.appendChild(el('div','hint','Quelle: '+esc(q.factSrc)));box.appendChild(f);box.appendChild(el('div','hint','Du kannst auch die anderen Entscheidungen ausprobieren und sehen, wie es weitergehen könnte.'));}}
+function setAns(id,o){S.a[id]=o;save();}
+function rCards(q,box){var a=S.a[q.id]||null,n=q.rows.length,len=a?a.v.length:0,fbm=tmp[q.id]==='fb',show=fbm?len-1:len,stamp=q.style==='stamp';
+ var pg=el('div','prog');for(var i=0;i<n;i++){var c='';if(i<len&&!(i===show&&!fbm))c=a.v[i]===q.rows[i][1]?'ok':'no';else if(i===show)c='on';pg.appendChild(el('i',c));}box.appendChild(pg);
+ if(len>=n&&!fbm){var okn=0;q.rows.forEach(function(r,i){if(a.v[i]===r[1])okn++;});
+  var all=okn===n;feedback(box,all?'ok':'bad',all?'Alles richtig.':okn+' von '+n+' richtig.',q.why);
+  q.rows.forEach(function(r,i){var good=a.v[i]===r[1];if(good&&!stamp)return;var d=el('div','box');d.innerHTML=(good?'✔ ':'✘ ')+'<b>'+esc(r[0])+'</b><br>'+(good?'':'Besser: '+esc(q.opts[r[1]])+'. ')+esc(r[2]||'');box.appendChild(d);});return;}
+ var r=q.rows[show];box.appendChild(el('div','card',esc(r[0])));
+ var wrap=el('div',stamp?'stampopts':'opts');
+ q.opts.forEach(function(txt,i){var b=el('button',stamp?'stampbtn':'opt',esc(txt));
+  if(fbm){b.disabled=true;if(i===r[1])b.className+=' right';else if(i===a.v[show])b.className+=' wrong';}
+  else b.onclick=function(){var A=S.a[q.id]||{v:[],done:false};A.v.push(i);if(A.v.length>=n)A.done=true;tmp[q.id]='fb';setAns(q.id,A);render(true);};
+  wrap.appendChild(b);});box.appendChild(wrap);
+ if(fbm){var ok=a.v[show]===r[1];feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',r[2]||q.why);
+  var nx=el('button','btn gold',len>=n?'Ergebnis ansehen ›':'Nächste Karte ›');nx.style.marginTop='10px';nx.onclick=function(){tmp[q.id]=null;render(true);};box.appendChild(nx);}}
+function rMemory(q,box){var a=S.a[q.id],N=q.pairs.length;var T=tmp[q.id]||(tmp[q.id]={open:[],found:{},moves:0,lock:false});
+ if(!a)box.appendChild(el('div','hint','Decke zwei Karten auf. Zu jedem Zitat gehört genau ein Stichwort. Gefundene Paare bleiben liegen.'));
+ var g=el('div','mem');
+ q.perm.forEach(function(k){var pr=k%N,txt=k<N?q.pairs[pr][0]:q.pairs[pr][1];var isF=a||T.found[pr],isO=T.open.indexOf(k)>-1;
+  var b=el('button','mcard'+(isF?' up found':(isO?' up':'')),(isF||isO)?esc(txt):'?');
+  if(!isF&&!isO)b.onclick=function(){if(T.lock||T.open.length>1)return;T.open.push(k);
+   if(T.open.length===2){T.moves++;if(T.open[0]%N===T.open[1]%N){T.found[pr]=1;T.open=[];if(Object.keys(T.found).length===N){setAns(q.id,{v:T.moves,done:true});delete tmp[q.id];}}
+    else{T.lock=true;render(true);setTimeout(function(){T.open=[];T.lock=false;render(true);},1200);return;}}
+   render(true);};
+  g.appendChild(b);});box.appendChild(g);
+ if(a)feedback(box,'info','Geschafft in '+a.v+' Zügen.',q.why);}
+function barsHtml(rows,max,unit){var h='<div class="bars">';rows.forEach(function(r){h+='<div class="br"><span class="l">'+esc(r[0])+'</span><span class="b"><i style="width:'+Math.round(r[1]/max*100)+'%"></i></span><span class="v">'+fmt(r[1])+(unit||'')+'</span></div>';});return h+'</div>';}
 function rOrder(q,box){var a=S.a[q.id];var n=q.items.length;var placed=tmp[q.id]||(tmp[q.id]=[]);
  var wrap=el('div','ordwrap');var l=el('div'),r=el('div');l.appendChild(el('h4','','Zur Auswahl'));r.appendChild(el('h4','','Deine Reihenfolge'));
  q.perm.forEach(function(idx){var used=a?true:placed.indexOf(idx)>-1;var b=el('button','chip'+(used?' used':''),esc(q.items[idx]));b.disabled=used;
@@ -186,7 +259,7 @@ function rOrder(q,box){var a=S.a[q.id];var n=q.items.length;var placed=tmp[q.id]
   r.appendChild(s);}
  wrap.appendChild(l);wrap.appendChild(r);box.appendChild(wrap);
  if(!a&&placed.length)box.appendChild(el('div','hint','Zum Zurücknehmen tippe den zuletzt gesetzten Eintrag an.'));
- if(a){var ok=a.v.every(function(x,i){return x===i;});feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',q.why,q.src);}}
+ if(a){var ok=a.v.every(function(x,i){return x===i;});feedback(box,ok?'ok':'bad',ok?'Richtig.':'Nicht ganz.',q.why,q.src);if(q.bars){box.appendChild(el('div','hint','Anteil der Jugendlichen, die die App regelmäßig nutzen:'));box.appendChild(el('div','',barsHtml(q.bars,100,' %')));}}}
 function rMultiOpen(q,box){var a=S.a[q.id];var cur=tmp[q.id]||(tmp[q.id]=[]);var wrap=el('div','opts');
  q.o.forEach(function(txt,i){var b=el('button','opt',esc(txt));if(a){b.disabled=true;if(a.v.indexOf(i)>-1)b.className+=' sel';}else if(cur.indexOf(i)>-1)b.className+=' sel';
   b.onclick=function(){var k=cur.indexOf(i);if(k>-1)cur.splice(k,1);else cur.push(i);render(true);};wrap.appendChild(b);});
@@ -200,14 +273,47 @@ function rPick(q,box){var a=S.a[q.id];var cur=a?a.v.slice():(tmp[q.id]||(tmp[q.i
  if(!a){var chk=el('button','btn gold','Auswahl festhalten ('+cur.length+' von '+q.max+')');chk.style.marginTop='10px';chk.disabled=cur.length===0;chk.onclick=function(){S.a[q.id]={v:cur.slice()};delete tmp[q.id];save();render(true);};box.appendChild(chk);}
  else box.appendChild(el('div','hint','✓ Festgehalten. Du kannst die Auswahl noch ändern.'));
  if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
+function rGap(q,box){var a=S.a[q.id];var T=tmp[q.id]||(tmp[q.id]={v:q.ans.map(function(){return -1;}),cur:0});var v=a?a.v:T.v;
+ if(!a)box.appendChild(el('div','hint','Tippe ein Wort an, um die markierte Lücke zu füllen. Ein Tipp auf eine gefüllte Lücke leert sie.'));
+ var p=el('div','gaptext');
+ q.parts.forEach(function(x){if(typeof x==='string'){p.appendChild(document.createTextNode(x));return;}
+  var g=x,wi=v[g];var b=el('button','gp'+(wi>-1?' f':'')+(!a&&T.cur===g?' cur':'')+(a?(wi===q.ans[g]?' good':' badr'):''),wi>-1?esc(q.words[wi]):'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;');
+  if(!a)b.onclick=function(){v[g]=-1;T.cur=g;render(true);};p.appendChild(b);});
+ box.appendChild(p);
+ if(!a){var bank=el('div','wbank');q.words.forEach(function(w,wi){var b=el('button','wb',esc(w));b.disabled=v.indexOf(wi)>-1;
+   b.onclick=function(){var g=v[T.cur]===-1?T.cur:v.indexOf(-1);if(g<0)return;v[g]=wi;var nx=v.indexOf(-1);T.cur=nx<0?g:nx;render(true);};bank.appendChild(b);});box.appendChild(bank);
+  var chk=el('button','btn','Prüfen');chk.disabled=v.indexOf(-1)>-1;chk.onclick=function(){setAns(q.id,{v:v.slice(),done:true});delete tmp[q.id];render(true);};box.appendChild(chk);return;}
+ var n=0;q.ans.forEach(function(c,g){if(v[g]===c)n++;});var all=n===q.ans.length;
+ feedback(box,all?'ok':'bad',all?'Alles richtig.':n+' von '+q.ans.length+' Lücken richtig.',q.why);
+ if(!all){var l=[];q.ans.forEach(function(c,g){if(v[g]!==c)l.push(q.words[c]);});box.appendChild(el('div','hint','Richtig wäre: '+esc(l.join(', '))+'.'));}}
+function rSelf(q,box){var a=S.a[q.id];var ta=el('textarea');ta.placeholder=q.ph||'Schreibe hier …';ta.value=a?a.v:'';if(a)ta.readOnly=true;box.appendChild(ta);
+ if(!a){var b=el('button','btn gold','Vorschlag ansehen');b.style.marginTop='8px';b.onclick=function(){if(ta.value.trim().length<4){ta.focus();return;}setAns(q.id,{v:ta.value,done:true,ch:[]});render(true);};box.appendChild(b);
+  box.appendChild(el('div','hint','Schreibe zuerst deine eigene Antwort. Danach siehst du einen Vorschlag zum Vergleichen.'));return;}
+ box.appendChild(el('div','box fact','<b>So könnte eine Antwort aussehen:</b><br>'+esc(q.model)));
+ if(q.crit){box.appendChild(el('div','hint','Vergleiche mit deiner Antwort. Was hattest du auch?'));
+  q.crit.forEach(function(c,i){var l=el('label','chk');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!(a.ch&&a.ch[i]);cb.onchange=function(){a.ch=a.ch||[];a.ch[i]=cb.checked;save();};l.appendChild(cb);l.appendChild(el('span','',esc(c)));box.appendChild(l);});}
+ if(q.why)box.appendChild(el('div','box',esc(q.why)));}
 function rOpen(q,box){var a=S.a[q.id];var ta=el('textarea');ta.placeholder=q.ph||'';ta.value=a&&a.v?a.v:'';box.appendChild(ta);
  var b=el('button','btn gold','Festhalten');b.style.marginTop='8px';b.onclick=function(){S.a[q.id]={v:ta.value};save();render(true);};box.appendChild(b);
  if(a&&a.v&&a.v.trim())box.appendChild(el('div','hint','✓ Festgehalten.'));if(q.note)box.appendChild(el('div','hint',esc(q.note)));}
 function rTake(q,box){box.className='box fact';box.appendChild(el('h3','','Das nimmst du mit'));
  box.appendChild(el('ul','take','<li>Jugendliche sind im Durchschnitt etwa vier Stunden am Tag am Smartphone, WhatsApp ist die meistgenutzte App.</li><li>In einer Nachricht fehlen Stimme und Gesicht. Dasselbe Wort kann ganz unterschiedlich ankommen.</li><li>Von anderen Personen darf man Fotos nicht einfach verbreiten. Sie entscheiden selbst darüber.</li><li>Die großen Plattformen erlauben ein eigenes Konto ab 13 Jahren.</li>'));}
 
-var R={est:rEst,choice:rChoice,mc:rMc,fchoice:rFchoice,match:rMatch,order:rOrder,'multi-open':rMultiOpen,pick:rPick,open:rOpen,take:rTake};
-function renderQ(q,parent){var box=el('div','q'+(['mc','match','order'].indexOf(q.t)>-1&&S.a[q.id]?' done':''));if(q.q)box.appendChild(el('div','qh',esc(q.q)));R[q.t](q,box);parent.appendChild(box);}
+function rFeed(q,box){var a=S.a[q.id]||{v:[],done:false};var liked=a.v;var score={};liked.forEach(function(i){var t=q.posts[i].t;score[t]=(score[t]||0)+1;});
+ var order=q.posts.map(function(p,i){return i;}).sort(function(x,y){var d=(score[q.posts[y].t]||0)-(score[q.posts[x].t]||0);return d||x-y;});
+ var prev=tmp[q.id+'o'];tmp[q.id+'o']=order.slice();
+ box.appendChild(el('div','feedh','📱 Dein Feed'));
+ order.forEach(function(i,pos){var p=q.posts[i];var L=liked.indexOf(i)>-1;var d=el('div','post'+(L?' liked':'')+(prev&&prev.indexOf(i)!==pos?' flash':''));
+  d.innerHTML='<span class="tp">'+p.e+'</span><div><b>'+esc(p.w)+'</b><small>'+esc(p.x)+'</small></div>';
+  var h=el('button','heart',L?'❤️':'🤍');h.setAttribute('aria-label',L?'Gefällt mir zurücknehmen':'Gefällt mir');
+  h.onclick=function(){var A=S.a[q.id]||{v:[],done:false};var k=A.v.indexOf(i);if(k>-1)A.v.splice(k,1);else A.v.push(i);A.done=A.v.length>=q.need;setAns(q.id,A);render(true);};d.appendChild(h);box.appendChild(d);});
+ box.appendChild(el('div','hint',liked.length+' von '+q.need+' Beiträgen mit ❤️ markiert.'));
+ if(a.done)feedback(box,'info','Schau dir an, in welcher Reihenfolge die Beiträge jetzt stehen.');}
+function rChatplay(q,box){var i=tmp[q.id]||0;box.appendChild(el('div','',chat('Chat „Training“',[['l','Mia','Kommst du heute zum Training?'],['r','Jonas',q.v[i]]])));
+ var bar=el('div','chipbar');q.v.forEach(function(t,k){var b=el('button',k===i?'on':'',esc(t));b.onclick=function(){tmp[q.id]=k;render(true);};bar.appendChild(b);});box.appendChild(bar);
+ box.appendChild(el('div','hint','Die Wörter bleiben gleich. Tippe die Varianten an und achte darauf, wie sich die Nachricht anfühlt. Hier gibt es nichts zu bewerten.'));}
+var R={est:rEst,choice:rChoice,mc:rMc,fchoice:rFchoice,gap:rGap,selfcheck:rSelf,feed:rFeed,chatplay:rChatplay,order:rOrder,'multi-open':rMultiOpen,pick:rPick,open:rOpen,take:rTake};
+function renderQ(q,parent){var box=el('div','q'+(['mc','gap','order'].indexOf(q.t)>-1&&qIsAnswered(q)?' done':''));if(q.q)box.appendChild(el('div','qh',esc(q.q)));R[q.t](q,box);parent.appendChild(box);}
 
 function render(keep){var y=window.scrollY;renderTabs();var st=ST[S.cur],m=$('#main');m.innerHTML='';
  m.appendChild(el('h2','',esc(st.title)));m.appendChild(el('p','place',esc(st.place)));
