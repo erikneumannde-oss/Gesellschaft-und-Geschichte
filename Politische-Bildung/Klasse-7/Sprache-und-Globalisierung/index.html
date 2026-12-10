@@ -273,8 +273,8 @@ var ST=[
  ]},
 /* ---------- 5 neu ---------- */
 {teil:2,num:5,ico:"📱",col:"#0f7ba8",name:"Sprache im Netz",muster:"Kommunikation und Globalisierung",place:"Chatten, abkürzen, anpassen",
- intro:"<p class=\"lead\">Im Chat schreiben wir anders als in einem Brief. Wir kürzen ab, nutzen Emojis und mischen Sprachen. Wichtig ist, dass man die Sprache zur Situation passend wählt.</p>",
- card:"Wir passen unsere Sprache an die Situation an. Im Netz mischen sich Sprachen schnell, deshalb sollte man Abkürzungen nur benutzen, wenn alle sie verstehen.",
+ intro:"<p class=\"lead\">Im Chat schreiben wir anders als in einem Brief. Wir nutzen neue Wörter und Emojis und mischen Sprachen. Wichtig ist, dass man die Sprache zur Situation passend wählt.</p>",
+ card:"Wir passen unsere Sprache an die Situation an. Im Netz mischen sich Sprachen schnell. Neue Wörter sind nur für die da, die sie kennen, deshalb sollte man sie dann benutzen, wenn alle mitkommen.",
  tasks:[
   {id:"n1",type:"classify",style:"stamp",title:"Chat oder Brief?",tag:"Entscheiden",
    text:"Welche Sprache passt besser zur Situation: lockere Chat-Sprache oder sorgfältige, höfliche Sprache?",
@@ -286,11 +286,11 @@ var ST=[
     {t:"Ein Sticker-Gruß im Klassenchat zum Geburtstag",a:0,e:"Im Klassenchat unter Gleichaltrigen passt lockere Sprache, solange niemand ausgeschlossen wird."},
     {t:"Ein Brief an eine Behörde wegen einer Anmeldung",a:1,e:"Behörden erwarten höfliche, klare Sprache."}],
    foot:"Gute Kommunikation heißt auch: Ich wähle Wörter, die zu meinem Gegenüber und zur Situation passen."},
-  {id:"n2",type:"pairs",title:"Was heißt das?",tag:"Zuordnen",
-   text:"Diese Abkürzungen kommen oft im Chat vor. Tippe links die Abkürzung an und rechts die Bedeutung.",
-   people:[{k:"b",n:"BRB"},{k:"i",n:"IDK"},{k:"m",n:"MFG"},{k:"l",n:"LOL"}],
-   descs:[{k:"m",t:"Mit freundlichen Grüßen (deutsch)"},{k:"l",t:"Laughing out loud, also „laut lachend“ (englisch)"},{k:"b",t:"Be right back, also „bin gleich wieder da“ (englisch)"},{k:"i",t:"I don’t know, also „ich weiß nicht“ (englisch)"}],
-   end:"Du siehst: Englische Abkürzungen sind durch das Internet in viele Sprachen gewandert. Wenn nicht alle sie kennen, kommt es leicht zu Missverständnissen."}
+  {id:"n2",type:"pairs",title:"Jugendwörter",tag:"Zuordnen",
+   text:"Diese vier Wörter gehören zu den Jugendwörtern der letzten Jahre. Tippe links ein Wort an und rechts die passende Bedeutung.",
+   people:[{k:"c",n:"cringe"},{k:"l",n:"lowkey"},{k:"d",n:"das crazy"},{k:"t",n:"tuff"}],
+   descs:[{k:"t",t:"stark, cool, beeindruckend"},{k:"c",t:"peinlich, zum Fremdschämen"},{k:"d",t:"Ausruf: Das ist verrückt oder unglaublich!"},{k:"l",t:"ein bisschen, irgendwie, eher heimlich"}],
+   end:"Alle vier Wörter haben englische Wurzeln. „das crazy“ mischt sogar ein deutsches „das“ mit dem englischen „crazy“. Jugendsprache wechselt schnell: Das Jugendwort des Jahres 2008 war „Gammelfleischparty“ für eine Party für Ältere. Frage doch einmal Eltern oder Großeltern, welche Wörter bei ihnen früher angesagt waren."}
  ]},
 /* ---------- 6 ---------- */
 {teil:2,num:6,ico:"⚖️",col:"#2563c9",name:"Dein Urteil",muster:"Sprache im Wandel",place:"Wie siehst du das?",
@@ -585,7 +585,7 @@ function viewEnd(){
  });
  d.appendChild(el("h3","","Zum Weiterdenken"));
  d.appendChild(el("div","box","<ol style=\"margin:0;padding-left:20px\"><li>Welche Wörter aus anderen Sprachen benutzt du jeden Tag? Kennst du ihre Herkunft?</li><li>Was würde verloren gehen, wenn eine Sprache aus deiner Familie oder Umgebung verschwände?</li><li>Wäre es gut, wenn alle Menschen dieselbe Sprache sprächen? Was spricht dafür, was dagegen?</li></ol>"));
- d.appendChild(el("details","","<summary>Quellen und Hinweise</summary><p>Zahlen zu Sprachen und Sprecherzahlen nach der Datenbank Ethnologue (2025), wiedergegeben bei Britannica, Statista und Al Jazeera. Angaben zu bedrohten Sprachen nach UNESCO-Schätzungen, wiedergegeben unter anderem von der Deutschen UNESCO-Kommission, dem SRF und Forschung &amp; Lehre. Wortherkünfte und Scheinanglizismen nach gängigen Nachschlagewerken und Sprachmagazinen (zum Beispiel Qantara, SRF, Statista). Die Aussage zu Lehnwörtern und Satzbau stammt aus einer Veröffentlichung der Universität Potsdam. Alle Beispiele sind für den Unterricht vereinfacht.</p>"));
+ d.appendChild(el("details","","<summary>Quellen und Hinweise</summary><p>Zahlen zu Sprachen und Sprecherzahlen nach der Datenbank Ethnologue (2025), wiedergegeben bei Britannica, Statista und Al Jazeera. Angaben zu bedrohten Sprachen nach UNESCO-Schätzungen, wiedergegeben unter anderem von der Deutschen UNESCO-Kommission, dem SRF und Forschung &amp; Lehre. Wortherkünfte und Scheinanglizismen nach gängigen Nachschlagewerken und Sprachmagazinen (zum Beispiel Qantara, SRF, Statista). Die Jugendwörter stammen aus den Listen zum Jugendwort des Jahres (Langenscheidt). Die Aussage zu Lehnwörtern und Satzbau stammt aus einer Veröffentlichung der Universität Potsdam. Alle Beispiele sind für den Unterricht vereinfacht.</p>"));
  var row=el("div","row noprint");
  var pr=el("button","btn","Seite drucken");pr.onclick=function(){window.print();};
  var back=el("button","btn ghost","← Zurück");back.onclick=function(){go(ST.length-1);};
