@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster der Krise – Wie Demokratien ins Wanken geraten</title>
+<link rel="icon" type="image/png" href="../../../icons/icon-192.png">
+<style>
+:root{--night:#14182c;--night2:#1e2548;--linen:#f6f0e3;--paper:#fffaf0;--ink:#1f1c2b;--soft:#6a657a;--line:#e2d9c3;
+--t1:#c98f12;--t2:#b93a27;--t3:#1f827b;--t4:#7a4a9a;--t5:#c0446f;--t6:#3f8443;--ok:#2d8a4e;--bad:#b3261e;--c:var(--t1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+background-color:var(--night);
+background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 7px),radial-gradient(1000px 500px at 50% -10%,#2b3470 0,transparent 70%)}
+.wrap{max-width:880px;margin:0 auto;padding:10px 12px 90px}
+.toplinks{display:flex;gap:16px;font-size:.82rem;padding:2px 2px 8px}
+.toplinks a{color:#bfc6ee;text-decoration:none}
+.toplinks a:hover{text-decoration:underline}
+header.top{color:#fff;padding:2px 2px 6px}
+header.top h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;line-height:1.15;letter-spacing:.01em}
+header.top small{display:block;color:#bfc6ee;font-size:.84rem;margin-top:2px}
+nav#thread{display:flex;gap:0;align-items:center;margin:8px 0 12px;overflow-x:auto;padding:4px 2px 8px}
+nav#thread .lnk{flex:1 0 14px;height:4px;background:rgba(255,255,255,.22);min-width:12px}
+nav#thread .lnk.on{background:linear-gradient(90deg,var(--a),var(--b))}
+.spool{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:rgba(10,12,30,.7);color:#e9ecff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;position:relative;display:grid;place-items:center}
+.spool.done{background:var(--c);border-color:var(--c);color:#fff}
+.spool.done::after{content:"✓";position:absolute;right:-5px;top:-6px;background:#fff;color:var(--c);width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.spool.cur{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25);transform:scale(1.08)}
+.spool.home{width:36px;height:36px;font-size:1rem}
+main{background:var(--linen);border-radius:18px;padding:0 0 22px;box-shadow:0 18px 44px rgba(0,0,0,.45);overflow:hidden;position:relative}
+main::before{content:"";display:block;height:10px;background:repeating-linear-gradient(90deg,var(--c) 0 14px,transparent 14px 20px)}
+.in{padding:16px 18px 0}
+h2{margin:0 0 2px;font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.2;color:var(--c)}
+.place{color:var(--soft);font-size:.9rem;margin:0 0 12px}
+h3{margin:18px 0 6px;font-size:1.02rem;color:var(--ink)}
+p{margin:0 0 10px}
+.lead{font-size:1.05rem}
+.box{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:12px 0}
+.box.lupe{border-left-color:var(--t5);background:#fff1f5}
+.box.warn{border-left-color:#8a6d1d;background:#fff6dc}
+.box b.k{color:var(--c)}
+.task{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;border-top:6px solid var(--c)}
+.task.done{border-color:#b9dcc6;border-top-color:var(--ok)}
+.task .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.task .th b{font-size:1.04rem}
+.tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#efe7d4;color:#5b5240}
+.tag.opt{background:#e8eefc;color:#33478a}
+.tag.ok{background:#d9f1e2;color:#1d6a3a}
+.btn{border:none;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--c);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 18px 0;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:.85rem;color:var(--soft)}
+.fb{margin:8px 0 0;padding:9px 12px;border-radius:10px;font-size:.93rem}
+.fb.good{background:#e3f5ea;border:1px solid #a9d9bb}
+.fb.bad{background:#fdeaea;border:1px solid #efb5b0}
+.fb.neu{background:#eef1fb;border:1px solid #cdd5f0}
+/* Wahl-Karten */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.who button{border:3px solid var(--line);border-radius:14px;background:#fff;padding:10px 8px 12px;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.who button.sel{border-color:var(--c);background:#fff7e3;box-shadow:0 0 0 3px rgba(201,143,18,.25)}
+.who .face{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:#fff}
+.who b{font-size:1rem}.who small{color:var(--soft);font-size:.8rem;line-height:1.3}
+@media(max-width:600px){.who{grid-template-columns:1fr}.who button{flex-direction:row;align-items:center;gap:12px}}
+/* Diagramm */
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.chart .col{background:#fbf7ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.chart .lab{font-size:.84rem;color:var(--soft);min-height:2.6em}
+.chart .num{font-family:Georgia,serif;font-size:2rem;font-weight:700;line-height:1.1}
+.chart .bar{height:20px;border-radius:10px;background:#e8dfc8;overflow:hidden;margin-top:6px}
+.chart .bar i{display:block;height:100%;width:0;border-radius:10px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:560px){.chart{grid-template-columns:1fr}}
+.slide{width:100%;margin:12px 0 2px;accent-color:var(--c);height:34px}
+.ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--soft);gap:6px}
+.ticks span{flex:1;text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
+/* Klassifizieren */
+.items{display:grid;gap:10px;margin-top:8px}
+.item{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7}
+.item.ok{border-color:#9fd2b3;background:#f4fbf6}
+.item .q{font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--c)}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.chip.wrong{background:#f6dcda;border-color:#d8938d;color:#7a1f19;text-decoration:line-through}
+.chip:disabled{cursor:default}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stamp{border:3px solid;border-radius:10px;padding:10px 6px;font:inherit;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:transparent;cursor:pointer;min-height:48px;transition:transform .15s}
+.stamp.a{color:#1d6a3a;border-color:#1d6a3a}.stamp.b{color:#9b2a1f;border-color:#9b2a1f}
+.stamp:hover:not(:disabled){transform:rotate(-2deg) scale(1.03)}
+.stamp.good{background:#1d6a3a;color:#fff;transform:rotate(-3deg);animation:st .35s}
+.stamp.bad{background:#9b2a1f;color:#fff;transform:rotate(3deg);animation:st .35s}
+.stamp.dim{opacity:.35}
+@keyframes st{0%{transform:scale(1.4) rotate(-12deg);opacity:.2}100%{opacity:1}}
+/* Schritte */
+.steps{display:grid;gap:10px;margin-top:8px}
+.step{border-left:5px solid var(--c);background:#fffdf7;border-radius:0 12px 12px 0;padding:9px 12px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.step .d{font-weight:800;color:var(--c);font-size:.88rem}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rate .chip.r0.sel{background:#4f8a52;border-color:#4f8a52;color:#fff}
+.rate .chip.r1.sel{background:#d69a1d;border-color:#d69a1d;color:#fff}
+.rate .chip.r2.sel{background:#b93a27;border-color:#b93a27;color:#fff}
+.meter{display:flex;gap:4px;margin:10px 0 4px}
+.meter i{flex:1;height:22px;border-radius:6px;background:#e8dfc8}
+.meter i.r0{background:#4f8a52}.meter i.r1{background:#d69a1d}.meter i.r2{background:#b93a27}
+/* Abstimmung */
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.vote button{border:3px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-weight:800;padding:12px 6px;cursor:pointer;min-height:56px}
+.vote button.sel{border-color:var(--c);background:#e7f5f4}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 4px;font-weight:800;color:#fff;font-size:.9rem}
+.split b{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:480px){.vote{grid-template-columns:1fr}}
+/* Zuordnung */
+.pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:8px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.pbtn.sel{border-color:var(--c);box-shadow:0 0 0 3px rgba(192,68,111,.22)}
+.pbtn.done{border-color:var(--ok);background:#eaf7ef;cursor:default}
+.pbtn.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}}
+/* Perspektiven */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.tabs button.act{background:var(--c);border-color:var(--c);color:#fff}
+.tabs button.seen:not(.act)::after{content:" ✓";color:var(--ok)}
+/* MC */
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:#e5f6ec}
+.opt.wrong{border-color:#d8938d;background:#fbeceb;text-decoration:line-through;color:#7a1f19}
+/* Multi */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;margin-top:8px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--c);flex:none}
+.chk.good{border-color:#9fd2b3;background:#f4fbf6}.chk.bad{border-color:#e3a7a1;background:#fdf1f0}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fffdf7}
+.diary{margin:16px 18px 0;background:#fdf3d8;border:1px solid #e5cf93;border-radius:4px 14px 14px 4px;padding:12px 14px 12px 18px;position:relative;font-family:Georgia,"Times New Roman",serif;box-shadow:3px 3px 0 rgba(0,0,0,.08)}
+.diary::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(#c9ac5a 0 6px,transparent 6px 12px)}
+.diary small{display:block;font-family:"Segoe UI",system-ui,sans-serif;color:#8a6d1d;font-size:.76rem;margin-bottom:4px}
+.diary em{font-size:1.02rem;line-height:1.55}
+/* Ende */
+.band{display:flex;gap:12px;align-items:center;border-radius:12px;padding:10px 14px;margin:8px 0;color:#fff}
+.band b{font-family:Georgia,serif;font-size:1.05rem}.band span{font-size:.92rem;opacity:.96;display:block}
+.band .n{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700}
+.hero{width:100%;height:auto;display:block;margin:2px 0 10px}
+footer{color:#aab1da;font-size:.78rem;text-align:center;padding:14px 8px 0}
+@media print{body{background:#fff}.toplinks,nav#thread,.nextbar,.noprint,footer,#dc-root{display:none!important}main{box-shadow:none;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toplinks"><a href="../index.html">← Zurück zu Klasse 10</a><a href="../../../index.html">⌂ Startseite</a></div>
+  <header class="top"><h1>Muster der Krise</h1><small>Wie Demokratien ins Wanken geraten – ein Lernspiel für Klasse 10</small></header>
+  <nav id="thread" aria-label="Stationen"></nav>
+  <main id="main"></main>
+  <footer>Es werden keine Daten gesendet oder ausgewertet. Dein Stand bleibt nur in diesem Browser.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="mdk-v1";
+function fresh(){return {cur:"intro",who:null,a:{}};}
+var S=(function(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.a&&"cur" in j)return j;}catch(e){}return fresh();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var PERS={
+ clara:{name:"Clara Brandt",ico:"C",col:"#c0446f",txt:"22, Stenotypistin in Berlin. Sie liest jeden Abend Zeitung und wählt, seit sie 20 ist."},
+ emil:{name:"Emil Kowalski",ico:"E",col:"#1f827b",txt:"24, Schlosser in Duisburg. Seit der Werksschließung ohne Arbeit."},
+ ruth:{name:"Ruth Lehmann",ico:"R",col:"#7a4a9a",txt:"17, Schülerin in Breslau. Ihr Vater führt ein kleines Kaufhaus."}
+};
+
+/* ---------------- Stationen ---------------- */
+var ST=[
+{id:"s1",ico:"1",name:"Wenn alles wackelt",muster:"Krise und Angst",col:"#c98f12",place:"Deutschland, 1929 bis 1932",
+ intro:"<p>Im Oktober 1929 bricht in New York die Börse zusammen. Amerikanische Geldgeber ziehen ihre Kredite aus Deutschland ab. Firmen gehen pleite, Menschen werden entlassen. Erst sind es zwei Millionen ohne Arbeit, dann immer mehr.</p><div class=\"box lupe\"><b>🔍 Frag dich beim Spielen:</b> Wer war von der Krise besonders betroffen – und über wen wurde in den Zeitungen kaum gesprochen?</div>",
+ tasks:[
+  {id:"s1a",type:"chart",title:"Der Krisen-Regler",tag:"Ausprobieren",
+   text:"Schiebe den Regler durch drei Zeitpunkte und beobachte beide Balken. Alle drei Punkte musst du einmal angesehen haben.",
+   pts:[
+    {lab:"Vor der Krise · Arbeitslose 1929, Wahl 1928",a:1.9,v:3,note:"Die NSDAP ist 1928 noch eine Splitterpartei. Etwa 1,9 Millionen Menschen sind arbeitslos."},
+    {lab:"Mitten in der Krise · 1930",a:3.1,v:18,note:"Es gibt mehr als drei Millionen Arbeitslose. Bei der Reichstagswahl im September 1930 wird die NSDAP zweitstärkste Partei."},
+    {lab:"Tiefpunkt · 1932",a:5.6,v:37,note:"Rund 5,6 Millionen Menschen sind ohne Arbeit. Bei der Wahl im Juli 1932 wird die NSDAP stärkste Partei."}
+   ]},
+  {id:"s1b",type:"multi",title:"Was sagt die Grafik – und was nicht?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei allen Aussagen, die stimmen.",
+   items:[
+    {t:"Die Krise hat die Diktatur nicht allein verursacht, aber begünstigt.",ok:true,e:"Richtig. Die Krise hat die Machtübernahme nicht verursacht, aber möglich gemacht und beschleunigt."},
+    {t:"Wer 1932 ohne Arbeit war, hat zwangsläufig die NSDAP gewählt.",ok:false,e:"Falsch. Viele Arbeitslose wählten andere Parteien oder gar nicht. Eine Zahl sagt nichts über einzelne Menschen."},
+    {t:"Die Grafik beweist, dass nur die Arbeitslosigkeit die NSDAP stark machte.",ok:false,e:"Falsch. Zwei Zahlen, die gleichzeitig steigen, sind noch kein Beweis für eine einzige Ursache."},
+    {t:"Zeitgleich mit der Zahl der Arbeitslosen stieg der Stimmenanteil der NSDAP.",ok:true,e:"Richtig. Das lässt sich an den Balken ablesen."},
+    {t:"Die Zahlen allein erklären nicht, warum sich Menschen so entschieden.",ok:true,e:"Richtig. Dazu kamen zum Beispiel Wut, Angst und das Misstrauen gegenüber der Politik."}
+   ]}
+ ],
+ card:"Wenn viele Menschen Angst um ihre Zukunft haben, finden einfache Versprechen leichter Gehör.",
+ diary:{clara:"Berlin, Winter 1931. Im Büro wurden schon wieder zwei Kolleginnen entlassen. Ich lese jeden Abend die Zeitung und frage mich, ob ich die Nächste bin.",
+  emil:"Duisburg, 1931. Seit anderthalb Jahren ohne Arbeit. Auf der Straße verspricht jeder, er habe die Lösung. Ich will nur wieder eine Lohntüte nach Hause bringen.",
+  ruth:"Breslau, 1931. Papas Laden läuft schlecht, weil alle weniger kaufen. Er sagt, das gehe allen so. Mama sagt, bald werde es wieder besser."}},
+
+{id:"s2",ico:"2",name:"Schuld sind die anderen",muster:"Sündenböcke",col:"#b93a27",place:"Deutschland, 1919 bis 1933",
+ intro:"<p>Krisen sind kompliziert. Eine Gruppe als Schuldige zu nennen, ist einfach. Prüfe, welche Behauptungen aus der Zeit einen wahren Kern haben und welche nicht.</p><div class=\"box lupe\"><b>🔍 Frag dich beim Spielen:</b> Wen trifft die Schuldzuweisung – und wer widerspricht ihr öffentlich?</div>",
+ tasks:[
+  {id:"s2a",type:"classify",style:"stamp",title:"Der Stempel-Check",tag:"Prüfen",
+   text:"Stempel jede Behauptung: Stimmt sie oder stimmt sie nicht? Danach erfährst du den Hintergrund.",
+   labels:["stimmt","stimmt nicht"],
+   items:[
+    {t:"Ab Herbst 1929 zogen ausländische Geldgeber ihre Kredite aus Deutschland ab, viele Firmen gingen pleite.",a:0,e:"Das stimmt. Die Krise kam von außen und traf Deutschland besonders hart."},
+    {t:"Deutschland verlor den Ersten Weltkrieg nur, weil Politiker dem Heer in den Rücken fielen („Dolchstoß“).",a:1,e:"Das stimmt nicht. Die Militärführung selbst forderte im Herbst 1918 einen Waffenstillstand. Die „Dolchstoßlegende“ lenkte von eigener Verantwortung ab."},
+    {t:"Jüdische Mitbürgerinnen und Mitbürger haben die Wirtschaftskrise verursacht.",a:1,e:"Das stimmt nicht. Die Krise hatte weltweite Ursachen. Die Behauptung ist Hetze und hatte keine Belege."},
+    {t:"Der Vertrag von Versailles legte Deutschland hohe Zahlungen auf.",a:0,e:"Das stimmt. Dieser wahre Kern wurde aber oft benutzt, um mit Wut Politik zu machen. Ein echtes Problem macht eine falsche Schuldzuweisung nicht wahr."},
+    {t:"Verheiratete Frauen mit einem Job sind schuld daran, dass Männer arbeitslos sind.",a:1,e:"Das stimmt nicht. Die Kampagne gegen „Doppelverdiener“ schob die Schuld auf berufstätige Frauen, obwohl die Krise weltweite Ursachen hatte."}
+   ],order:[0,1,2,3,4]},
+  {id:"s2b",type:"mc",title:"Wem nützt der Sündenbock?",tag:"Entscheiden",
+   text:"Warum greifen Politiker in Krisen gern zu Sündenböcken?",
+   opts:["Sie lenken von den Ursachen ab und schaffen ein gemeinsames Feindbild.","Sie lösen damit nachweislich die Probleme, die Menschen belasten.","Sie zeigen damit, dass sie die Lage besonders genau untersucht haben.","Sie stärken damit das Vertrauen in unabhängige Gerichte und Medien."],
+   ok:0,e:"Genau. Ein Sündenbock macht ein kompliziertes Problem scheinbar einfach – und löst es doch nicht."}
+ ],
+ card:"Schuld sind immer bestimmte andere – nie die komplizierten Ursachen.",
+ diary:{clara:"Heute im Betrieb: Eine Kollegin sagt, verheiratete Frauen sollten ihre Stelle räumen. Ich bin nicht verheiratet, aber ich habe Angst, dass bald auch ich gemeint bin.",
+  emil:"Auf dem Platz hat einer laut erklärt, wer an unserer Not schuld ist. Es klang so einfach. Aber meine Not kommt doch von der Fabrik, die zugemacht hat?",
+  ruth:"In der Schule hat jemand etwas über Juden gesagt, das einfach nicht stimmt. Die Lehrerin hat nichts gesagt. Das hat mich mehr verletzt als der Satz."}},
+
+{id:"s3",ico:"3",name:"Schritt für Schritt",muster:"Schleichende Grenzverschiebung",col:"#1f827b",place:"Deutschland, 1933",
+ intro:"<p>Die Weimarer Republik wurde nicht an einem Tag abgeschafft. Es waren viele einzelne Schritte, die meist mit Sicherheit und Ordnung begründet wurden. Du siehst sie nacheinander und gibst jedem Schritt einen Eindruck.</p><div class=\"box lupe\"><b>🔍 Frag dich beim Spielen:</b> Wer sagte damals Nein – und was kostete sie oder ihn das?</div>",
+ tasks:[
+  {id:"s3a",type:"steps",title:"Das Gewöhnungs-Barometer",tag:"Einschätzen",
+   text:"Decke einen Schritt nach dem anderen auf. Wie wirkt er auf dich, wenn du nur diesen Schritt kennst?",
+   rates:["Noch normal","Beunruhigend","Alarm"],
+   steps:[
+    {d:"30. Januar 1933",t:"Reichspräsident Hindenburg ernennt Adolf Hitler zum Reichskanzler. Das geschieht nach den Regeln der Verfassung."},
+    {d:"28. Februar 1933",t:"Nach dem Reichstagsbrand erlässt der Reichspräsident eine Notverordnung. Sie setzt Grundrechte wie Presse- und Versammlungsfreiheit außer Kraft."},
+    {d:"23. März 1933",t:"Das Ermächtigungsgesetz erlaubt der Regierung, Gesetze ohne Zustimmung des Parlaments zu erlassen."},
+    {d:"7. April 1933",t:"Das Berufsbeamtengesetz erlaubt, jüdische und politisch unerwünschte Beamte zu entlassen."},
+    {d:"2. Mai 1933",t:"Die Gewerkschaftshäuser werden besetzt, die freien Gewerkschaften zerschlagen."},
+    {d:"14. Juli 1933",t:"Ein Gesetz verbietet die Neubildung von Parteien. Es bleibt nur noch die NSDAP."}
+   ],
+   end:"Zwischen dem ersten und dem letzten Schritt lagen nur etwa fünfeinhalb Monate. Kein einzelner Schritt hat alles entschieden, aber jeder machte den nächsten leichter. Wann der Punkt ohne Rückkehr war, diskutieren Historikerinnen und Historiker bis heute."},
+  {id:"s3b",type:"vote",title:"Du stimmst ab",tag:"Entscheiden",
+   text:"23. März 1933, Krolloper in Berlin (das Reichstagsgebäude ist nach dem Brand nicht benutzbar). Du bist Abgeordnete/r einer bürgerlichen Partei der Mitte. Im Saal und davor stehen SA-Männer. 81 Mandate der KPD sind gestrichen, viele ihrer Abgeordneten sind verhaftet oder geflohen. Die Regierung sagt, das Gesetz solle „die Not von Volk und Reich“ beheben. Die SPD will mit Nein stimmen. Wie entscheidest du dich?",
+   opts:["Ja","Nein","Nicht abstimmen"],
+   res:{y:444,n:94},
+   after:"Tatsächlich stimmten 444 Abgeordnete mit Ja und 94 mit Nein. Alle Nein-Stimmen kamen von der SPD. Dafür stimmten NSDAP, DNVP, Zentrum, Bayerische Volkspartei und Deutsche Staatspartei. Die KPD konnte nicht mehr mitstimmen.",
+   quote:"SPD-Fraktionschef Otto Wels sagte in seiner Rede: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“",
+   lesson:"Das Muster: Entscheidungen unter Druck, mit dem Versprechen von Ruhe und Ordnung. Danach durfte das Parlament nicht mehr mitentscheiden."}
+ ],
+ card:"Kein Schritt allein sieht nach Diktatur aus – zusammen sind sie es. Kontrolle wird Stück für Stück abgebaut.",
+ diary:{clara:"Februar 1933. Die Zeitung ist plötzlich voller Verordnungen. Ich verstehe nicht alles, aber es heißt, vieles sei nun „zum Schutz“ verboten.",
+  emil:"März 1933. Ordnung soll es jetzt geben, und Arbeit. Mein Nachbar, der in der Gewerkschaft war, ist plötzlich verschwunden. Niemand fragt nach.",
+  ruth:"April 1933. Vor Papas Laden stehen Männer in Uniform und schreiben etwas an die Scheibe. Nachbarn gehen schnell vorbei, ohne zu schauen."}},
+
+{id:"s4",ico:"4",name:"Wer erzählt die Geschichte?",muster:"Gelenkte Information",col:"#7a4a9a",place:"Deutschland, 1933",
+ intro:"<p>Im März 1933 entsteht das Reichsministerium für Volksaufklärung und Propaganda. Rundfunk und Zeitungen werden schrittweise unter Kontrolle gebracht, am 10. Mai 1933 werden Bücher verbrannt. Wer die Information lenkt, lenkt, was Menschen für wahr halten.</p><div class=\"box lupe\"><b>🔍 Frag dich beim Spielen:</b> Wessen Stimme hörst du – und wessen nicht?</div>",
+ tasks:[
+  {id:"s4a",type:"classify",style:"chips",title:"Die Slogan-Werkstatt",tag:"Zuordnen",
+   text:"Diese Sprüche sind erfunden. Welcher Trick steckt in jedem? Tippe die passende Bezeichnung an.",
+   labels:["Feindbild","Angst machen","Einfache Lösung","Wir-Gefühl","Entweder-oder"],
+   items:[
+    {t:"„Ein Strich auf dem Zettel, und die Krise ist Geschichte.“",a:2,e:"Einfache Lösung: ein komplexes Problem wird mit einem Satz „erledigt“."},
+    {t:"„Die da oben und die Fremden nehmen uns alles!“",a:0,e:"Feindbild: Andere werden zu Schuldigen erklärt, ohne Belege."},
+    {t:"„Entweder du bist für uns oder gegen das ganze Land.“",a:4,e:"Entweder-oder: Zwischentöne und Kritik werden unmöglich gemacht."},
+    {t:"„Wenn wir jetzt nicht handeln, geht morgen alles unter!“",a:1,e:"Angst machen: Wer Angst hat, prüft weniger und will schnelle Entscheidungen."},
+    {t:"„Wir sind das wahre Volk und halten fest zusammen!“",a:3,e:"Wir-Gefühl: Wer „dazugehört“, wird betont – und andere werden dadurch ausgeschlossen."}
+   ],
+   foot:"Diese Tricks gibt es nicht nur in der Politik: Du findest sie auch in Werbung und in sozialen Netzwerken, und Menschen aller Richtungen benutzen sie. Entscheidend ist, ob sie bewusst eingesetzt werden, um Nachfragen zu verhindern."},
+  {id:"s4b",type:"classify",style:"chips",title:"Was macht Informationen glaubwürdig?",tag:"Zuordnen",optional:true,
+   text:"Ist das ein starkes oder ein schwaches Zeichen dafür, dass eine Meldung verlässlich ist?",
+   labels:["starkes Zeichen","schwaches Zeichen"],
+   items:[
+    {t:"Der Beitrag wurde tausendfach geteilt.",a:1,e:"Schwach. Auch Falschmeldungen verbreiten sich schnell."},
+    {t:"Es gibt viel Empörung, aber kaum Belege.",a:1,e:"Schwach. Starke Gefühle ersetzen keine Beweise."},
+    {t:"Die Quelle wird genannt und kann geprüft werden.",a:0,e:"Stark. Du kannst nachprüfen, woher die Information kommt."},
+    {t:"Mehrere unabhängige Medien berichten darüber.",a:0,e:"Stark. Unabhängige Quellen kontrollieren sich gegenseitig."},
+    {t:"Der Absender ist mir sympathisch.",a:1,e:"Schwach. Sympathie sagt nichts über die Richtigkeit."},
+    {t:"Fehler werden öffentlich korrigiert.",a:0,e:"Stark. Wer Fehler zugibt, lässt sich kontrollieren."}
+   ]}
+ ],
+ card:"Wer Informationen lenkt, lenkt, was Menschen für wahr halten. Unabhängige Quellen sind ein Schutz.",
+ diary:{clara:"Ich höre im Radio nur noch Erfolgsmeldungen. Früher haben die Zeitungen sich widersprochen, jetzt schreiben alle dasselbe. Wo erfahre ich, was wirklich los ist?",
+  emil:"Das neue Radio ist billig und läuft den ganzen Tag. Es tut gut, wenn jemand sagt, dass wir wieder wer sind. Ich frage mich nur, warum so wenige widersprechen dürfen.",
+  ruth:"Papa erzählt, dass man auf Plätzen Bücher verbrannt hat. Ich dachte erst, er übertreibt."}},
+
+{id:"s5",ico:"5",name:"Wer wird leise gemacht?",muster:"Gruppen verstummen",col:"#c0446f",place:"Deutschland, 1918 bis 1949",
+ intro:"<p>Im November 1918 bekommen Frauen in Deutschland das Wahlrecht. Bei der Wahl im Januar 1919 geben über 80 Prozent der wahlberechtigten Frauen ihre Stimme ab, 37 Frauen ziehen als Abgeordnete in die Nationalversammlung ein (rund 9 Prozent, damals einer der höchsten Frauenanteile weltweit). Nach 1933 werden Frauen aus Politik und vielen Berufen gedrängt: durch eine Kampagne gegen „Doppelverdiener“, durch Ehestandsdarlehen, die an die Aufgabe des Jobs gebunden sind, und durch die Gleichschaltung der Frauenverbände.</p><div class=\"box lupe\"><b>🔍 Frag dich beim Spielen:</b> Frauen waren nicht nur Betroffene. Sie waren auch politisch Handelnde – auf unterschiedlichen Seiten.</div>",
+ tasks:[
+  {id:"s5a",type:"pairs",title:"Das Stimmen-Archiv",tag:"Zuordnen",
+   text:"Tippe erst eine Person an, dann die passende Beschreibung.",
+   people:[{k:"jua",n:"Marie Juchacz"},{k:"sch",n:"Gertrud Scholtz-Klink"},{k:"sop",n:"Sophie Scholl"},{k:"sel",n:"Elisabeth Selbert"}],
+   descs:[
+    {k:"sel",t:"Setzte 1949 im Grundgesetz den Satz durch: „Männer und Frauen sind gleichberechtigt.“"},
+    {k:"jua",t:"Hielt am 19. Februar 1919 als erste Frau eine Rede im deutschen Parlament."},
+    {k:"sop",t:"Gehörte zur Widerstandsgruppe Weiße Rose und wurde 1943 hingerichtet."},
+    {k:"sch",t:"Leitete ab 1934 als „Reichsfrauenführerin“ die NS-Frauenorganisationen."}
+   ],
+   end:"Frauen waren politisch aktiv – für die Demokratie, gegen sie und im Widerstand. Wer sie nur als Opfer sieht, übersieht Handelnde."},
+  {id:"s5b",type:"persp",title:"Ein Ereignis, drei Blickwinkel",tag:"Perspektivwechsel",
+   text:"1933 wird eine Frau vor die Wahl gestellt: Heirat mit Ehestandsdarlehen – aber ihre Stelle fällt dafür weg. Sieh dir an, wie unsere drei Figuren das erleben. Lies alle drei.",
+   views:[
+    {k:"clara",t:"Clara: „Mein Chef legt mir nahe zu heiraten und zu gehen. Ich habe gern gearbeitet und mein eigenes Geld verdient. Jetzt soll ich still sein.“"},
+    {k:"emil",t:"Emil: „Man bietet mir die freie Stelle an. Ich habe zwei Jahre gesucht. Ich nehme sie. Aber dass dafür jemand gehen musste, nagt an mir.“"},
+    {k:"ruth",t:"Ruth: „Meine Mutter war im Frauenverein. Sie ist ausgetreten, bevor man sie hinausgeworfen hätte. Heute redet sie kaum noch darüber.“"}
+   ]},
+  {id:"s5c",type:"mc",title:"Warum ist „Das nützt ja auch mir“ gefährlich?",tag:"Entscheiden",
+   text:"Emil nimmt den Job an. Warum ist das für das Muster wichtig?",
+   opts:["Wer profitiert, protestiert besonders laut gegen jede Ungerechtigkeit.","Wer profitiert, wird dadurch automatisch zum Mitglied des Regimes.","Wer profitiert, schweigt eher, und die Betroffenen stehen allein da.","Wer profitiert, ändert sofort seine Meinung über die Regierung."],
+   ok:2,e:"Genau. Wenn manche Vorteile haben, wenn andere verdrängt werden, bricht Solidarität weg. Das heißt nicht, dass Emil „böse“ ist – es zeigt, wie das Muster wirkt."},
+  {id:"s5d",type:"open",title:"Deine Gedanken",tag:"Schreiben",optional:true,
+   text:"Warum ist es ein Warnzeichen, wenn eine Gruppe aus dem öffentlichen Leben gedrängt wird – egal welche? Schreibe zwei bis drei Sätze. Du kannst so anfangen: „Wenn eine Gruppe nicht mehr mitreden darf, dann …“",
+   foot:"Dein Text bleibt nur in deinem Browser."}
+ ],
+ card:"Wenn Gruppen verstummen – Frauen, Minderheiten, Opposition –, geht oft die Kontrolle der Macht verloren. Und manche Vorteile erkaufen Schweigen.",
+ diary:{clara:"Mein Chef hat gesagt, ich solle heiraten und gehen, es gebe ein Darlehen. Früher durfte ich wählen und mitreden. Jetzt soll ich leise sein.",
+  emil:"Man hat mir die freie Stelle einer Frau angeboten. Ich habe sie genommen. Wir müssen essen. Ob das richtig war, weiß ich nicht.",
+  ruth:"Mama ist aus ihrem Frauenverein ausgetreten, bevor man sie hinausgeworfen hätte. Sie sagt kaum noch etwas darüber."}},
+
+{id:"s6",ico:"6",name:"Frühwarn-Check",muster:"Das Schutzschild",col:"#3f8443",place:"Das erfundene Land Valoria – und das Grundgesetz",
+ intro:"<p>Jetzt wendest du alles an. Valoria ist ein erfundenes Land. Du siehst Meldungen aus zwei Jahren und erkennst die Muster. Aber: Ein Muster allein ist noch kein Alarm. Gefährlich wird es, wenn mehrere zusammenkommen und die Kontrolle wegfällt.</p>",
+ tasks:[
+  {id:"s6a",type:"classify",style:"chips",title:"Meldungen aus Valoria",tag:"Erkennen",
+   text:"Welches Muster zeigt jede Meldung? Eine Meldung ist völlig normal.",
+   labels:["Krise und Angst","Sündenbock","Schritt für Schritt","Gelenkte Information","Gruppen verstummen","Kein Warnsignal"],
+   items:[
+    {t:"Der Ausnahmezustand soll „nur zwei Wochen“ gelten. Er wird mehrfach verlängert, und Gerichte dürfen die Beschlüsse nicht mehr prüfen.",a:2,e:"Schritt für Schritt: Eine Ausnahme wird zur Regel, die Kontrolle durch Gerichte fällt weg."},
+    {t:"Zwei Parteien streiten heftig über die Rente. Die Zeitungen kritisieren beide. Das Verfassungsgericht kippt ein Gesetz.",a:5,e:"Kein Warnsignal: Streit, Kritik und ein Gericht, das Gesetze prüft, gehören zu einer funktionierenden Demokratie."},
+    {t:"Nach einer Bankenkrise verlieren viele ihre Arbeit. Eine neue Bewegung verspricht: „Mit uns ist in 100 Tagen alles wieder gut.“",a:0,e:"Krise und Angst: Not und das Versprechen einer schnellen Lösung gehören zusammen."},
+    {t:"Der Frauenverband und der Gewerkschaftsbund dürfen sich nicht mehr öffentlich äußern. Frauen sollen „zurück an den Herd“.",a:4,e:"Gruppen verstummen: Organisationen und Gruppen werden aus der Öffentlichkeit gedrängt."},
+    {t:"Ein Politiker erklärt im Radio, die Minderheit der Nordländer sei schuld an den hohen Preisen. Belege nennt er nicht.",a:1,e:"Sündenbock: Eine Gruppe wird ohne Belege beschuldigt."},
+    {t:"Drei unabhängige Zeitungen werden geschlossen. Der Staatssender meldet nur noch Erfolge.",a:3,e:"Gelenkte Information: Unabhängige Quellen verschwinden, eine Stimme bleibt."}
+   ]},
+  {id:"s6b",type:"classify",style:"chips",title:"Das Schutzschild",tag:"Zuordnen",
+   text:"Was schützt eine Demokratie – und was gefährdet sie?",
+   labels:["schützt","gefährdet"],
+   items:[
+    {t:"Entscheidungen werden ohne Parlament getroffen, weil es schneller geht.",a:1,e:"Gefährdet: Ohne Parlament fehlt die Kontrolle."},
+    {t:"Wer abweicht, wird öffentlich zum Feind erklärt.",a:1,e:"Gefährdet: So verstummt Kritik."},
+    {t:"Unabhängige Gerichte dürfen auch die Regierung kontrollieren.",a:0,e:"Schützt: Auch die Mächtigen müssen sich an Gesetze halten."},
+    {t:"Grundrechte gelten für alle, auch für Minderheiten.",a:0,e:"Schützt: Rechte, die nur für manche gelten, sind keine Grundrechte."},
+    {t:"Ein starker Anführer entscheidet alles allein.",a:1,e:"Gefährdet: Macht ohne Kontrolle lädt zum Missbrauch ein."},
+    {t:"Eine freie Presse darf Fehler offen kritisieren.",a:0,e:"Schützt: Sie zeigt Missstände und hilft bei der Kontrolle."}
+   ],
+   foot:"Das Grundgesetz von 1949 wurde mit diesen Erfahrungen geschrieben. Artikel 3 sagt: „Männer und Frauen sind gleichberechtigt.“ Die Grundsätze von Menschenwürde, Demokratie und Gewaltenteilung dürfen nach Artikel 79 nicht abgeschafft werden. Schützen kann das Grundgesetz aber nur, wenn Menschen es nutzen und verteidigen."}
+ ],
+ card:"Muster sind keine Vorhersage. Wer sie kennt, erkennt Warnzeichen früher – und weiß, was schützt."}
+];
+
+/* ---------------- Zustand ---------------- */
+function A(id,def){return S.a[id]||(S.a[id]=def||{});}
+function taskDone(t){
+ var s=S.a[t.id]; if(t.type==="open") return true;
+ if(!s) return false;
+ return !!s.done;
+}
+function stationDone(i){return ST[i].tasks.every(function(t){return t.optional||taskDone(t);});}
+function go(c){S.cur=c;save();render();window.scrollTo(0,0);}
+
+/* ---------------- Renderer ---------------- */
+var R={};
+function markDone(t,box){A(t.id).done=true;save();box.classList.add("done");var tg=box.querySelector(".th .tg");if(tg){tg.className="tag ok";tg.textContent="✓ geschafft";}drawThread();drawNext();}
+
+R.chart=function(t,box,body){
+ var s=A(t.id,{seen:{},i:0});
+ var w=el("div");
+ var chart=el("div","chart");
+ var c1=el("div","col","<div class=\"lab\">Arbeitslose im Jahresdurchschnitt (Millionen)</div><div class=\"num\" data-n1></div><div class=\"bar\"><i data-b1 style=\"background:var(--t1)\"></i></div>");
+ var c2=el("div","col","<div class=\"lab\">Stimmenanteil der NSDAP bei der Reichstagswahl (Prozent)</div><div class=\"num\" data-n2></div><div class=\"bar\"><i data-b2 style=\"background:var(--t2)\"></i></div>");
+ chart.appendChild(c1);chart.appendChild(c2);w.appendChild(chart);
+ var rng=el("input","slide");rng.type="range";rng.min=0;rng.max=2;rng.step=1;rng.value=s.i||0;rng.setAttribute("aria-label","Zeitpunkt");w.appendChild(rng);
+ w.appendChild(el("div","ticks","<span>Vor der Krise</span><span>Mitten in der Krise</span><span>Tiefpunkt</span>"));
+ var cap=el("div","fb neu");w.appendChild(cap);
+ function upd(){
+  var p=t.pts[rng.value];s.i=+rng.value;s.seen[rng.value]=1;
+  w.querySelector("[data-n1]").textContent=String(p.a).replace(".",",");
+  w.querySelector("[data-n2]").textContent=p.v+" %";
+  w.querySelector("[data-b1]").style.width=(p.a/6*100)+"%";
+  w.querySelector("[data-b2]").style.width=(p.v/40*100)+"%";
+  cap.innerHTML="<b>"+esc(p.lab)+"</b><br>"+esc(p.note);
+  save();
+  if(s.seen[0]&&s.seen[1]&&s.seen[2]&&!s.done)markDone(t,box);
+ }
+ rng.addEventListener("input",upd);
+ body.appendChild(w);
+ setTimeout(upd,60);
+ body.appendChild(el("p","hint","Werte gerundet. Quellen: Deutsches Historisches Museum (LeMO), Bundeszentrale für politische Bildung."));
+};
+
+R.multi=function(t,box,body){
+ var s=A(t.id,{sel:{},tries:0});
+ var list=el("div");
+ var fb=el("div");var row=el("div","row");
+ var bt=el("button","btn","Prüfen");var again=el("button","btn ghost","Nochmal versuchen");again.style.display="none";
+ row.appendChild(bt);row.appendChild(again);
+ function draw(){
+  list.innerHTML="";
+  t.items.forEach(function(it,i){
+   var lab=el("label","chk");var cb=el("input");cb.type="checkbox";cb.checked=!!s.sel[i];cb.disabled=!!s.checked;
+   cb.onchange=function(){s.sel[i]=cb.checked?1:0;save();};
+   lab.appendChild(cb);lab.appendChild(el("span","",esc(it.t)));
+   if(s.checked){var right=(!!s.sel[i])===it.ok;lab.classList.add(right?"good":"bad");}
+   list.appendChild(lab);
+  });
+  fb.innerHTML="";
+  if(s.checked){
+   var all=t.items.every(function(it,i){return (!!s.sel[i])===it.ok;});
+   var h=t.items.map(function(it,i){return "<li>"+(((!!s.sel[i])===it.ok)?"✓ ":"✗ ")+esc(it.e)+"</li>";}).join("");
+   var f=el("div","fb "+(all?"good":"bad"),(all?"<b>Alles richtig.</b>":"<b>Noch nicht ganz.</b>")+"<ul style=\"margin:6px 0 0 18px;padding:0\">"+h+"</ul>");
+   fb.appendChild(f);
+   bt.style.display="none";again.style.display=all?"none":"";
+   if(all||s.tries>=2){markDone(t,box);}
+  }else{bt.style.display="";again.style.display="none";}
+ }
+ bt.onclick=function(){s.checked=true;s.tries=(s.tries||0)+1;save();draw();};
+ again.onclick=function(){s.checked=false;s.sel={};save();draw();};
+ body.appendChild(list);body.appendChild(row);body.appendChild(fb);draw();
+};
+
+R.classify=function(t,box,body){
+ var s=A(t.id,{r:{},w:{}});
+ var wrap=el("div","items");var binary=t.labels.length===2;
+ body.appendChild(wrap);
+ var order=t.order||t.items.map(function(_,i){return i;});
+ function drawItem(i,node){
+  node.innerHTML="";node.className="item"+(s.r[i]!=null?" ok":"");
+  var it=t.items[i];node.appendChild(el("div","q",esc(it.t)));
+  var chips=el("div",t.style==="stamp"?"stamps":"chips");
+  t.labels.forEach(function(lab,k){
+   var b=el("button",t.style==="stamp"?"stamp "+(k===0?"a":"b"):"chip",esc(lab));
+   var locked=s.r[i]!=null;
+   if(locked){b.disabled=true;
+    if(t.style==="stamp"){ if(k===it.a){b.classList.add(s.f&&s.f[i]?"bad":"good");} else b.classList.add("dim"); if(s.f&&s.f[i]&&k===s.r[i]&&k!==it.a){b.classList.remove("dim");b.classList.add("bad");} }
+    else if(k===it.a)b.classList.add("good");
+   }else if(s.w[i]&&s.w[i].indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){
+    if(k===it.a){s.r[i]=k;}
+    else if(binary){s.r[i]=it.a;s.f=s.f||{};s.f[i]=1;}
+    else{s.w[i]=(s.w[i]||[]).concat(k);}
+    save();drawItem(i,node);check();
+   };
+   chips.appendChild(b);
+  });
+  node.appendChild(chips);
+  if(s.r[i]!=null){
+   var firstWrong=binary&&s.f&&s.f[i];
+   node.appendChild(el("div","fb "+(firstWrong?"bad":"good"),(firstWrong?"<b>Nicht ganz.</b> ":"<b>Richtig.</b> ")+esc(it.e)));
+  }else if(s.w[i]&&s.w[i].length){
+   node.appendChild(el("div","fb bad","Noch nicht. Lies den Satz noch einmal und probiere eine andere Bezeichnung."));
+  }
+ }
+ var nodes=[];
+ order.forEach(function(i){var n=el("div","item");nodes[i]=n;wrap.appendChild(n);drawItem(i,n);});
+ if(t.foot){var f=el("div","box",esc(t.foot));f.style.display="none";f.id="foot-"+t.id;body.appendChild(f);}
+ function check(){
+  var all=t.items.every(function(_,i){return s.r[i]!=null;});
+  if(all){if(t.foot){document.getElementById("foot-"+t.id).style.display="";}if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.mc=function(t,box,body){
+ var s=A(t.id,{w:[]});
+ var opts=el("div","opts");var fb=el("div");
+ function draw(){
+  opts.innerHTML="";fb.innerHTML="";
+  t.opts.forEach(function(o,i){
+   var b=el("button","opt",esc(o));
+   if(s.pick===t.ok){b.disabled=true;if(i===t.ok)b.classList.add("good");}
+   else if(s.w.indexOf(i)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){if(i===t.ok){s.pick=i;}else{s.w.push(i);}save();draw();};
+   opts.appendChild(b);
+  });
+  if(s.pick===t.ok){fb.appendChild(el("div","fb good","<b>Richtig.</b> "+esc(t.e)));if(!s.done)markDone(t,box);}
+  else if(s.w.length){fb.appendChild(el("div","fb bad","Noch nicht. Lies die Antworten noch einmal in Ruhe."));}
+ }
+ body.appendChild(opts);body.appendChild(fb);draw();
+};
+
+R.steps=function(t,box,body){
+ var s=A(t.id,{n:1,rate:[]});
+ var wrap=el("div","steps");var meter=el("div","meter");var endbox=el("div");
+ function draw(){
+  wrap.innerHTML="";
+  for(var i=0;i<s.n&&i<t.steps.length;i++)(function(i){
+   var st=t.steps[i];var n=el("div","step","<div class=\"d\">"+esc(st.d)+"</div>"+esc(st.t));
+   var r=el("div","rate");
+   t.rates.forEach(function(lab,k){
+    var b=el("button","chip r"+k+(s.rate[i]===k?" sel":""),esc(lab));
+    b.onclick=function(){s.rate[i]=k;save();draw();};
+    r.appendChild(b);
+   });
+   n.appendChild(r);wrap.appendChild(n);
+  })(i);
+  meter.innerHTML="";
+  t.steps.forEach(function(_,i){meter.appendChild(el("i",s.rate[i]!=null?"r"+s.rate[i]:""));});
+  var cur=s.n-1;var rated=s.rate[cur]!=null;
+  nxt.style.display=(s.n<t.steps.length)?"":"none";nxt.disabled=!rated;
+  nxt.textContent=rated?"Nächster Schritt":"Bewerte erst diesen Schritt";
+  endbox.innerHTML="";
+  var allr=t.steps.every(function(_,i){return s.rate[i]!=null;});
+  if(allr){endbox.appendChild(el("div","box","<b class=\"k\">Dein Barometer</b>"));endbox.firstChild.appendChild(meter);endbox.firstChild.appendChild(el("p","",esc(t.end)));if(!s.done)markDone(t,box);}
+ }
+ var nxt=el("button","btn","");nxt.onclick=function(){s.n++;save();draw();};
+ body.appendChild(wrap);var row=el("div","row");row.appendChild(nxt);body.appendChild(row);body.appendChild(endbox);draw();
+};
+
+R.vote=function(t,box,body){
+ var s=A(t.id,{});
+ body.appendChild(el("div","box warn",esc(t.text)));
+ var v=el("div","vote");var res=el("div");
+ t.opts.forEach(function(o,i){
+  var b=el("button",s.pick===i?"sel":"",esc(o));
+  b.onclick=function(){s.pick=i;save();show();};
+  v.appendChild(b);
+ });
+ body.appendChild(v);body.appendChild(res);
+ function show(){
+  if(s.pick==null)return;
+  v.querySelectorAll("button").forEach(function(b,i){b.disabled=true;b.className=(i===s.pick)?"sel":"";});
+  var total=t.res.y+t.res.n,yy=Math.round(t.res.y/total*100);
+  res.innerHTML="<div class=\"split\"><b style=\"width:"+yy+"%;background:#6a657a\">444</b><b style=\"width:"+(100-yy)+"%;background:var(--t2)\">94</b></div><p class=\"hint\">444 Ja · 94 Nein</p>"+
+   "<p class=\"hint\">Du hast gewählt: <b>"+esc(t.opts[s.pick])+"</b></p><p>"+esc(t.after)+"</p><p><i>"+esc(t.quote)+"</i></p><div class=\"box\">"+esc(t.lesson)+"</div>";
+  if(!s.done)markDone(t,box);
+ }
+ show();
+};
+
+R.pairs=function(t,box,body){
+ var s=A(t.id,{m:{}});var selK=null,selEl=null;
+ var g=el("div","pairs");var cl=el("div","col"),cr=el("div","col");g.appendChild(cl);g.appendChild(cr);
+ var fb=el("div");
+ var left={},right={};
+ t.people.forEach(function(p){
+  var b=el("button","pbtn"+(s.m[p.k]?" done":""),"<b>"+esc(p.n)+"</b>");left[p.k]=b;
+  b.onclick=function(){if(s.m[p.k])return;Object.keys(left).forEach(function(k){left[k].classList.remove("sel");});b.classList.add("sel");selK=p.k;};
+  cl.appendChild(b);
+ });
+ t.descs.forEach(function(d){
+  var b=el("button","pbtn"+(s.m[d.k]?" done":""),esc(d.t));right[d.k]=b;
+  b.onclick=function(){
+   if(s.m[d.k])return;
+   if(!selK){fb.innerHTML="";fb.appendChild(el("div","fb neu","Tippe zuerst eine Person an."));return;}
+   if(selK===d.k){s.m[d.k]=1;save();left[d.k].classList.remove("sel");left[d.k].classList.add("done");b.classList.add("done");selK=null;fb.innerHTML="";check();}
+   else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das passt nicht. Probiere eine andere Beschreibung."));}
+  };
+  cr.appendChild(b);
+ });
+ body.appendChild(g);body.appendChild(fb);
+ function check(){
+  var all=t.people.every(function(p){return s.m[p.k];});
+  if(all){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.end)));if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.persp=function(t,box,body){
+ var s=A(t.id,{seen:{},act:null});
+ body.appendChild(el("div","box warn","Hinweis: Clara, Emil und Ruth sind erfunden, ihre Erlebnisse sind aber an echte Ereignisse angelehnt."));
+ var tabs=el("div","tabs");var out=el("div","fb neu");out.style.display="none";
+ t.views.forEach(function(v){
+  var b=el("button","",esc(PERS[v.k].name.split(" ")[0]));
+  b.onclick=function(){s.seen[v.k]=1;s.act=v.k;save();draw();};
+  tabs.appendChild(b);
+ });
+ body.appendChild(tabs);body.appendChild(out);
+ function draw(){
+  var bs=tabs.querySelectorAll("button");
+  t.views.forEach(function(v,i){bs[i].className=(s.act===v.k?"act ":"")+(s.seen[v.k]?"seen":"");});
+  var cur=t.views.filter(function(v){return v.k===s.act;})[0];
+  if(cur){out.style.display="";out.innerHTML=esc(cur.t);}
+  if(t.views.every(function(v){return s.seen[v.k];})&&!s.done)markDone(t,box);
+ }
+ draw();
+};
+
+R.open=function(t,box,body){
+ var s=A(t.id,{txt:""});
+ body.appendChild(el("p","",esc(t.text)));
+ var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+ ta.oninput=function(){s.txt=ta.value;save();};
+ body.appendChild(ta);body.appendChild(el("p","hint",esc(t.foot||"")));
+};
+
+/* ---------------- Ansichten ---------------- */
+var $main=document.getElementById("main"),$thread=document.getElementById("thread");
+function setColor(c){document.documentElement.style.setProperty("--c",c);}
+
+function drawThread(){
+ $thread.innerHTML="";
+ var h=el("button","spool home"+(S.cur==="intro"?" cur":""),"⌂");h.title="Start";h.onclick=function(){go("intro");};$thread.appendChild(h);
+ ST.forEach(function(st,i){
+  $thread.appendChild(el("div","lnk"+(stationDone(i)?" on":"")));
+  var b=el("button","spool"+(stationDone(i)?" done":"")+(S.cur===i?" cur":""),st.ico);
+  b.title=st.name;b.style.setProperty("--c",st.col);
+  var prev=i>0?ST[i-1].col:st.col;
+  b.onclick=function(){go(i);};
+  $thread.appendChild(b);
+  var last=$thread.querySelectorAll(".lnk");last[last.length-1].style.setProperty("--a",prev);last[last.length-1].style.setProperty("--b",st.col);
+ });
+ $thread.appendChild(el("div","lnk"+(ST.every(function(_,i){return stationDone(i);})?" on":"")));
+ var e=el("button","spool home"+(S.cur==="end"?" cur":""),"★");e.title="Musterkoffer";e.onclick=function(){go("end");};$thread.appendChild(e);
+ var l=$thread.querySelectorAll(".lnk");l[l.length-1].style.setProperty("--a",ST[5].col);l[l.length-1].style.setProperty("--b","#ffd36b");
+}
+
+var $next=null;
+function drawNext(){
+ if(!$next||typeof S.cur!=="number")return;
+ var i=S.cur,st=ST[i];
+ var open=st.tasks.filter(function(t){return !t.optional&&!taskDone(t);}).length;
+ $next.textContent=open?("Noch "+open+(open===1?" Aufgabe":" Aufgaben")+" offen"):"Alle Aufgaben dieser Station sind erledigt.";
+ var dr=document.getElementById("diary");
+ if(dr)dr.style.display=open?"none":"";
+}
+
+function viewIntro(){
+ setColor("#c98f12");
+ var m=$main;m.innerHTML="";
+ var d=el("div","in");
+ d.innerHTML="<svg class=\"hero\" viewBox=\"0 0 600 110\" aria-hidden=\"true\"><rect width=\"600\" height=\"110\" rx=\"12\" fill=\"#1e2548\"/>"+
+  [["#c98f12",60],["#b93a27",150],["#1f827b",240],["#7a4a9a",330],["#c0446f",420],["#3f8443",510]].map(function(c){return "<line x1=\""+c[1]+"\" y1=\"0\" x2=\""+c[1]+"\" y2=\"110\" stroke=\""+c[0]+"\" stroke-width=\"6\"/>";}).join("")+
+  "<path d=\"M10 25 Q 60 5 105 25 T 195 25 T 285 25 T 375 25 T 465 25 T 590 25\" fill=\"none\" stroke=\"#f6f0e3\" stroke-width=\"5\" stroke-dasharray=\"10 6\"/><path d=\"M10 60 Q 60 40 105 60 T 195 60 T 285 60 T 375 60 T 465 60 T 590 60\" fill=\"none\" stroke=\"#f6f0e3\" stroke-width=\"5\" stroke-dasharray=\"10 6\" opacity=\".7\"/><path d=\"M10 95 Q 60 75 105 95 T 195 95 T 285 95 T 375 95 T 465 95 T 590 95\" fill=\"none\" stroke=\"#f6f0e3\" stroke-width=\"5\" stroke-dasharray=\"10 6\" opacity=\".45\"/></svg>"+
+  "<h2>Muster der Krise</h2><p class=\"place\">Ein Lernspiel für etwa 45 Minuten</p>"+
+  "<p class=\"lead\">Im Geschichtsunterricht geht es gerade um den Nationalsozialismus. Hier fragst du: <b>Welche Muster zeigen sich in Krisen immer wieder?</b> Ein Muster ist etwas, das sich unter bestimmten Bedingungen wiederholen kann – wie ein Webmuster. Wer Muster kennt, erkennt Warnzeichen früher.</p>"+
+  "<div class=\"box\"><b class=\"k\">Dein Auftrag</b><br>Du reist durch sechs Stationen von 1929 bis 1933. In jeder entdeckst du ein Muster, löst Aufgaben und liest einen Tagebucheintrag. Am Ende prüfst du, was eine Demokratie schützt.</div>"+
+  "<div class=\"box warn\"><b>Gut zu wissen:</b> Geschichte wiederholt sich nicht eins zu eins. Es geht nicht darum, heutige Parteien zu bewerten, sondern darum, Muster zu erkennen – bei Politikerinnen und Politikern jeder Richtung. Das Thema ist ernst: Es geht um Verfolgung und Gewalt. Wenn dich etwas belastet, sprich mit deiner Lehrkraft.</div>"+
+  "<h3>Wen begleitest du durch die Jahre?</h3><p class=\"hint\">Die drei Figuren sind erfunden. Ihre Erlebnisse sind an echte Ereignisse angelehnt.</p>";
+ var w=el("div","who");
+ Object.keys(PERS).forEach(function(k){
+  var p=PERS[k];var b=el("button",S.who===k?"sel":"","<span class=\"face\" style=\"background:"+p.col+"\">"+p.ico+"</span><span><b>"+esc(p.name)+"</b><br><small>"+esc(p.txt)+"</small></span>");
+  b.onclick=function(){S.who=k;save();viewIntro();};
+  w.appendChild(b);
+ });
+ d.appendChild(w);
+ var row=el("div","row");var go1=el("button","btn",S.who?"Los geht’s":"Wähle zuerst eine Figur");go1.disabled=!S.who;go1.onclick=function(){go(0);};row.appendChild(go1);
+ d.appendChild(row);
+ var det=el("details","noprint","<summary>Hinweise für die Vertretung</summary><p>Dauer: etwa 45 Minuten. Die Stationen 1 bis 5 dauern je 6 bis 8 Minuten, Station 6 dient als Abschluss oder Bonus. Die Schülerinnen und Schüler können in beliebiger Reihenfolge arbeiten. Es werden keine Daten gesendet und nichts ausgewertet; der Stand bleibt nur im Browser.</p><p>Am Ende gibt es eine Seite „Musterkoffer“ mit allen Mustern, die sich ausdrucken lässt. Sie eignet sich als Sicherung. Die Figuren Clara, Emil und Ruth sind erfunden. Ein Gespräch über die Frage „Was ist heute gleich, was ist anders?“ im Anschluss ist ausdrücklich erwünscht, nicht aber eine Gleichsetzung von damals und heute.</p>");
+ d.appendChild(det);
+ m.appendChild(d);
+ $next=null;
+}
+
+function viewStation(i){
+ var st=ST[i];setColor(st.col);
+ var m=$main;m.innerHTML="";
+ var d=el("div","in");
+ d.appendChild(el("h2","","Station "+st.ico+": "+esc(st.name)));
+ d.appendChild(el("p","place","Muster: <b>"+esc(st.muster)+"</b> · "+esc(st.place)));
+ d.appendChild(el("div","",st.intro));
+ m.appendChild(d);
+ var host=el("div","in");host.style.paddingTop="0";
+ st.tasks.forEach(function(t){
+  var box=el("div","task"+(taskDone(t)?" done":""));
+  var th=el("div","th","<b>"+esc(t.title)+"</b><span class=\"tag tg"+(taskDone(t)?" ok":"")+(t.optional?" opt":"")+"\">"+(taskDone(t)?"✓ geschafft":(t.optional?"freiwillig · "+esc(t.tag):esc(t.tag)))+"</span>");
+  box.appendChild(th);
+  var body=el("div");
+  if(t.text&&t.type!=="vote"&&t.type!=="open")body.appendChild(el("p","",esc(t.text)));
+  box.appendChild(body);
+  host.appendChild(box);
+  R[t.type](t,box,body);
+ });
+ m.appendChild(host);
+ if(st.diary){
+  var dia=el("div","diary");dia.id="diary";
+  var who=PERS[S.who||"clara"];
+  dia.innerHTML="<small>Tagebuch von "+esc(who.name)+" (erfunden, an echte Ereignisse angelehnt)</small><em>"+esc(st.diary[S.who||"clara"])+"</em>";
+  m.appendChild(dia);
+ }
+ var card=el("div","in");card.style.paddingTop="0";
+ card.appendChild(el("div","box","<b class=\"k\">Muster-Karte:</b> "+esc(st.card)));
+ m.appendChild(card);
+ var nb=el("div","nextbar");
+ var back=el("button","btn ghost",i===0?"← Start":"← Zurück");back.onclick=function(){go(i===0?"intro":i-1);};
+ var mid=el("span","hint","");
+ var fwd=el("button","btn",i===ST.length-1?"Zum Musterkoffer →":"Weiter →");fwd.onclick=function(){go(i===ST.length-1?"end":i+1);};
+ nb.appendChild(back);nb.appendChild(mid);nb.appendChild(fwd);m.appendChild(nb);
+ $next=mid;
+ drawNext();
+}
+
+function viewEnd(){
+ setColor("#c98f12");
+ var m=$main;m.innerHTML="";var d=el("div","in");
+ d.appendChild(el("h2","","Dein Musterkoffer"));
+ d.appendChild(el("p","place","Fünf Muster, ein Schutzschild"));
+ ST.forEach(function(st,i){
+  var b=el("div","band","<span class=\"n\">"+st.ico+"</span><div><b>"+esc(st.muster)+"</b><span>"+esc(st.card)+"</span></div>");
+  b.style.background=st.col;d.appendChild(b);
+ });
+ d.appendChild(el("div","box","<b class=\"k\">Wichtig:</b> Muster sind keine Vorhersage. Ein einzelnes Muster ist noch kein Alarm – auch normale Demokratien kennen Streit, Zuspitzung und Kritik. Warnzeichen sind mehrere Muster zusammen und der Abbau von Kontrolle: unabhängige Gerichte, freie Medien, gleiche Rechte für alle und Menschen, die Behauptungen prüfen."));
+ d.appendChild(el("div","box lupe","<b>Epilog:</b> Clara, Emil und Ruth sind erfunden. Millionen echte Menschen haben solche Jahre erlebt. Manche machten mit, manche schwiegen, manche leisteten Widerstand, viele wurden verfolgt und ermordet."));
+ d.appendChild(el("h3","","Zum Weiterdenken"));
+ d.appendChild(el("div","box","<ol style=\"margin:0;padding-left:20px\"><li>Welches Muster begegnet dir im Alltag am häufigsten, zum Beispiel in Werbung oder sozialen Netzwerken? Ist es dort ein Warnsignal oder nur ein Trick?</li><li>Wer kam in deinem Geschichtsunterricht zur Weimarer Republik und zu 1933 bisher kaum vor?</li><li>Was kannst du tun, damit Gerichte, freie Presse und gleiche Rechte auch in Zukunft wirken?</li></ol>"));
+ d.appendChild(el("details","","<summary>Quellen und Hinweise</summary><p>Verwendet wurden Angaben des Deutschen Historischen Museums (LeMO), der Bundeszentrale für politische Bildung, des Deutschen Bundestages und der Bundesregierung. Die Slogans, die Meldungen aus Valoria und die Figuren Clara, Emil und Ruth sind erfunden. Zahlen sind gerundet.</p>"));
+ var row=el("div","row noprint");
+ var pr=el("button","btn","Seite drucken");pr.onclick=function(){window.print();};
+ var back=el("button","btn ghost","← Zurück zu Station 6");back.onclick=function(){go(5);};
+ var rs=el("button","btn ghost","Alles zurücksetzen");var box=el("span");
+ rs.onclick=function(){box.innerHTML="";var y=el("button","btn","Ja, alles löschen");var n=el("button","btn ghost","Abbrechen");y.onclick=function(){S=fresh();save();render();window.scrollTo(0,0);};n.onclick=function(){box.innerHTML="";rs.style.display="";};box.appendChild(el("span","hint","Alle Antworten werden gelöscht. "));box.appendChild(y);box.appendChild(n);rs.style.display="none";};
+ row.appendChild(pr);row.appendChild(back);row.appendChild(rs);row.appendChild(box);d.appendChild(row);
+ m.appendChild(d);$next=null;
+}
+
+function render(){
+ if(S.cur==="intro")viewIntro();
+ else if(S.cur==="end")viewEnd();
+ else{if(typeof S.cur!=="number"||S.cur<0||S.cur>=ST.length)S.cur=0;viewStation(S.cur);}
+ drawThread();
+}
+render();
+window.__mdk={S:function(){return S;},go:go,ST:ST};
+})();
+</script>
+<script src="../../../maskottchen/duo-app.js?v=20261207a"></script>
+</body>
+</html>

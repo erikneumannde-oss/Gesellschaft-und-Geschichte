@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprache und Globalisierung – Wie Wörter um die Welt reisen</title>
+<link rel="icon" type="image/png" href="../../../icons/icon-192.png">
+<style>
+:root{--sea:#0d2c4b;--sea2:#164e78;--paper:#fffdf8;--cream:#f4efe3;--ink:#1c2433;--soft:#5d667a;--line:#e1dac8;
+--s1:#e0533b;--s2:#0f8a88;--s3:#7a4fc4;--s4:#c26a05;--s5:#2563c9;--ok:#2a8a4c;--bad:#b3261e;--c:var(--s1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+background-color:var(--sea);
+background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.07) 0 46px,transparent 47px),radial-gradient(circle at 88% 30%,rgba(255,255,255,.06) 0 70px,transparent 71px),radial-gradient(circle at 20% 82%,rgba(255,255,255,.05) 0 90px,transparent 91px),radial-gradient(circle at 80% 90%,rgba(255,255,255,.07) 0 38px,transparent 39px),linear-gradient(180deg,var(--sea2),var(--sea) 70%)}
+.wrap{max-width:880px;margin:0 auto;padding:10px 12px 90px}
+.toplinks{display:flex;gap:16px;font-size:.82rem;padding:2px 2px 8px}
+.toplinks a{color:#c9e0f5;text-decoration:none}
+.toplinks a:hover{text-decoration:underline}
+header.top{color:#fff;padding:2px 2px 6px}
+header.top h1{margin:0;font-size:1.65rem;line-height:1.15;font-weight:800;letter-spacing:.01em}
+header.top small{display:block;color:#c9e0f5;font-size:.86rem;margin-top:2px}
+nav#bubbles{display:flex;gap:10px;align-items:center;margin:10px 0 16px;overflow-x:auto;padding:6px 4px 12px}
+.bub{flex:none;width:48px;height:44px;border-radius:50% 50% 50% 8px;border:3px solid rgba(255,255,255,.55);background:rgba(8,26,46,.65);color:#fff;font:inherit;font-size:1.25rem;cursor:pointer;position:relative;display:grid;place-items:center}
+.bub.done{background:var(--c);border-color:#fff}
+.bub.done::after{content:"✓";position:absolute;right:-6px;top:-7px;background:#fff;color:var(--c);width:19px;height:19px;border-radius:50%;font-size:.72rem;display:grid;place-items:center;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.bub.cur{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28);transform:scale(1.1)}
+.bub.sm{width:40px;height:38px;font-size:1.05rem}
+main{background:var(--paper);border-radius:22px 22px 22px 6px;padding:0 0 22px;box-shadow:0 18px 44px rgba(0,0,0,.4);overflow:hidden;position:relative}
+main::before{content:"";display:block;height:12px;background:var(--c)}
+.in{padding:16px 18px 0}
+h2{margin:0 0 2px;font-size:1.5rem;line-height:1.2;color:var(--c);font-weight:800}
+.place{color:var(--soft);font-size:.9rem;margin:0 0 12px}
+h3{margin:18px 0 6px;font-size:1.02rem}
+p{margin:0 0 10px}
+.lead{font-size:1.05rem}
+.box{background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:12px 0}
+.box.warn{border-left-color:#8a6d1d;background:#fff6dc}
+.box b.k{color:var(--c)}
+.task{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;margin:18px 0;border-top:6px solid var(--c)}
+.task.done{border-color:#b9dcc6;border-top-color:var(--ok)}
+.task .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.task .th b{font-size:1.04rem}
+.tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#ece6d6;color:#5b5240}
+.tag.opt{background:#e3ecfb;color:#33478a}
+.tag.ok{background:#d9f1e2;color:#1d6a3a}
+.btn{border:none;border-radius:14px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--c);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 18px 0;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:.85rem;color:var(--soft)}
+.fb{margin:8px 0 0;padding:9px 12px;border-radius:10px;font-size:.93rem}
+.fb.good{background:#e3f5ea;border:1px solid #a9d9bb}
+.fb.bad{background:#fdeaea;border:1px solid #efb5b0}
+.fb.neu{background:#eaf1fb;border:1px solid #c9d8f0}
+.items{display:grid;gap:10px;margin-top:8px}
+.item{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7}
+.item.ok{border-color:#9fd2b3;background:#f4fbf6}
+.item .q{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--c)}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.chip.wrong{background:#f6dcda;border-color:#d8938d;color:#7a1f19;text-decoration:line-through}
+.chip:disabled{cursor:default}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stamp{border:3px solid;border-radius:10px;padding:10px 6px;font:inherit;font-weight:800;letter-spacing:.04em;background:transparent;cursor:pointer;min-height:48px;transition:transform .15s}
+.stamp.a{color:#0f6f6d;border-color:#0f6f6d}.stamp.b{color:#a3361f;border-color:#a3361f}
+.stamp:hover:not(:disabled){transform:rotate(-2deg) scale(1.03)}
+.stamp.good{background:#2a8a4c;border-color:#2a8a4c;color:#fff;transform:rotate(-3deg);animation:st .35s}
+.stamp.bad{background:#b3261e;border-color:#b3261e;color:#fff;transform:rotate(3deg);animation:st .35s}
+.stamp.dim{opacity:.35}
+@keyframes st{0%{transform:scale(1.4) rotate(-12deg);opacity:.2}100%{opacity:1}}
+.pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:8px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.pbtn.sel{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.pbtn.done{border-color:var(--ok);background:#eaf7ef;cursor:default}
+.pbtn.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:#e5f6ec}
+.opt.wrong{border-color:#d8938d;background:#fbeceb;text-decoration:line-through;color:#7a1f19}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;margin-top:8px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--c);flex:none}
+.chk.good{border-color:#9fd2b3;background:#f4fbf6}.chk.bad{border-color:#e3a7a1;background:#fdf1f0}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fffdf7}
+/* Reihenfolge */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.tile{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--c)}
+.tile.shake{animation:sh .35s}
+.podium{display:grid;gap:8px;margin-top:6px}
+.slot{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:12px;padding:8px 12px;min-height:52px;background:#faf7ee}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;background:#e8e1cc;display:grid;place-items:center;font-weight:800}
+.slot.full{border-style:solid;border-color:#9fd2b3;background:#f4fbf6}
+.slot.full .n{background:var(--ok);color:#fff}
+.slot small{display:block;color:var(--soft)}
+/* Standpunkt */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.voice{border-radius:16px 16px 16px 4px;padding:12px 14px;color:#fff;font-size:.95rem}
+.voice.a{background:#a3361f}.voice.b{background:#0f6f6d;border-radius:16px 16px 4px 16px}
+.voice b{display:block;margin-bottom:4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+@media(max-width:560px){.duo{grid-template-columns:1fr}}
+.scale{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.scale .chip.sel{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.band{display:flex;gap:12px;align-items:center;border-radius:14px 14px 14px 4px;padding:10px 14px;margin:8px 0;color:#fff}
+.band b{font-size:1.02rem}.band span{font-size:.92rem;opacity:.97;display:block}
+.band .n{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-size:1.2rem}
+details{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700}
+.hero{width:100%;height:auto;display:block;margin:2px 0 10px}
+footer{color:#b6cfe6;font-size:.78rem;text-align:center;padding:14px 8px 0}
+@media print{body{background:#fff}.toplinks,nav#bubbles,.nextbar,.noprint,footer,#dc-root{display:none!important}main{box-shadow:none;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toplinks"><a href="../index.html">← Zurück zu Klasse 7</a><a href="../../../index.html">⌂ Startseite</a></div>
+  <header class="top"><h1>Sprache und Globalisierung</h1><small>Wie wir uns verständigen und wie Wörter um die Welt reisen</small></header>
+  <nav id="bubbles" aria-label="Stationen"></nav>
+  <main id="main"></main>
+  <footer>Es werden keine Daten gesendet oder ausgewertet. Dein Stand bleibt nur in diesem Browser.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="sug-v1";
+function fresh(){return {cur:"intro",a:{}};}
+var S=(function(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.a&&"cur" in j)return j;}catch(e){}return fresh();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var ST=[
+/* ---------- 1 ---------- */
+{teil:1,num:1,ico:"💬",col:"#e0533b",name:"Senden und Empfangen",muster:"Kommunikation und Sprache",place:"Wie Verständigung funktioniert",
+ intro:"<p class=\"lead\">Kommunikation heißt: Menschen tauschen Informationen aus. Das geht mit Wörtern, aber auch mit Blicken, Gesten oder Bildern.</p>"+
+  "<div class=\"box\"><b class=\"k\">Das Grundmodell</b><br>Ein <b>Sender</b> schickt eine <b>Nachricht</b> über einen <b>Kanal</b> an einen <b>Empfänger</b>. Der Empfänger kann mit einer <b>Rückmeldung</b> antworten.</div>",
+ card:"Kommunikation gelingt, wenn der Empfänger versteht, was der Sender meint. Dazu gehören Wörter und alles, was ohne Wörter gesagt wird.",
+ tasks:[
+  {id:"s1a",type:"pairs",title:"Wer ist wer?",tag:"Zuordnen",
+   text:"Lena schickt ihrer Freundin Ida eine Sprachnachricht: „Treffen wir uns um fünf?“ Ida antwortet mit einem Daumen-hoch-Emoji. Ordne die Fachbegriffe zu: Tippe links einen Begriff an und dann rechts, was dazu passt.",
+   people:[{k:"r",n:"Rückmeldung"},{k:"s",n:"Sender"},{k:"k",n:"Kanal"},{k:"n",n:"Nachricht"},{k:"e",n:"Empfängerin"}],
+   descs:[{k:"e",t:"Ida"},{k:"n",t:"„Treffen wir uns um fünf?“"},{k:"r",t:"Das Daumen-hoch-Emoji"},{k:"s",t:"Lena"},{k:"k",t:"Die Sprachnachricht im Messenger"}],
+   end:"Genau so läuft jedes Gespräch ab, ob im Chat, am Telefon oder auf dem Schulhof."},
+  {id:"s1b",type:"classify",style:"stamp",title:"Mit oder ohne Worte?",tag:"Entscheiden",
+   text:"Tippe auf den Stempel, der zur Mitteilung passt.",
+   labels:["Mit Worten","Ohne Worte"],
+   items:[
+    {t:"Ein Daumen-hoch-Emoji",a:1,e:"Ein Bildzeichen sagt etwas, ohne dass ein Wort vorkommt."},
+    {t:"Ein Brief an die Oma",a:0,e:"Geschriebene Sprache besteht aus Wörtern."},
+    {t:"Ein Schulterzucken",a:1,e:"Gesten und Körpersprache sagen viel, aber ohne Wörter."},
+    {t:"Eine Sprachnachricht",a:0,e:"Gesprochene Wörter, dazu hört man den Tonfall."},
+    {t:"Ein Zettel „Bin gleich zurück“",a:0,e:"Auch ein kurzer Zettel arbeitet mit Wörtern."}],
+   foot:"Meist kommt beides zusammen vor: Wir sprechen mit Wörtern und zeigen mit Gesicht und Körper, wie wir es meinen."},
+  {id:"s1c",type:"mc",title:"Missverständnis im Chat",tag:"Nachdenken",
+   text:"Mia schreibt im Klassenchat nur: „Na toll.“ Ben freut sich und antwortet mit einem Herz. Mia war aber genervt. Warum passiert so etwas im Chat so leicht?",
+   opts:["Geschriebene Wörter bedeuten im Chat etwas anderes als beim Sprechen.","Messenger-Apps verändern manche Sätze, bevor sie beim Empfänger ankommen.","Im Chat fehlen Tonfall und Mimik, die zeigen, wie etwas gemeint ist.","Wer schreibt, denkt weniger über die eigenen Wörter nach als beim Reden."],ok:2,
+   e:"Beim Sprechen hören und sehen wir, ob jemand ironisch oder verärgert ist. Im Text fehlt das. Emojis und Nachfragen helfen."}
+ ]},
+/* ---------- 2 ---------- */
+{teil:1,num:2,ico:"🌍",col:"#0f8a88",name:"Sprachenkarte",muster:"Sprachenvielfalt und Weltsprachen",place:"Wer spricht was auf der Erde?",
+ intro:"<p class=\"lead\">Auf der Erde gibt es nicht nur eine Sprache, sondern sehr viele. Manche sprechen Hunderte Millionen Menschen, andere nur ein kleines Dorf. Und sicher hörst du auch in deiner Schule mehr als eine.</p>"+
+  "<div class=\"box\"><b class=\"k\">Zwei Begriffe</b><br>Die <b>Muttersprache</b> lernt man als Kind zuerst. Eine <b>Zweitsprache</b> lernt man später dazu. Zählt man beide zusammen, erhält man die <b>Gesamtzahl der Sprecher</b>.</div>",
+ card:"Es gibt rund 7.000 Sprachen, aber nur wenige haben sehr viele Sprecher. Kleine Sprachen sind besonders in Gefahr zu verschwinden.",
+ tasks:[
+  {id:"s2a",type:"mc",title:"Schätzfrage",tag:"Schätzen",
+   text:"Wie viele verschiedene Sprachen werden nach Schätzungen von Fachleuten heute auf der Welt gesprochen?",
+   opts:["etwa 70","etwa 700","etwa 7.000","etwa 70.000"],ok:2,
+   e:"Es sind rund 7.100. Die Datenbank Ethnologue nannte 2025 etwa 7.150 lebende Sprachen. Die genaue Zahl hängt davon ab, wo man die Grenze zwischen Sprache und Dialekt zieht."},
+  {id:"s2b",type:"order",title:"Das Ranking",tag:"Reihenfolge",
+   text:"Vier Sprachen haben besonders viele Sprecher (Muttersprache und Zweitsprache zusammen). Tippe zuerst die Sprache an, die die meisten Sprecher hat, dann die zweite, dritte und vierte.",
+   items:[
+    {t:"Englisch",e:"rund 1,5 Milliarden, aber nur etwa 390 Millionen davon als Muttersprache"},
+    {t:"Mandarin-Chinesisch",e:"rund 1,2 Milliarden, die meisten davon als Muttersprache"},
+    {t:"Hindi",e:"rund 600 Millionen"},
+    {t:"Spanisch",e:"rund 560 Millionen"}],
+   order:[3,1,0,2],
+   foot:"Englisch hat die meisten Sprecher, weil sehr viele Menschen es als Zweitsprache lernen. Zählt man nur die Muttersprachen, liegt Mandarin vorn."},
+  {id:"s2c",type:"multi",title:"Sprachen in Gefahr",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"In Europa ist keine einzige Sprache bedroht.",ok:false,e:"Falsch. Auch in Deutschland gelten Sprachen wie Sorbisch und Nordfriesisch als gefährdet."},
+    {t:"Etwa 40 von 100 Sprachen auf der Welt gelten als bedroht.",ok:true,e:"Stimmt. Je nach Zählung sind es rund 40 bis 44 Prozent."},
+    {t:"Weltsprachen wie Englisch sind bedroht, weil sie zu wenige Sprecher haben.",ok:false,e:"Falsch. Bedroht sind vor allem kleine Sprachen mit wenigen Sprechern."},
+    {t:"Schätzungen zufolge verschwindet im Durchschnitt etwa alle zwei Wochen eine Sprache.",ok:true,e:"Stimmt, so schätzt es die UNESCO."},
+    {t:"Wenn eine Sprache verschwindet, gehen auch Geschichten, Lieder und Wissen ihrer Sprecher verloren.",ok:true,e:"Stimmt. In einer Sprache steckt viel Kultur und Wissen."}]}
+ ]},
+/* ---------- 3 ---------- */
+{teil:1,num:3,ico:"✈️",col:"#7a4fc4",name:"Wortreisen",muster:"Lehnwörter und Anglizismen",place:"Wörter wandern von Sprache zu Sprache",
+ intro:"<p class=\"lead\">Wörter reisen mit den Menschen. Wenn man Handel treibt oder etwas Neues erfindet, nimmt man oft das passende Wort mit. Ein Wort, das aus einer anderen Sprache übernommen wurde, heißt <b>Lehnwort</b>. Kommt es aus dem Englischen, nennt man es <b>Anglizismus</b>.</p>"+
+  "<div class=\"box\"><b class=\"k\">Gut zu wissen</b><br>Viele Lehnwörter erkennt man gar nicht mehr als fremd, weil sie sich der deutschen Sprache angepasst haben.</div>",
+ card:"Wörter wandern mit Menschen, Waren und Ideen, und zwar in alle Richtungen. Vorsicht bei Wörtern, die nur englisch klingen.",
+ tasks:[
+  {id:"s3a",type:"classify",style:"chip",title:"Woher kommt das Wort?",tag:"Zuordnen",
+   text:"Diese sechs Wörter stammen alle aus anderen Sprachen. Tippe die Sprache an, aus der das Wort stammt.",
+   labels:["Arabisch","Lateinisch","Türkisch"],
+   items:[
+    {t:"das Fenster",a:1,e:"Von lateinisch fenestra, „Öffnung“."},
+    {t:"der Zucker",a:0,e:"Von arabisch sukkar. Das Wort kam über Italien nach Deutschland."},
+    {t:"der Döner",a:2,e:"Von türkisch döner (kebap), „sich drehend“."},
+    {t:"das Sofa",a:0,e:"Von arabisch suffa."},
+    {t:"die Straße",a:1,e:"Von lateinisch (via) strata, „gepflasterter Weg“."},
+    {t:"der Joghurt",a:2,e:"Von türkisch yoğurt."}],
+   foot:"Viele Wörter, die uns ganz normal vorkommen, sind weit gereist."},
+  {id:"s3b",type:"classify",style:"chip",title:"Echt englisch?",tag:"Entscheiden",
+   text:"Diese Wörter klingen englisch. Gibt es sie im Englischen wirklich mit dieser Bedeutung?",
+   labels:["Ja, gibt es im Englischen","Nein, nur im Deutschen so"],
+   items:[
+    {t:"der Laptop",a:0,e:"Das Wort ist echtes Englisch."},
+    {t:"das Handy",a:1,e:"Englisch sprechende Menschen sagen mobile phone oder cell phone. „handy“ bedeutet dort „praktisch“."},
+    {t:"der Beamer",a:1,e:"Im Englischen heißt das Gerät projector. „Beamer“ ist dort Slang für ein BMW-Auto."},
+    {t:"das Team",a:0,e:"Das Wort ist echtes Englisch."},
+    {t:"der Oldtimer",a:1,e:"Im Englischen ist ein „oldtimer“ eher ein alter Mensch. Ein altes Auto heißt classic car."}],
+   foot:"Solche Wörter heißen Scheinanglizismen: Sie klingen englisch, wurden aber in Deutschland gebildet."},
+  {id:"s3c",type:"multi",title:"Wörter in die Gegenrichtung",tag:"Prüfen",
+   text:"Auch deutsche Wörter sind ausgewandert. Setze ein Häkchen bei den Wörtern, die Englisch sprechende Menschen tatsächlich benutzen. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Kindergarten",ok:true,e:"Wird im Englischen so benutzt, vor allem in den USA."},
+    {t:"Basecap",ok:false,e:"Im Englischen heißt es baseball cap."},
+    {t:"Zeitgeist",ok:true,e:"Wird im Englischen für den „Geist einer Zeit“ benutzt."},
+    {t:"Rucksack",ok:true,e:"Das Wort gibt es im Englischen so."},
+    {t:"Showmaster",ok:false,e:"Im Englischen sagt man dafür TV host."}]}
+ ]},
+/* ---------- Rückblick (Teil 2) ---------- */
+{teil:2,num:0,ico:"🔁",col:"#d1498b",name:"Rückblick",muster:"Was weißt du noch aus Teil 1?",place:"Aufwärmen nach der Pause",
+ intro:"<p class=\"lead\">Seit Teil 1 sind ein paar Tage vergangen. Bevor es weitergeht, holst du dein Wissen zurück. Keine Sorge: Du darfst jede Aufgabe so oft versuchen, wie du brauchst.</p>",
+ card:"Wer die Grundbegriffe kennt, kann die nächsten Stationen leichter verstehen.",
+ tasks:[
+  {id:"r1",type:"multi",title:"Erinnerst du dich?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Es gibt auf der Erde rund 7.000 Sprachen.",ok:true,e:"Stimmt. Es sind rund 7.100."},
+    {t:"Mit den Wörtern allein ist immer klar, wie etwas gemeint ist.",ok:false,e:"Falsch. Tonfall, Mimik und Gesten zeigen oft erst, wie etwas gemeint ist."},
+    {t:"Das Wort „Zucker“ stammt aus dem Arabischen.",ok:true,e:"Stimmt. Es kommt von arabisch sukkar."},
+    {t:"Englisch hat die meisten Muttersprachler der Welt.",ok:false,e:"Falsch. Bei den Muttersprachlern liegt Mandarin vorn. Englisch hat insgesamt die meisten Sprecher."},
+    {t:"„Handy“ ist ein echtes englisches Wort für das Mobiltelefon.",ok:false,e:"Falsch. Im Englischen sagt man mobile phone oder cell phone."}]},
+  {id:"r2",type:"pairs",title:"Begriffe-Memo",tag:"Zuordnen",
+   text:"Tippe links einen Begriff an und dann rechts die passende Erklärung.",
+   people:[{k:"l",n:"Lehnwort"},{k:"m",n:"Muttersprache"},{k:"r",n:"Rückmeldung"},{k:"z",n:"Zweitsprache"},{k:"a",n:"Scheinanglizismus"}],
+   descs:[{k:"a",t:"Ein Wort, das englisch klingt, im Englischen aber nicht so benutzt wird."},{k:"z",t:"Eine Sprache, die man später zusätzlich lernt."},{k:"l",t:"Ein Wort, das aus einer anderen Sprache übernommen wurde, zum Beispiel „Zucker“."},{k:"r",t:"Die Antwort des Empfängers an den Sender."},{k:"m",t:"Die Sprache, die man als Kind zuerst lernt."}],
+   end:"Mit diesen Begriffen kannst du jetzt weiterarbeiten."}
+ ]},
+/* ---------- 4 ---------- */
+{teil:2,num:4,ico:"🌐",col:"#c26a05",name:"Welt im Gespräch",muster:"Globalisierung und Sprache",place:"Warum eine gemeinsame Sprache hilft",
+ intro:"<p class=\"lead\">Durch Handel, Reisen und das Internet sind Länder heute eng verbunden. Wer mit Menschen aus aller Welt sprechen will, braucht eine gemeinsame Sprache. Eine solche Brückensprache heißt <b>Lingua franca</b>. Heute übernimmt diese Rolle meist Englisch.</p>",
+ card:"Eine gemeinsame Sprache verbindet Menschen und Märkte. Sie hat Vorteile, aber auch Folgen für kleinere Sprachen.",
+ tasks:[
+  {id:"s4a",type:"pairs",title:"Wo ist Englisch die Brücke?",tag:"Zuordnen",
+   text:"Tippe links einen Bereich an und dann rechts das passende Beispiel.",
+   people:[{k:"g",n:"Games und Streaming"},{k:"f",n:"Flugverkehr"},{k:"w",n:"Wirtschaft"},{k:"s",n:"Wissenschaft"}],
+   descs:[{k:"f",t:"Piloten aus vielen Ländern sprechen mit dem Tower auf Englisch."},{k:"s",t:"Forschende aus vielen Ländern veröffentlichen ihre Ergebnisse meist auf Englisch."},{k:"g",t:"Eine Gamerin aus Polen spielt online mit Leuten aus Spanien und Kanada und schreibt im Chat auf Englisch."},{k:"w",t:"Eine Firma aus Brasilien und eine aus Japan verhandeln über einen Vertrag."}],
+   end:"In vielen Bereichen hilft eine gemeinsame Sprache, damit sich Menschen verstehen. Englisch ist dafür die häufigste Wahl."},
+  {id:"s4b",type:"classify",style:"chip",title:"Vorteil oder Nachteil?",tag:"Abwägen",
+   text:"Eine gemeinsame Weltsprache verändert vieles. Ist das jeweils eher ein Vorteil oder ein Nachteil?",
+   labels:["Vorteil","Nachteil"],
+   items:[
+    {t:"Kleine Sprachen werden seltener an Kinder weitergegeben.",a:1,e:"Wenn Kinder vor allem die große Sprache brauchen, geht die kleine Sprache langsam verloren."},
+    {t:"Menschen aus verschiedenen Ländern können sich ohne Dolmetscher unterhalten.",a:0,e:"Das spart Zeit und Geld und erleichtert Freundschaften über Grenzen."},
+    {t:"Wer gut Englisch kann, findet im Internet mehr Informationen.",a:0,e:"Sehr viele Texte und Videos gibt es auf Englisch."},
+    {t:"Wer kein Englisch lernen kann, ist bei Jobs und Wissen benachteiligt.",a:1,e:"Nicht alle Menschen haben gleich gute Chancen, Englisch zu lernen."},
+    {t:"Firmen können ihre Produkte leichter in vielen Ländern verkaufen.",a:0,e:"Eine Sprache für Werbung und Anleitungen spart Aufwand."}],
+   foot:"Eine Weltsprache hilft beim Verständigen, kann aber kleinere Sprachen und manche Menschen benachteiligen."},
+  {id:"s4c",type:"mc",title:"Übersetzer-App im Test",tag:"Nachdenken",
+   text:"Eine einfache Übersetzungs-App übersetzt „Das ist ein Kinderspiel“ ins Englische wörtlich als „That is a child’s game“. Was zeigt dieses Beispiel?",
+   opts:["Redewendungen haben einen übertragenen Sinn und lassen sich nicht Wort für Wort übersetzen.","Das Wort „Kinderspiel“ gibt es im Englischen nicht, deshalb kann die App es nicht übersetzen.","Übersetzungs-Apps können nur sehr kurze und einfache Sätze richtig übersetzen.","Englisch hat keine Redewendungen, deshalb gibt es keine passende Übersetzung dafür."],ok:0,
+   e:"Gemeint ist: „Das ist ganz leicht.“ Im Englischen sagt man dafür zum Beispiel „It’s a piece of cake“. Eine gute Übersetzung beachtet den Sinn, nicht nur die einzelnen Wörter."}
+ ]},
+/* ---------- 5 neu ---------- */
+{teil:2,num:5,ico:"📱",col:"#0f7ba8",name:"Sprache im Netz",muster:"Kommunikation und Globalisierung",place:"Chatten, abkürzen, anpassen",
+ intro:"<p class=\"lead\">Im Chat schreiben wir anders als in einem Brief. Wir kürzen ab, nutzen Emojis und mischen Sprachen. Wichtig ist, dass man die Sprache zur Situation passend wählt.</p>",
+ card:"Wir passen unsere Sprache an die Situation an. Im Netz mischen sich Sprachen schnell, deshalb sollte man Abkürzungen nur benutzen, wenn alle sie verstehen.",
+ tasks:[
+  {id:"n1",type:"classify",style:"stamp",title:"Chat oder Brief?",tag:"Entscheiden",
+   text:"Welche Sprache passt besser zur Situation: lockere Chat-Sprache oder sorgfältige, höfliche Sprache?",
+   labels:["Chat-Sprache","Höfliche Sprache"],
+   items:[
+    {t:"Eine E-Mail an die Schulleiterin mit der Bitte um ein Gespräch",a:1,e:"Bei Erwachsenen, die man nicht gut kennt, und bei offiziellen Anliegen schreibt man höflich und vollständig."},
+    {t:"Eine Nachricht an deine beste Freundin: Treffen wir uns gleich?",a:0,e:"Unter Freunden ist lockere Sprache völlig in Ordnung."},
+    {t:"Eine Bewerbung um einen Ferienjob",a:1,e:"Bewerbungen sollen sorgfältig und höflich geschrieben sein."},
+    {t:"Ein Sticker-Gruß im Klassenchat zum Geburtstag",a:0,e:"Im Klassenchat unter Gleichaltrigen passt lockere Sprache, solange niemand ausgeschlossen wird."},
+    {t:"Ein Brief an eine Behörde wegen einer Anmeldung",a:1,e:"Behörden erwarten höfliche, klare Sprache."}],
+   foot:"Gute Kommunikation heißt auch: Ich wähle Wörter, die zu meinem Gegenüber und zur Situation passen."},
+  {id:"n2",type:"pairs",title:"Was heißt das?",tag:"Zuordnen",
+   text:"Diese Abkürzungen kommen oft im Chat vor. Tippe links die Abkürzung an und rechts die Bedeutung.",
+   people:[{k:"b",n:"BRB"},{k:"i",n:"IDK"},{k:"m",n:"MFG"},{k:"l",n:"LOL"}],
+   descs:[{k:"m",t:"Mit freundlichen Grüßen (deutsch)"},{k:"l",t:"Laughing out loud, also „laut lachend“ (englisch)"},{k:"b",t:"Be right back, also „bin gleich wieder da“ (englisch)"},{k:"i",t:"I don’t know, also „ich weiß nicht“ (englisch)"}],
+   end:"Du siehst: Englische Abkürzungen sind durch das Internet in viele Sprachen gewandert. Wenn nicht alle sie kennen, kommt es leicht zu Missverständnissen."}
+ ]},
+/* ---------- 6 ---------- */
+{teil:2,num:6,ico:"⚖️",col:"#2563c9",name:"Dein Urteil",muster:"Sprache im Wandel",place:"Wie siehst du das?",
+ intro:"<p class=\"lead\">Sprachen verändern sich ständig. Heute kommen viele englische Wörter ins Deutsche, etwa durch das Internet. Ist das gut oder schlecht?</p>",
+ card:"Sprache lebt und verändert sich. Wichtig ist, dass dich die anderen verstehen und dass auch kleine Sprachen eine Chance haben.",
+ tasks:[
+  {id:"s5a",type:"stance",title:"Wo stehst du?",tag:"Urteilen",
+   text:"Zwei Stimmen aus der Diskussion. Welcher stimmst du eher zu? Tippe auf einen Punkt der Skala.",
+   a:"„Zu viele englische Wörter schaden unserer Sprache. Man sollte lieber deutsche Wörter benutzen.“",
+   b:"„Sprachen haben schon immer Wörter aus anderen Sprachen aufgenommen. Das macht sie reicher.“",
+   scale:["Ganz Stimme 1","Eher Stimme 1","Mal so, mal so","Eher Stimme 2","Ganz Stimme 2"],
+   after:"Viele Sprachwissenschaftler sagen, dass die deutsche Sprache durch Lehnwörter nicht bedroht ist, und nicht einmal der Satzbau werde dadurch beschädigt. Beide Seiten haben Argumente. Entscheidend ist, dass sich alle verstehen können.",
+   ask:"Schreibe einen Satz, der deine Meinung begründet (freiwillig):"},
+  {id:"s5b",type:"open",optional:true,title:"Deine Sprachen",tag:"Notiz",
+   text:"Welche Sprachen hörst oder liest du in deinem Alltag, zum Beispiel in der Familie, bei Freunden, im Netz oder in der Schule? Schreibe auf, was dir einfällt, wenn du magst.",
+   foot:"Diese Notiz bleibt nur auf deinem Gerät. Niemand sonst sieht sie."}
+ ]}
+];
+
+function A(id,def){return S.a[id]||(S.a[id]=def||{});}
+function taskDone(t){
+ if(t.type==="open") return true;
+ var s=S.a[t.id]; if(!s) return false;
+ return !!s.done;
+}
+function stationDone(i){return ST[i].tasks.every(function(t){return t.optional||taskDone(t);});}
+function go(c){S.cur=c;save();render();window.scrollTo(0,0);}
+var R={};
+function markDone(t,box){A(t.id).done=true;save();box.classList.add("done");var tg=box.querySelector(".th .tg");if(tg){tg.className="tag ok";tg.textContent="✓ geschafft";}drawNav();drawNext();}
+
+R.classify=function(t,box,body){
+ var s=A(t.id,{r:{},w:{}});
+ var wrap=el("div","items");var binary=t.labels.length===2;
+ body.appendChild(wrap);
+ function drawItem(i,node){
+  node.innerHTML="";node.className="item"+(s.r[i]!=null?" ok":"");
+  var it=t.items[i];node.appendChild(el("div","q",esc(it.t)));
+  var stamp=t.style==="stamp";
+  var chips=el("div",stamp?"stamps":"chips");
+  t.labels.forEach(function(lab,k){
+   var b=el("button",stamp?"stamp "+(k===0?"a":"b"):"chip",esc(lab));
+   var locked=s.r[i]!=null;
+   if(locked){b.disabled=true;
+    if(stamp){ if(k===it.a){b.classList.add(s.f&&s.f[i]?"bad":"good");} else b.classList.add("dim"); if(s.f&&s.f[i]&&k===s.r[i]&&k!==it.a){b.classList.remove("dim");b.classList.add("bad");} }
+    else if(k===it.a)b.classList.add("good");
+   }else if(s.w[i]&&s.w[i].indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){
+    if(k===it.a){s.r[i]=k;}
+    else if(binary){s.r[i]=it.a;s.f=s.f||{};s.f[i]=1;}
+    else{s.w[i]=(s.w[i]||[]).concat(k);}
+    save();drawItem(i,node);check();
+   };
+   chips.appendChild(b);
+  });
+  node.appendChild(chips);
+  if(s.r[i]!=null){
+   var firstWrong=binary&&s.f&&s.f[i];
+   node.appendChild(el("div","fb "+(firstWrong?"bad":"good"),(firstWrong?"<b>Nicht ganz.</b> ":"<b>Richtig.</b> ")+esc(it.e)));
+  }else if(s.w[i]&&s.w[i].length){
+   node.appendChild(el("div","fb bad","Noch nicht. Überlege noch einmal und probiere eine andere Antwort."));
+  }
+ }
+ t.items.forEach(function(_,i){var n=el("div","item");wrap.appendChild(n);drawItem(i,n);});
+ var f=null;
+ if(t.foot){f=el("div","box",esc(t.foot));f.style.display="none";body.appendChild(f);}
+ function check(){
+  var all=t.items.every(function(_,i){return s.r[i]!=null;});
+  if(all){if(f)f.style.display="";if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.multi=function(t,box,body){
+ var s=A(t.id,{sel:{},tries:0});
+ var list=el("div");
+ var fb=el("div");var row=el("div","row");
+ var bt=el("button","btn","Prüfen");var again=el("button","btn ghost","Nochmal versuchen");again.style.display="none";
+ row.appendChild(bt);row.appendChild(again);
+ function draw(){
+  list.innerHTML="";
+  t.items.forEach(function(it,i){
+   var lab=el("label","chk");var cb=el("input");cb.type="checkbox";cb.checked=!!s.sel[i];cb.disabled=!!s.checked;
+   cb.onchange=function(){s.sel[i]=cb.checked?1:0;save();};
+   lab.appendChild(cb);lab.appendChild(el("span","",esc(it.t)));
+   if(s.checked){var right=(!!s.sel[i])===it.ok;lab.classList.add(right?"good":"bad");}
+   list.appendChild(lab);
+  });
+  fb.innerHTML="";
+  if(s.checked){
+   var all=t.items.every(function(it,i){return (!!s.sel[i])===it.ok;});
+   var h=t.items.map(function(it,i){return "<li>"+(((!!s.sel[i])===it.ok)?"✓ ":"✗ ")+esc(it.e)+"</li>";}).join("");
+   fb.appendChild(el("div","fb "+(all?"good":"bad"),(all?"<b>Alles richtig.</b>":"<b>Noch nicht ganz.</b>")+"<ul style=\"margin:6px 0 0 18px;padding:0\">"+h+"</ul>"));
+   bt.style.display="none";again.style.display=all?"none":"";
+   if(all||s.tries>=2){markDone(t,box);again.style.display="none";}
+  }else{bt.style.display="";again.style.display="none";}
+ }
+ bt.onclick=function(){s.checked=true;s.tries=(s.tries||0)+1;save();draw();};
+ again.onclick=function(){s.checked=false;s.sel={};save();draw();};
+ body.appendChild(list);body.appendChild(row);body.appendChild(fb);draw();
+};
+
+R.mc=function(t,box,body){
+ var s=A(t.id,{w:[]});
+ var opts=el("div","opts");var fb=el("div");
+ function draw(){
+  opts.innerHTML="";fb.innerHTML="";
+  t.opts.forEach(function(o,i){
+   var b=el("button","opt",esc(o));
+   if(s.pick===t.ok){b.disabled=true;if(i===t.ok)b.classList.add("good");}
+   else if(s.w.indexOf(i)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){if(i===t.ok){s.pick=i;}else{s.w.push(i);}save();draw();};
+   opts.appendChild(b);
+  });
+  if(s.pick===t.ok){fb.appendChild(el("div","fb good","<b>Richtig.</b> "+esc(t.e)));if(!s.done)markDone(t,box);}
+  else if(s.w.length){fb.appendChild(el("div","fb bad","Noch nicht. Lies die Antworten noch einmal in Ruhe."));}
+ }
+ body.appendChild(opts);body.appendChild(fb);draw();
+};
+
+R.pairs=function(t,box,body){
+ var s=A(t.id,{m:{}});var selK=null;
+ var g=el("div","pairs");var cl=el("div","col"),cr=el("div","col");g.appendChild(cl);g.appendChild(cr);
+ var fb=el("div");
+ var left={};
+ t.people.forEach(function(p){
+  var b=el("button","pbtn"+(s.m[p.k]?" done":""),"<b>"+esc(p.n)+"</b>");left[p.k]=b;
+  b.onclick=function(){if(s.m[p.k])return;Object.keys(left).forEach(function(k){left[k].classList.remove("sel");});b.classList.add("sel");selK=p.k;};
+  cl.appendChild(b);
+ });
+ t.descs.forEach(function(d){
+  var b=el("button","pbtn"+(s.m[d.k]?" done":""),esc(d.t));
+  b.onclick=function(){
+   if(s.m[d.k])return;
+   if(!selK){fb.innerHTML="";fb.appendChild(el("div","fb neu","Tippe zuerst links einen Begriff an."));return;}
+   if(selK===d.k){s.m[d.k]=1;save();left[d.k].classList.remove("sel");left[d.k].classList.add("done");b.classList.add("done");selK=null;fb.innerHTML="";check();}
+   else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das passt nicht. Probiere eine andere Zuordnung."));}
+  };
+  cr.appendChild(b);
+ });
+ body.appendChild(g);body.appendChild(fb);
+ function check(){
+  var all=t.people.every(function(p){return s.m[p.k];});
+  if(all){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.end)));if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.order=function(t,box,body){
+ var s=A(t.id,{n:0,w:0});
+ var pool=el("div","pool"),pod=el("div","podium"),fb=el("div");
+ function draw(){
+  pool.innerHTML="";pod.innerHTML="";
+  t.order.forEach(function(idx){
+   var placed=idx<s.n;
+   if(placed)return;
+   var b=el("button","tile",esc(t.items[idx].t));
+   b.onclick=function(){
+    if(idx===s.n){s.n++;save();fb.innerHTML="";draw();}
+    else{s.w++;save();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das ist nicht die "+(s.n+1)+". Sprache. Probiere eine andere."));}
+   };
+   pool.appendChild(b);
+  });
+  t.items.forEach(function(it,i){
+   var full=i<s.n;
+   var sl=el("div","slot"+(full?" full":""),"<span class=\"n\">"+(i+1)+"</span><span>"+(full?"<b>"+esc(it.t)+"</b><small>"+esc(it.e)+"</small>":"")+"</span>");
+   pod.appendChild(sl);
+  });
+  if(s.n>=t.items.length){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.foot)));if(!s.done)markDone(t,box);}
+ }
+ body.appendChild(pool);body.appendChild(pod);body.appendChild(fb);draw();
+};
+
+R.stance=function(t,box,body){
+ var s=A(t.id,{});
+ var duo=el("div","duo","<div class=\"voice a\"><b>Stimme 1</b>"+esc(t.a)+"</div><div class=\"voice b\"><b>Stimme 2</b>"+esc(t.b)+"</div>");
+ var sc=el("div","scale");var after=el("div");
+ body.appendChild(duo);body.appendChild(sc);body.appendChild(after);
+ function draw(){
+  sc.innerHTML="";
+  t.scale.forEach(function(l,i){
+   var b=el("button","chip"+(s.v===i?" sel":""),esc(l));
+   b.onclick=function(){s.v=i;save();draw();};
+   sc.appendChild(b);
+  });
+  after.innerHTML="";
+  if(s.v!=null){
+   after.appendChild(el("div","box",esc(t.after)));
+   after.appendChild(el("p","hint",esc(t.ask)));
+   var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+   ta.oninput=function(){s.txt=ta.value;save();};
+   after.appendChild(ta);
+   if(!s.done)markDone(t,box);
+  }
+ }
+ draw();
+};
+
+R.open=function(t,box,body){
+ var s=A(t.id,{txt:""});
+ body.appendChild(el("p","",esc(t.text)));
+ var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+ ta.oninput=function(){s.txt=ta.value;save();};
+ body.appendChild(ta);body.appendChild(el("p","hint",esc(t.foot||"")));
+};
+
+var $main=document.getElementById("main"),$nav=document.getElementById("bubbles");
+function setColor(c){document.documentElement.style.setProperty("--c",c);}
+
+function drawNav(){
+ $nav.innerHTML="";
+ var h=el("button","bub sm"+(S.cur==="intro"?" cur":""),"⌂");h.title="Start";h.onclick=function(){go("intro");};$nav.appendChild(h);
+ ST.forEach(function(st,i){
+  if(i===3){var q=el("button","bub sm"+(S.cur==="end1"?" cur":""),"⏸");q.title="Ende von Teil 1";q.onclick=function(){go("end1");};$nav.appendChild(q);}
+  var b=el("button","bub"+(stationDone(i)?" done":"")+(S.cur===i?" cur":""),st.ico);
+  b.title="Teil "+st.teil+": "+st.name;b.style.setProperty("--c",st.col);
+  b.onclick=function(){go(i);};
+  $nav.appendChild(b);
+ });
+ var e=el("button","bub sm"+(S.cur==="end"?" cur":""),"★");e.title="Sprachpass";e.onclick=function(){go("end");};$nav.appendChild(e);
+}
+
+var $next=null;
+function drawNext(){
+ if(!$next||typeof S.cur!=="number")return;
+ var st=ST[S.cur];
+ var open=st.tasks.filter(function(t){return !t.optional&&!taskDone(t);}).length;
+ $next.textContent=open?("Noch "+open+(open===1?" Aufgabe":" Aufgaben")+" offen"):"Alle Aufgaben dieser Station sind erledigt.";
+}
+
+function viewIntro(){
+ setColor("#e0533b");
+ var m=$main;m.innerHTML="";
+ var d=el("div","in");
+ var gr=[["Hallo",40,38,"#e0533b"],["Hola",250,28,"#0f8a88"],["Bonjour",430,52,"#7a4fc4"],["Merhaba",110,92,"#c26a05"],["你好",330,100,"#2563c9"],["Привет",500,104,"#0f8a88"],["مرحبا",20,128,"#e0533b"],["Hello",210,134,"#7a4fc4"]];
+ d.innerHTML="<svg class=\"hero\" viewBox=\"0 0 600 170\" role=\"img\" aria-label=\"Sprechblasen mit Begrüßungen in verschiedenen Sprachen\"><rect width=\"600\" height=\"170\" rx=\"14\" fill=\"#164e78\"/>"+
+  gr.map(function(g){var w=g[0].length*13+34;return "<g><path d=\"M"+(g[1]+14)+" "+(g[2]+30)+" l-6 12 l18 -12 z\" fill=\""+g[3]+"\"/><rect x=\""+g[1]+"\" y=\""+g[2]+"\" width=\""+w+"\" height=\"32\" rx=\"16\" fill=\""+g[3]+"\"/><text x=\""+(g[1]+w/2)+"\" y=\""+(g[2]+22)+"\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" font-family=\"system-ui,Arial,sans-serif\">"+g[0]+"</text></g>";}).join("")+
+  "</svg>"+
+  "<h2>Sprache und Globalisierung</h2><p class=\"place\">Ein Lernmodul in zwei Teilen (zwei Unterrichtsstunden)</p>"+
+  "<p class=\"lead\">Heute hast du schon kommuniziert: mit Wörtern, mit Blicken, vielleicht mit einem Emoji. In diesem Modul untersuchst du, <b>wie Verständigung funktioniert, wie viele Sprachen es gibt, wie Wörter um die Welt reisen</b> und was die Globalisierung damit zu tun hat.</p>"+
+  "<div class=\"box\"><b class=\"k\">Dein Auftrag</b><br>Teil 1 hat drei Stationen. In Teil 2 wiederholst du kurz, besuchst drei weitere Stationen und bildest dir ein eigenes Urteil. Dein Stand bleibt gespeichert, du kannst also in der nächsten Stunde einfach weitermachen.</div>";
+ var row=el("div","row");
+ var nxt=-1;for(var q=0;q<ST.length;q++){if(!stationDone(q)){nxt=q;break;}}
+ var started=ST.some(function(_,q){return stationDone(q);});
+ if(started&&nxt>=0){var b2=el("button","btn",nxt>=3?"Weiter mit Teil 2":"Weiter, wo du aufgehört hast");b2.onclick=function(){go(nxt);};row.appendChild(b2);
+  var b3=el("button","btn ghost","Von vorn ansehen");b3.onclick=function(){go(0);};row.appendChild(b3);}
+ else{var b=el("button","btn","Los geht’s");b.onclick=function(){go(0);};row.appendChild(b);}
+ d.appendChild(row);
+ d.appendChild(el("details","noprint","<summary>Hinweise für die Lehrkraft</summary><p>Aufbau: Teil 1 (Stationen 1 bis 3) und Teil 2 (Rückblick und Stationen 4 bis 6) für zwei getrennte Stunden. Jede Stunde dauert etwa 35 bis 40 Minuten reine Arbeitszeit. Der Stand wird nur im Browser der Schülerin oder des Schülers gespeichert, deshalb in beiden Stunden dasselbe Gerät und denselben Browser verwenden und kein privates Fenster nutzen. Es werden keine Daten gesendet oder ausgewertet. Ein Arbeitsblatt dient als Ersatz, falls die Technik ausfällt.</p>"));
+ m.appendChild(d);
+ $next=null;
+}
+
+function viewStation(i){
+ var st=ST[i];setColor(st.col);
+ var m=$main;m.innerHTML="";
+ var d=el("div","in");
+ d.appendChild(el("h2","",st.num?("Teil "+st.teil+" · Station "+st.num+": "+esc(st.name)):("Teil "+st.teil+" · "+esc(st.name))));
+ d.appendChild(el("p","place","Thema: <b>"+esc(st.muster)+"</b> · "+esc(st.place)));
+ d.appendChild(el("div","",st.intro));
+ m.appendChild(d);
+ var host=el("div","in");host.style.paddingTop="0";
+ st.tasks.forEach(function(t){
+  var box=el("div","task"+(taskDone(t)?" done":""));
+  box.appendChild(el("div","th","<b>"+esc(t.title)+"</b><span class=\"tag tg"+(taskDone(t)?" ok":"")+(t.optional?" opt":"")+"\">"+(taskDone(t)&&t.type!=="open"?"✓ geschafft":(t.optional?"freiwillig":esc(t.tag)))+"</span>"));
+  var body=el("div");
+  if(t.text&&t.type!=="open")body.appendChild(el("p","",esc(t.text)));
+  box.appendChild(body);
+  host.appendChild(box);
+  R[t.type](t,box,body);
+ });
+ m.appendChild(host);
+ var card=el("div","in");card.style.paddingTop="0";
+ card.appendChild(el("div","box","<b class=\"k\">Merksatz:</b> "+esc(st.card)));
+ m.appendChild(card);
+ var nb=el("div","nextbar");
+ var back=el("button","btn ghost",i===0?"← Start":"← Zurück");back.onclick=function(){go(i===0?"intro":(i===3?"end1":i-1));};
+ var mid=el("span","hint","");
+ var fwd=el("button","btn",i===ST.length-1?"Zum Sprachpass →":(i===2?"Ende von Teil 1 →":"Weiter →"));fwd.onclick=function(){go(i===ST.length-1?"end":(i===2?"end1":i+1));};
+ nb.appendChild(back);nb.appendChild(mid);nb.appendChild(fwd);m.appendChild(nb);
+ $next=mid;
+ drawNext();
+}
+
+function viewEnd(){
+ setColor("#2563c9");
+ var m=$main;m.innerHTML="";var d=el("div","in");
+ d.appendChild(el("h2","","Dein Sprachpass"));
+ d.appendChild(el("p","place","Das nimmst du mit"));
+ ST.filter(function(st){return st.teil===1||st.num>0;}).forEach(function(st){
+  var b=el("div","band","<span class=\"n\">"+st.ico+"</span><div><b>"+esc(st.muster)+"</b><span>"+esc(st.card)+"</span></div>");
+  b.style.background=st.col;d.appendChild(b);
+ });
+ d.appendChild(el("h3","","Zum Weiterdenken"));
+ d.appendChild(el("div","box","<ol style=\"margin:0;padding-left:20px\"><li>Welche Wörter aus anderen Sprachen benutzt du jeden Tag? Kennst du ihre Herkunft?</li><li>Was würde verloren gehen, wenn eine Sprache aus deiner Familie oder Umgebung verschwände?</li><li>Wäre es gut, wenn alle Menschen dieselbe Sprache sprächen? Was spricht dafür, was dagegen?</li></ol>"));
+ d.appendChild(el("details","","<summary>Quellen und Hinweise</summary><p>Zahlen zu Sprachen und Sprecherzahlen nach der Datenbank Ethnologue (2025), wiedergegeben bei Britannica, Statista und Al Jazeera. Angaben zu bedrohten Sprachen nach UNESCO-Schätzungen, wiedergegeben unter anderem von der Deutschen UNESCO-Kommission, dem SRF und Forschung &amp; Lehre. Wortherkünfte und Scheinanglizismen nach gängigen Nachschlagewerken und Sprachmagazinen (zum Beispiel Qantara, SRF, Statista). Die Aussage zu Lehnwörtern und Satzbau stammt aus einer Veröffentlichung der Universität Potsdam. Alle Beispiele sind für den Unterricht vereinfacht.</p>"));
+ var row=el("div","row noprint");
+ var pr=el("button","btn","Seite drucken");pr.onclick=function(){window.print();};
+ var back=el("button","btn ghost","← Zurück");back.onclick=function(){go(ST.length-1);};
+ var rs=el("button","btn ghost","Alles zurücksetzen");var box=el("span");
+ rs.onclick=function(){box.innerHTML="";var y=el("button","btn","Ja, alles löschen");var n=el("button","btn ghost","Abbrechen");y.onclick=function(){S=fresh();save();render();window.scrollTo(0,0);};n.onclick=function(){box.innerHTML="";};box.appendChild(el("span","hint","Alle Antworten löschen? "));box.appendChild(y);box.appendChild(n);};
+ row.appendChild(pr);row.appendChild(back);row.appendChild(rs);row.appendChild(box);d.appendChild(row);
+ m.appendChild(d);$next=null;
+}
+
+function viewEnd1(){
+ setColor("#7a4fc4");
+ var m=$main;m.innerHTML="";var d=el("div","in");
+ d.appendChild(el("h2","","Teil 1 geschafft"));
+ d.appendChild(el("p","place","Das hast du heute gelernt"));
+ ST.filter(function(st){return st.teil===1;}).forEach(function(st){
+  var b=el("div","band","<span class=\"n\">"+st.ico+"</span><div><b>"+esc(st.muster)+"</b><span>"+esc(st.card)+"</span></div>");
+  b.style.background=st.col;d.appendChild(b);
+ });
+ d.appendChild(el("div","box","<b class=\"k\">Bis zum nächsten Mal:</b> Dein Stand bleibt auf diesem Gerät gespeichert. In Teil 2 geht es um Globalisierung, Sprache im Netz und dein eigenes Urteil. Öffne dazu später dieselbe Seite im selben Browser, ohne privates Fenster."));
+ d.appendChild(el("div","box","<b class=\"k\">Zum Nachdenken bis dahin:</b> Achte in den nächsten Tagen darauf, welche Wörter aus anderen Sprachen dir im Alltag begegnen."));
+ var row=el("div","row");var a=el("button","btn ghost","← Zurück zu Station 3");a.onclick=function(){go(2);};
+ var c=el("button","btn","Gleich weiter mit Teil 2 →");c.onclick=function(){S.seen2=1;go(3);};
+ row.appendChild(a);row.appendChild(c);d.appendChild(row);
+ m.appendChild(d);$next=null;
+}
+
+function render(){
+ if(S.cur==="end1")viewEnd1();
+ else if(S.cur==="intro")viewIntro();
+ else if(S.cur==="end")viewEnd();
+ else{if(typeof S.cur!=="number"||S.cur<0||S.cur>=ST.length)S.cur=0;viewStation(S.cur);}
+ drawNav();
+}
+render();
+window.__sug={S:function(){return S;},go:go,ST:ST};
+})();
+</script>
+<script src="../../../maskottchen/duo-app.js?v=20261210a"></script>
+</body>
+</html>

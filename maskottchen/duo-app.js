@@ -82,6 +82,15 @@
       text: 'Hier lernst du Schritt für Schritt, wie man eine Karikatur analysiert: erst die formalen Angaben, dann Beschreibung, Deutung und Beurteilung.',
       tip: 'Du kannst dein eigenes Bild laden. Beginne immer mit dem, was du wirklich siehst, und deute erst danach. Wenn du etwas nicht kennst, markiere die Stelle und recherchiere kurz.'
     },
+    'Muster-der-Krise': {
+      tone: 'serious',
+      text: 'Hier erkennst du an der Zeit von 1929 bis 1933, welche Muster sich in Krisen zeigen können. Du löst kleine Aufgaben, liest erfundene Tagebucheinträge und prüfst am Ende, was eine Demokratie schützt.',
+      tip: 'Lies jeden Text einmal in Ruhe. Frag dich: Wer spricht, wer fehlt, und wem nützt die Aussage? Ein Muster allein ist noch kein Alarm.'
+    },
+    'Sprache-und-Globalisierung': {
+      text: 'Hier erforschst du, wie Verständigung funktioniert, wie viele Sprachen es gibt und wie Wörter um die Welt reisen. Du löst kleine Aufgaben und bildest dir am Ende ein eigenes Urteil.',
+      tip: 'Lies die Aufgabe zuerst ganz. Wenn du bei einem Wort unsicher bist, überlege, in welcher Sprache es auch noch vorkommen könnte.'
+    },
     'Rechtsstaat': {
       topic: 'rechtsstaat',
       text: 'Hier erarbeitest du, woran man einen Rechtsstaat erkennt. Du beurteilst Fälle, liest Artikel aus dem Grundgesetz und schlüpfst in die Rolle einer Richterin.',
