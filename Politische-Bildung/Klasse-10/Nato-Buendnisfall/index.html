@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Bündnisfall – Stärke oder Grenzen der NATO?</title>
+<link rel="icon" type="image/png" href="../../../icons/icon-192.png">
+<style>
+
+:root{--sea:#0d2c4b;--sea2:#164e78;--paper:#fffdf8;--cream:#f4efe3;--ink:#1c2433;--soft:#5d667a;--line:#e1dac8;
+--s1:#e0533b;--s2:#0f8a88;--s3:#7a4fc4;--s4:#c26a05;--s5:#2563c9;--ok:#2a8a4c;--bad:#b3261e;--c:var(--s1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+background-color:var(--sea);
+background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.07) 0 46px,transparent 47px),radial-gradient(circle at 88% 30%,rgba(255,255,255,.06) 0 70px,transparent 71px),radial-gradient(circle at 20% 82%,rgba(255,255,255,.05) 0 90px,transparent 91px),radial-gradient(circle at 80% 90%,rgba(255,255,255,.07) 0 38px,transparent 39px),linear-gradient(180deg,var(--sea2),var(--sea) 70%)}
+.wrap{max-width:880px;margin:0 auto;padding:10px 12px 90px}
+.toplinks{display:flex;gap:16px;font-size:.82rem;padding:2px 2px 8px}
+.toplinks a{color:#c9e0f5;text-decoration:none}
+.toplinks a:hover{text-decoration:underline}
+header.top{color:#fff;padding:2px 2px 6px}
+header.top h1{margin:0;font-size:1.65rem;line-height:1.15;font-weight:800;letter-spacing:.01em}
+header.top small{display:block;color:#c9e0f5;font-size:.86rem;margin-top:2px}
+nav#bubbles{display:flex;gap:10px;align-items:center;margin:10px 0 16px;overflow-x:auto;padding:6px 4px 12px}
+.bub{flex:none;width:48px;height:44px;border-radius:50% 50% 50% 8px;border:3px solid rgba(255,255,255,.55);background:rgba(8,26,46,.65);color:#fff;font:inherit;font-size:1.25rem;cursor:pointer;position:relative;display:grid;place-items:center}
+.bub.done{background:var(--c);border-color:#fff}
+.bub.done::after{content:"✓";position:absolute;right:-6px;top:-7px;background:#fff;color:var(--c);width:19px;height:19px;border-radius:50%;font-size:.72rem;display:grid;place-items:center;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.bub.cur{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28);transform:scale(1.1)}
+.bub.sm{width:40px;height:38px;font-size:1.05rem}
+main{background:var(--paper);border-radius:22px 22px 22px 6px;padding:0 0 22px;box-shadow:0 18px 44px rgba(0,0,0,.4);overflow:hidden;position:relative}
+main::before{content:"";display:block;height:12px;background:var(--c)}
+.in{padding:16px 18px 0}
+h2{margin:0 0 2px;font-size:1.5rem;line-height:1.2;color:var(--c);font-weight:800}
+.place{color:var(--soft);font-size:.9rem;margin:0 0 12px}
+h3{margin:18px 0 6px;font-size:1.02rem}
+p{margin:0 0 10px}
+.lead{font-size:1.05rem}
+.box{background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:12px 0}
+.box.warn{border-left-color:#8a6d1d;background:#fff6dc}
+.box b.k{color:var(--c)}
+.task{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;margin:18px 0;border-top:6px solid var(--c)}
+.task.done{border-color:#b9dcc6;border-top-color:var(--ok)}
+.task .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.task .th b{font-size:1.04rem}
+.tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#ece6d6;color:#5b5240}
+.tag.opt{background:#e3ecfb;color:#33478a}
+.tag.ok{background:#d9f1e2;color:#1d6a3a}
+.btn{border:none;border-radius:14px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--c);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 18px 0;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:.85rem;color:var(--soft)}
+.fb{margin:8px 0 0;padding:9px 12px;border-radius:10px;font-size:.93rem}
+.fb.good{background:#e3f5ea;border:1px solid #a9d9bb}
+.fb.bad{background:#fdeaea;border:1px solid #efb5b0}
+.fb.neu{background:#eaf1fb;border:1px solid #c9d8f0}
+.items{display:grid;gap:10px;margin-top:8px}
+.item{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7}
+.item.ok{border-color:#9fd2b3;background:#f4fbf6}
+.item .q{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--c)}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.chip.wrong{background:#f6dcda;border-color:#d8938d;color:#7a1f19;text-decoration:line-through}
+.chip:disabled{cursor:default}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stamp{border:3px solid;border-radius:10px;padding:10px 6px;font:inherit;font-weight:800;letter-spacing:.04em;background:transparent;cursor:pointer;min-height:48px;transition:transform .15s}
+.stamp.a{color:#0f6f6d;border-color:#0f6f6d}.stamp.b{color:#a3361f;border-color:#a3361f}
+.stamp:hover:not(:disabled){transform:rotate(-2deg) scale(1.03)}
+.stamp.good{background:#2a8a4c;border-color:#2a8a4c;color:#fff;transform:rotate(-3deg);animation:st .35s}
+.stamp.bad{background:#b3261e;border-color:#b3261e;color:#fff;transform:rotate(3deg);animation:st .35s}
+.stamp.dim{opacity:.35}
+@keyframes st{0%{transform:scale(1.4) rotate(-12deg);opacity:.2}100%{opacity:1}}
+.pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:8px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.pbtn.sel{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.pbtn.done{border-color:var(--ok);background:#eaf7ef;cursor:default}
+.pbtn.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:#e5f6ec}
+.opt.wrong{border-color:#d8938d;background:#fbeceb;text-decoration:line-through;color:#7a1f19}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;margin-top:8px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--c);flex:none}
+.chk.good{border-color:#9fd2b3;background:#f4fbf6}.chk.bad{border-color:#e3a7a1;background:#fdf1f0}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fffdf7}
+/* Reihenfolge */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.tile{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--c)}
+.tile.shake{animation:sh .35s}
+.podium{display:grid;gap:8px;margin-top:6px}
+.slot{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:12px;padding:8px 12px;min-height:52px;background:#faf7ee}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;background:#e8e1cc;display:grid;place-items:center;font-weight:800}
+.slot.full{border-style:solid;border-color:#9fd2b3;background:#f4fbf6}
+.slot.full .n{background:var(--ok);color:#fff}
+.slot small{display:block;color:var(--soft)}
+/* Standpunkt */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.voice{border-radius:16px 16px 16px 4px;padding:12px 14px;color:#fff;font-size:.95rem}
+.voice.a{background:#a3361f}.voice.b{background:#0f6f6d;border-radius:16px 16px 4px 16px}
+.voice b{display:block;margin-bottom:4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+@media(max-width:560px){.duo{grid-template-columns:1fr}}
+.scale{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.scale .chip.sel{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.band{display:flex;gap:12px;align-items:center;border-radius:14px 14px 14px 4px;padding:10px 14px;margin:8px 0;color:#fff}
+.band b{font-size:1.02rem}.band span{font-size:.92rem;opacity:.97;display:block}
+.band .n{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-size:1.2rem}
+details{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700}
+.hero{width:100%;height:auto;display:block;margin:2px 0 10px}
+footer{color:#b6cfe6;font-size:.78rem;text-align:center;padding:14px 8px 0}
+@media print{body{background:#fff}.toplinks,nav#bubbles,.nextbar,.noprint,footer,#dc-root{display:none!important}main{box-shadow:none;background:#fff}}
+
+/* Thema Lagezentrum: dunkler Schiefer, Signalorange, Aktenkarten */
+:root{--sea:#10161f;--sea2:#1d2a3b;--paper:#f6f3ea;--cream:#ebe6d6;--line:#d3cbb4;
+--s1:#c8501e;--s2:#2f6f8f;--s3:#7b5a12;--s4:#8a2f2f;--s5:#3f6b3a;--s6:#1f3a5f;--c:var(--s1)}
+body{font-family:"Rockwell","Georgia","Cambria",serif;background-color:var(--sea);
+background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px),linear-gradient(180deg,var(--sea2),var(--sea) 70%)}
+header.top h1{font-family:"Rockwell","Georgia",serif;letter-spacing:.02em}
+header.top small{color:#f0b27a;font-family:"Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.toplinks a{color:#f0b27a}
+main{border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+main::before{height:10px;background:repeating-linear-gradient(135deg,var(--c) 0 14px,#10161f 14px 28px)}
+h2{font-family:"Rockwell","Georgia",serif}
+.place{font-family:"Courier New",monospace;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.bub{border-radius:6px;width:46px;height:42px;background:rgba(10,14,20,.8);border:2px solid #4a5a70;font-family:"Courier New",monospace;font-weight:700}
+.bub.done{background:var(--c);border-color:#f6f3ea}
+.bub.cur{border-color:#f0b27a;box-shadow:0 0 0 3px rgba(240,178,122,.35);transform:none}
+.bub.sm{width:40px;height:36px}
+.task{border-radius:6px;border:2px solid var(--line);border-top:6px solid var(--c);background:#fffdf6;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
+.task.done{border-top-color:var(--ok)}
+.tag{border-radius:3px;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.05em}
+.box{border-radius:4px}
+.btn{border-radius:4px;font-family:"Courier New",monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.chip,.opt,.pbtn,.tile,.stamp,.item,.slot,.chk{border-radius:4px}
+.band{border-radius:4px}
+.voice{border-radius:4px}
+.voice.a{background:#3f6b3a}.voice.b{background:#8a2f2f}
+.stamp.a{color:#3f6b3a;border-color:#3f6b3a}.stamp.b{color:#8a2f2f;border-color:#8a2f2f}
+.quote{background:#fff;border:2px solid #1d2a3b;border-left-width:10px;padding:12px 16px;margin:10px 0;font-size:1.05rem;font-style:italic}
+.quote small{display:block;font-style:normal;font-family:"Courier New",monospace;font-size:.75rem;color:#5d667a;margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.belege{display:grid;gap:8px;margin:8px 0}
+.belege .chip{text-align:left;border-radius:4px;padding:9px 12px;line-height:1.35}
+.belege .chip.sel{background:#1f3a5f;border-color:#1f3a5f;color:#fff;font-weight:700}
+.dossier{background:#fffdf6;border:2px solid #1d2a3b;padding:14px 16px;margin:12px 0}
+.dossier h3{margin:0 0 6px;font-family:"Courier New",monospace;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em;color:#8a2f2f}
+.dossier p{margin:0 0 8px}
+.stampbig{display:inline-block;border:3px solid #8a2f2f;color:#8a2f2f;font-family:"Courier New",monospace;font-weight:900;letter-spacing:.12em;padding:2px 12px;transform:rotate(-4deg);text-transform:uppercase;margin:2px 0 10px}
+.tl{display:flex;gap:0;margin:6px 0 12px;overflow-x:auto}
+.tl div{flex:1;min-width:92px;border-top:4px solid var(--c);padding:6px 6px 0;font-size:.78rem;font-family:"Courier New",monospace;text-transform:uppercase;color:#4a5262}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toplinks"><a href="../index.html">← Zurück zu Klasse 10</a><a href="../../../index.html">⌂ Startseite</a></div>
+  <header class="top"><h1>Der einzige Bündnisfall der NATO</h1><small>Artikel 5 nach dem 11. September 2001</small></header>
+  <nav id="bubbles" aria-label="Stationen"></nav>
+  <main id="main"></main>
+  <footer>Es werden keine Daten gesendet oder ausgewertet. Dein Stand bleibt nur in diesem Browser.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="nbf-v1";
+function fresh(){return {cur:"intro",a:{}};}
+var S=(function(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.a&&"cur" in j)return j;}catch(e){}return fresh();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var FACTS=[
+ {t:"Alle Mitglieder stellten den Bündnisfall einstimmig fest.",a:0,e:"Die Einstimmigkeit zeigt Geschlossenheit: Kein Mitglied stellte sich quer."},
+ {t:"Artikel 5 schreibt keine bestimmte Form der Hilfe vor.",a:1,e:"Jedes Land entscheidet selbst, wie es hilft. Das ist ein Spielraum, aber auch eine Grenze der Verbindlichkeit."},
+ {t:"Der NATO-Einsatz in Afghanistan endete 2021 mit der erneuten Machtübernahme der Taliban.",a:1,e:"Das Ziel, Afghanistan dauerhaft zu stabilisieren, wurde nicht erreicht."},
+ {t:"Verbündete schickten Flugzeuge und Schiffe, um den USA zu helfen.",a:0,e:"Mit Eagle Assist und Active Endeavour half die NATO gemeinsam."},
+ {t:"Die USA führten den Krieg gegen die Taliban zunächst nicht über die NATO, sondern mit einer eigenen Koalition.",a:1,e:"Die NATO war nicht das Instrument, das der Bündnisfall erwarten ließ."},
+ {t:"Die NATO führte 18 Jahre lang den größten und längsten Einsatz ihrer Geschichte.",a:0,e:"Das Bündnis hielt den Einsatz sehr lange durch."}
+];
+
+var ST=[
+/* 1 */
+{teil:1,num:1,ico:"📜",col:"#c8501e",name:"Das Versprechen",muster:"Artikel 5 des Nordatlantikvertrags",place:"Was die NATO ihren Mitgliedern zusagt",
+ intro:"<p class=\"lead\">Die NATO ist ein Bündnis zur gemeinsamen Verteidigung. Ihr Kern ist ein einziger Satz im Gründungsvertrag von 1949.</p>"+
+  "<div class=\"quote\">„Die Parteien vereinbaren, daß ein bewaffneter Angriff gegen eine oder mehrere von ihnen in Europa oder Nordamerika als ein Angriff gegen sie alle angesehen werden wird“<small>Nordatlantikvertrag, Artikel 5, Anfang (Wortlaut nach nato.int)</small></div>"+
+  "<div class=\"box\"><b class=\"k\">Sinngemäß geht es weiter:</b> Im Fall eines solchen Angriffs leistet jedes Mitglied Beistand und trifft die Maßnahmen, die es selbst für erforderlich hält, bis hin zum Einsatz von Waffengewalt. Ob der Bündnisfall vorliegt, stellen die Mitglieder gemeinsam im Nordatlantikrat fest, dem höchsten politischen Gremium der NATO.</div>",
+ card:"Artikel 5 ist ein starkes Versprechen mit Spielraum: Der Angriff auf einen gilt als Angriff auf alle, aber jedes Land wählt die Form der Hilfe selbst.",
+ tasks:[
+  {id:"a1",type:"classify",style:"chip",title:"Zusage oder Spielraum?",tag:"Zuordnen",
+   text:"Lies den Auszug und die Zusammenfassung noch einmal. Gehört die Aussage zur festen Zusage oder zum Spielraum der Mitglieder?",
+   labels:["Feste Zusage","Spielraum"],
+   items:[
+    {t:"Jedes Land wählt selbst, welche Hilfe es für erforderlich hält.",a:1,e:"Das entscheidet jedes Mitglied selbst."},
+    {t:"Ein Angriff auf einen Verbündeten gilt als Angriff auf alle.",a:0,e:"Das ist der feste Kern des Versprechens."},
+    {t:"Der Text schreibt nicht vor, dass jedes Land Soldaten schicken muss.",a:1,e:"Beistand ist verlangt, aber nicht in einer bestimmten Form."},
+    {t:"Der Beistand soll „unverzüglich“ erfolgen, also ohne Verzögerung.",a:0,e:"Der Vertrag nennt hier eine feste zeitliche Erwartung."}]},
+  {id:"a2",type:"multi",title:"Stimmt das?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Artikel 5 verpflichtet jedes Mitglied, sofort Truppen zu schicken.",ok:false,e:"Falsch. Verlangt ist Hilfe, aber nicht in einer bestimmten Form."},
+    {t:"Ob der Bündnisfall vorliegt, stellen die Mitglieder gemeinsam im Nordatlantikrat fest.",ok:true,e:"Stimmt. Es gibt keinen Automatismus."},
+    {t:"Wer die Hilfe verweigert, hat dadurch keine politischen Folgen zu befürchten.",ok:false,e:"Falsch. Die politischen Kosten einer Verweigerung wären hoch."},
+    {t:"Nur ein bewaffneter Angriff kann den Bündnisfall auslösen.",ok:true,e:"Stimmt. Der Vertrag spricht ausdrücklich vom „bewaffneten Angriff“."},
+    {t:"Der Bündnisfall wurde schon bei der Gründung 1949 zum ersten Mal ausgerufen.",ok:false,e:"Falsch. Er wurde erst 2001 ausgerufen."}]}
+ ]},
+/* 2 */
+{teil:1,num:2,ico:"🕰️",col:"#2f6f8f",name:"Die Chronik",muster:"Vom 11. September zum Bündnisfall",place:"Wann entschied die NATO was?",
+ intro:"<p class=\"lead\">Am 11. September 2001 griffen Terroristen die USA an, ein Gründungsmitglied der NATO. Viele Menschen starben. Der Bündnisfall wurde in mehreren Schritten beschlossen.</p>",
+ card:"Der Bündnisfall wurde in zwei Schritten festgestellt: erst unter Vorbehalt, dann nach Klärung der Urheber einstimmig.",
+ tasks:[
+  {id:"a3",type:"order",title:"Die Reihenfolge",tag:"Reihenfolge",
+   text:"Tippe die Ereignisse in der Reihenfolge an, in der sie geschahen. Beginne mit dem frühesten.",
+   items:[
+    {t:"11. September 2001: Terroranschläge auf die USA",e:"Entführte Flugzeuge trafen Ziele in den USA."},
+    {t:"12. September 2001: Der NATO-Rat beschließt: Bündnisfall, falls die Angreifer von außen kamen",e:"Eine Entscheidung unter Vorbehalt."},
+    {t:"4. Oktober 2001: Der NATO-Rat stellt den Bündnisfall fest",e:"Die Mitglieder entschieden einstimmig."},
+    {t:"7. Oktober 2001: USA und Großbritannien beginnen die Operation Enduring Freedom",e:"Sie begann in Afghanistan."},
+    {t:"9. Oktober 2001: NATO-Flugzeuge beginnen den Einsatz über den USA",e:"Teile der NATO-Frühwarnflotte wurden in die USA verlegt."}],
+   order:[3,0,4,2,1],
+   foot:"Zwischen den Anschlägen und dem endgültigen Beschluss lagen drei Wochen."},
+  {id:"a4",type:"mc",title:"Warum erst unter Vorbehalt?",tag:"Nachdenken",
+   text:"Am 12. September 2001 beschloss der NATO-Rat nur: Es ist ein Bündnisfall, wenn die Angriffe von außen gegen die USA gerichtet waren. Warum entschied er nicht sofort endgültig?",
+   opts:["Die Mitglieder mussten erst ihre Parlamente um Erlaubnis bitten.","Der Vertrag verlangt, dass zuerst die UNO den Bündnisfall erlaubt.","Erst musste geklärt werden, ob die Angriffe von außen kamen.","Die Mitglieder mussten sich erst auf die Verteilung der Kosten einigen."],ok:2,
+   e:"Der Bündnisfall setzt einen Angriff von außen voraus. Am 4. Oktober stellte der NATO-Rat fest, dass diese Voraussetzung erfüllt war."}
+ ]},
+/* 3 */
+{teil:1,num:3,ico:"✈️",col:"#7b5a12",name:"Die Einsätze",muster:"Was nach dem Bündnisfall geschah",place:"Wer tat was in Afghanistan und darüber hinaus?",
+ intro:"<p class=\"lead\">Nach dem Beschluss begannen mehrere Einsätze. Nicht alle liefen über die NATO.</p>",
+ card:"Die NATO half mit eigenen Einsätzen, den Krieg gegen die Taliban begannen aber die USA mit einer eigenen Koalition. Erst 2003 übernahm die NATO die Führung der ISAF.",
+ tasks:[
+  {id:"a5",type:"pairs",title:"Einsätze zuordnen",tag:"Zuordnen",
+   text:"Tippe links den Namen eines Einsatzes an und dann rechts die passende Beschreibung.",
+   people:[{k:"i",n:"ISAF"},{k:"e",n:"Eagle Assist"},{k:"f",n:"Enduring Freedom"},{k:"a",n:"Active Endeavour"}],
+   descs:[{k:"f",t:"Von den USA geführter Einsatz, der am 7. Oktober 2001 begann und nicht unter NATO-Kommando stand."},{k:"a",t:"Teile der NATO-Flotte wurden ins östliche Mittelmeer verlegt."},{k:"i",t:"Seit August 2003 unter NATO-Kommando: internationale Schutztruppe in Afghanistan."},{k:"e",t:"NATO-Frühwarnflugzeuge überwachten von Oktober 2001 bis Mai 2002 den Luftraum über den USA."}],
+   end:"Drei dieser Einsätze waren NATO-Einsätze. Enduring Freedom führten die USA mit einer eigenen Koalition."},
+  {id:"a6",type:"multi",title:"Die Bilanz",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Nach dem Abzug blieb die bisherige Regierung in Kabul an der Macht.",ok:false,e:"Falsch. Die Taliban übernahmen erneut die Macht."},
+    {t:"In Afghanistan starben 59 deutsche Soldaten.",ok:true,e:"Stimmt. Es war der verlustreichste Einsatz der Bundeswehr."},
+    {t:"Alle US-Soldaten in Afghanistan standen unter NATO-Kommando.",ok:false,e:"Falsch. Die USA hatten auch viele Soldaten im Land, die nicht Teil der NATO-Einsätze waren."},
+    {t:"Für die Bundeswehr endete der Einsatz am 30. Juni 2021.",ok:true,e:"Stimmt. Die US-Bodentruppen verließen das Land am 31. August 2021."},
+    {t:"Die NATO führte den Einsatz in Afghanistan von 2003 bis 2021.",ok:true,e:"Stimmt. Es war der bisher längste und größte Einsatz der NATO."}]}
+ ]},
+/* 4 */
+{teil:2,num:4,ico:"🗣️",col:"#8a2f2f",name:"Beraten oder Beistand?",muster:"Artikel 4 und Artikel 5",place:"Warum der Bündnisfall so selten ist",
+ intro:"<p class=\"lead\">Der Nordatlantikvertrag kennt zwei Stufen. Nach <b>Artikel 4</b> beraten die Mitglieder gemeinsam, wenn sich eines bedroht fühlt. Nach <b>Artikel 5</b> leisten sie Beistand, wenn ein bewaffneter Angriff erfolgt ist.</p>",
+ card:"Beraten ist nicht Beistand: Artikel 4 wurde mehrfach genutzt, der Bündnisfall nach Artikel 5 bisher nur einmal.",
+ tasks:[
+  {id:"a7",type:"classify",style:"stamp",title:"Welcher Artikel?",tag:"Entscheiden",
+   text:"Tippe auf den Stempel, der zur Situation passt.",
+   labels:["Artikel 4: Beratung","Artikel 5: Bündnisfall"],
+   items:[
+    {t:"Im September 2025 dringen russische Drohnen in den polnischen Luftraum ein. Polen verlangt Beratungen.",a:0,e:"Es gab Beratungen im Nordatlantikrat, aber keinen Bündnisfall."},
+    {t:"Am 11. September 2001 greifen Terroristen die USA an. Der NATO-Rat stellt den Bündnisfall fest.",a:1,e:"Das ist bisher der einzige Bündnisfall der NATO."},
+    {t:"Die Türkei verlangt zwischen 2003 und 2020 mehrfach Beratungen wegen der Lage in Syrien und im Irak.",a:0,e:"Auch das waren Beratungen nach Artikel 4."},
+    {t:"Im September 2025 verletzen russische Kampfjets den estnischen Luftraum. Estland verlangt Beratungen.",a:0,e:"Der Nordatlantikrat tagte, ein Bündnisfall wurde nicht ausgerufen."}]},
+  {id:"a8",type:"multi",title:"Wie ist der Stand?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Artikel 4 löst automatisch Artikel 5 aus.",ok:false,e:"Falsch. Beratungen führen nicht automatisch zum Bündnisfall."},
+    {t:"Beim NATO-Gipfel in Ankara im Juli 2026 bekräftigten die Mitglieder ihr Bekenntnis zu Artikel 5.",ok:true,e:"Stimmt. Die Staats- und Regierungschefs bekräftigten es."},
+    {t:"Nach den russischen Drohnen über Polen rief die NATO den Bündnisfall aus.",ok:false,e:"Falsch. Es blieb bei Beratungen nach Artikel 4."},
+    {t:"Der Bündnisfall wurde bisher nur einmal ausgerufen, nach den Anschlägen vom 11. September 2001.",ok:true,e:"Stimmt, so nennt es auch das Auswärtige Amt."}]}
+ ]},
+/* 5 */
+{teil:2,num:5,ico:"🔍",col:"#3f6b3a",name:"Belege sammeln",muster:"Stärke oder Grenzen?",place:"Was spricht wofür?",
+ intro:"<p class=\"lead\">Jetzt sammelst du Belege für dein Urteil. Ordne jede Tatsache der Seite zu, auf die sie eher hinweist. Manche Tatsachen lassen sich auch anders deuten. Gefragt ist die naheliegendste Zuordnung.</p>",
+ card:"Für die Stärke spricht die Geschlossenheit und Ausdauer, für die Grenzen der Spielraum bei der Hilfe, der Alleingang der USA und der Ausgang in Afghanistan.",
+ tasks:[
+  {id:"a9",type:"classify",style:"stamp",title:"Stärke oder Grenzen?",tag:"Zuordnen",
+   text:"Tippe auf den Stempel, auf den die Tatsache eher hinweist.",
+   labels:["Spricht für Stärke","Spricht für Grenzen"],
+   items:[FACTS[0],FACTS[1],FACTS[2],FACTS[3],FACTS[4],FACTS[5]],
+   foot:"Beide Seiten haben belegbare Argumente. Dein Urteil entscheidet, welche du schwerer gewichtest."}
+ ]},
+/* 6 */
+{teil:2,num:6,ico:"⚖️",col:"#1f3a5f",name:"Dein Urteil",muster:"Leitfrage",place:"Entscheide und begründe",
+ intro:"<div class=\"box\"><b class=\"k\">Leitfrage</b><br>War der Bündnisfall von 2001 ein Beweis für die Stärke der NATO, oder zeigt er ihre Grenzen?</div>",
+ card:"Ein gutes Urteil nennt Belege und sagt, welcher Beleg für dich am schwersten wiegt.",
+ tasks:[
+  {id:"a10",type:"verdict",title:"Dein Urteil",tag:"Urteilen",
+   text:"Entscheide dich, wähle bis zu zwei Belege und begründe in einigen Sätzen.",
+   a:"Der Bündnisfall zeigt die Stärke der NATO: Alle standen zusammen und halfen.",
+   b:"Der Bündnisfall zeigt die Grenzen der NATO: Hilfe war freiwillig und das Ergebnis blieb offen.",
+   scale:["Ganz klar Stärke","Eher Stärke","Beides gleich","Eher Grenzen","Ganz klar Grenzen"],
+   after:"Beide Sichtweisen lassen sich mit Fakten stützen. Entscheidend ist, welche Belege du am schwersten gewichtest und warum.",
+   facts:FACTS}
+ ]}
+];
+function A(id,def){return S.a[id]||(S.a[id]=def||{});}
+function taskDone(t){
+ if(t.type==="open") return true;
+ var s=S.a[t.id]; if(!s) return false;
+ return !!s.done;
+}
+function stationDone(i){return ST[i].tasks.every(function(t){return t.optional||taskDone(t);});}
+function go(c){S.cur=c;save();render();window.scrollTo(0,0);}
+var R={};
+function markDone(t,box){A(t.id).done=true;save();box.classList.add("done");var tg=box.querySelector(".th .tg");if(tg){tg.className="tag ok";tg.textContent="✓ geschafft";}drawNav();drawNext();}
+
+R.classify=function(t,box,body){
+ var s=A(t.id,{r:{},w:{}});
+ var wrap=el("div","items");var binary=t.labels.length===2;
+ body.appendChild(wrap);
+ function drawItem(i,node){
+  node.innerHTML="";node.className="item"+(s.r[i]!=null?" ok":"");
+  var it=t.items[i];node.appendChild(el("div","q",esc(it.t)));
+  var stamp=t.style==="stamp";
+  var chips=el("div",stamp?"stamps":"chips");
+  t.labels.forEach(function(lab,k){
+   var b=el("button",stamp?"stamp "+(k===0?"a":"b"):"chip",esc(lab));
+   var locked=s.r[i]!=null;
+   if(locked){b.disabled=true;
+    if(stamp){ if(k===it.a){b.classList.add(s.f&&s.f[i]?"bad":"good");} else b.classList.add("dim"); if(s.f&&s.f[i]&&k===s.r[i]&&k!==it.a){b.classList.remove("dim");b.classList.add("bad");} }
+    else if(k===it.a)b.classList.add("good");
+   }else if(s.w[i]&&s.w[i].indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){
+    if(k===it.a){s.r[i]=k;}
+    else if(binary){s.r[i]=it.a;s.f=s.f||{};s.f[i]=1;}
+    else{s.w[i]=(s.w[i]||[]).concat(k);}
+    save();drawItem(i,node);check();
+   };
+   chips.appendChild(b);
+  });
+  node.appendChild(chips);
+  if(s.r[i]!=null){
+   var firstWrong=binary&&s.f&&s.f[i];
+   node.appendChild(el("div","fb "+(firstWrong?"bad":"good"),(firstWrong?"<b>Nicht ganz.</b> ":"<b>Richtig.</b> ")+esc(it.e)));
+  }else if(s.w[i]&&s.w[i].length){
+   node.appendChild(el("div","fb bad","Noch nicht. Überlege noch einmal und probiere eine andere Antwort."));
+  }
+ }
+ t.items.forEach(function(_,i){var n=el("div","item");wrap.appendChild(n);drawItem(i,n);});
+ var f=null;
+ if(t.foot){f=el("div","box",esc(t.foot));f.style.display="none";body.appendChild(f);}
+ function check(){
+  var all=t.items.every(function(_,i){return s.r[i]!=null;});
+  if(all){if(f)f.style.display="";if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.multi=function(t,box,body){
+ var s=A(t.id,{sel:{},tries:0});
+ var list=el("div");
+ var fb=el("div");var row=el("div","row");
+ var bt=el("button","btn","Prüfen");var again=el("button","btn ghost","Nochmal versuchen");again.style.display="none";
+ row.appendChild(bt);row.appendChild(again);
+ function draw(){
+  list.innerHTML="";
+  t.items.forEach(function(it,i){
+   var lab=el("label","chk");var cb=el("input");cb.type="checkbox";cb.checked=!!s.sel[i];cb.disabled=!!s.checked;
+   cb.onchange=function(){s.sel[i]=cb.checked?1:0;save();};
+   lab.appendChild(cb);lab.appendChild(el("span","",esc(it.t)));
+   if(s.checked){var right=(!!s.sel[i])===it.ok;lab.classList.add(right?"good":"bad");}
+   list.appendChild(lab);
+  });
+  fb.innerHTML="";
+  if(s.checked){
+   var all=t.items.every(function(it,i){return (!!s.sel[i])===it.ok;});
+   var h=t.items.map(function(it,i){return "<li>"+(((!!s.sel[i])===it.ok)?"✓ ":"✗ ")+esc(it.e)+"</li>";}).join("");
+   fb.appendChild(el("div","fb "+(all?"good":"bad"),(all?"<b>Alles richtig.</b>":"<b>Noch nicht ganz.</b>")+"<ul style=\"margin:6px 0 0 18px;padding:0\">"+h+"</ul>"));
+   bt.style.display="none";again.style.display=all?"none":"";
+   if(all||s.tries>=2){markDone(t,box);again.style.display="none";}
+  }else{bt.style.display="";again.style.display="none";}
+ }
+ bt.onclick=function(){s.checked=true;s.tries=(s.tries||0)+1;save();draw();};
+ again.onclick=function(){s.checked=false;s.sel={};save();draw();};
+ body.appendChild(list);body.appendChild(row);body.appendChild(fb);draw();
+};
+
+R.mc=function(t,box,body){
+ var s=A(t.id,{w:[]});
+ var opts=el("div","opts");var fb=el("div");
+ function draw(){
+  opts.innerHTML="";fb.innerHTML="";
+  t.opts.forEach(function(o,i){
+   var b=el("button","opt",esc(o));
+   if(s.pick===t.ok){b.disabled=true;if(i===t.ok)b.classList.add("good");}
+   else if(s.w.indexOf(i)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){if(i===t.ok){s.pick=i;}else{s.w.push(i);}save();draw();};
+   opts.appendChild(b);
+  });
+  if(s.pick===t.ok){fb.appendChild(el("div","fb good","<b>Richtig.</b> "+esc(t.e)));if(!s.done)markDone(t,box);}
+  else if(s.w.length){fb.appendChild(el("div","fb bad","Noch nicht. Lies die Antworten noch einmal in Ruhe."));}
+ }
+ body.appendChild(opts);body.appendChild(fb);draw();
+};
+
+R.pairs=function(t,box,body){
+ var s=A(t.id,{m:{}});var selK=null;
+ var g=el("div","pairs");var cl=el("div","col"),cr=el("div","col");g.appendChild(cl);g.appendChild(cr);
+ var fb=el("div");
+ var left={};
+ t.people.forEach(function(p){
+  var b=el("button","pbtn"+(s.m[p.k]?" done":""),"<b>"+esc(p.n)+"</b>");left[p.k]=b;
+  b.onclick=function(){if(s.m[p.k])return;Object.keys(left).forEach(function(k){left[k].classList.remove("sel");});b.classList.add("sel");selK=p.k;};
+  cl.appendChild(b);
+ });
+ t.descs.forEach(function(d){
+  var b=el("button","pbtn"+(s.m[d.k]?" done":""),esc(d.t));
+  b.onclick=function(){
+   if(s.m[d.k])return;
+   if(!selK){fb.innerHTML="";fb.appendChild(el("div","fb neu","Tippe zuerst links einen Begriff an."));return;}
+   if(selK===d.k){s.m[d.k]=1;save();left[d.k].classList.remove("sel");left[d.k].classList.add("done");b.classList.add("done");selK=null;fb.innerHTML="";check();}
+   else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das passt nicht. Probiere eine andere Zuordnung."));}
+  };
+  cr.appendChild(b);
+ });
+ body.appendChild(g);body.appendChild(fb);
+ function check(){
+  var all=t.people.every(function(p){return s.m[p.k];});
+  if(all){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.end)));if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.order=function(t,box,body){
+ var s=A(t.id,{n:0,w:0});
+ var pool=el("div","pool"),pod=el("div","podium"),fb=el("div");
+ function draw(){
+  pool.innerHTML="";pod.innerHTML="";
+  t.order.forEach(function(idx){
+   var placed=idx<s.n;
+   if(placed)return;
+   var b=el("button","tile",esc(t.items[idx].t));
+   b.onclick=function(){
+    if(idx===s.n){s.n++;save();fb.innerHTML="";draw();}
+    else{s.w++;save();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das ist nicht die "+(s.n+1)+". Sprache. Probiere eine andere."));}
+   };
+   pool.appendChild(b);
+  });
+  t.items.forEach(function(it,i){
+   var full=i<s.n;
+   var sl=el("div","slot"+(full?" full":""),"<span class=\"n\">"+(i+1)+"</span><span>"+(full?"<b>"+esc(it.t)+"</b><small>"+esc(it.e)+"</small>":"")+"</span>");
+   pod.appendChild(sl);
+  });
+  if(s.n>=t.items.length){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.foot)));if(!s.done)markDone(t,box);}
+ }
+ body.appendChild(pool);body.appendChild(pod);body.appendChild(fb);draw();
+};
+
+R.stance=function(t,box,body){
+ var s=A(t.id,{});
+ var duo=el("div","duo","<div class=\"voice a\"><b>Stimme 1</b>"+esc(t.a)+"</div><div class=\"voice b\"><b>Stimme 2</b>"+esc(t.b)+"</div>");
+ var sc=el("div","scale");var after=el("div");
+ body.appendChild(duo);body.appendChild(sc);body.appendChild(after);
+ function draw(){
+  sc.innerHTML="";
+  t.scale.forEach(function(l,i){
+   var b=el("button","chip"+(s.v===i?" sel":""),esc(l));
+   b.onclick=function(){s.v=i;save();draw();};
+   sc.appendChild(b);
+  });
+  after.innerHTML="";
+  if(s.v!=null){
+   after.appendChild(el("div","box",esc(t.after)));
+   after.appendChild(el("p","hint",esc(t.ask)));
+   var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+   ta.oninput=function(){s.txt=ta.value;save();};
+   after.appendChild(ta);
+   if(!s.done)markDone(t,box);
+  }
+ }
+ draw();
+};
+
+R.open=function(t,box,body){
+ var s=A(t.id,{txt:""});
+ body.appendChild(el("p","",esc(t.text)));
+ var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+ ta.oninput=function(){s.txt=ta.value;save();};
+ body.appendChild(ta);body.appendChild(el("p","hint",esc(t.foot||"")));
+};
+
+
+R.verdict=function(t,box,body){
+ var s=A(t.id,{v:null,b:[],txt:""});
+ body.appendChild(el("p","",esc(t.text)));
+ var duo=el("div","duo","<div class=\"voice a\"><b>Sichtweise 1</b>"+esc(t.a)+"</div><div class=\"voice b\"><b>Sichtweise 2</b>"+esc(t.b)+"</div>");
+ body.appendChild(duo);
+ body.appendChild(el("h3","","1. Wo stehst du?"));
+ var sc=el("div","scale");body.appendChild(sc);
+ body.appendChild(el("h3","","2. Wähle bis zu zwei Belege"));
+ var bl=el("div","belege");body.appendChild(bl);
+ body.appendChild(el("h3","","3. Begründe dein Urteil"));
+ var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Ich komme zu diesem Urteil, weil …";
+ body.appendChild(ta);
+ var msg=el("div");body.appendChild(msg);
+ var after=el("div");body.appendChild(after);
+ function check(){
+  var ok=s.v!=null&&s.b.length>=1&&(s.txt||"").trim().length>=20;
+  msg.innerHTML="";
+  if(!ok){msg.appendChild(el("p","hint","Zum Abschließen: Standpunkt wählen, mindestens einen Beleg auswählen und eine Begründung schreiben (mindestens ein bis zwei Sätze)."));}
+  else{if(!s.done)markDone(t,box);}
+ }
+ ta.oninput=function(){s.txt=ta.value;save();check();};
+ function draw(){
+  sc.innerHTML="";bl.innerHTML="";after.innerHTML="";
+  t.scale.forEach(function(l,i){var b=el("button","chip"+(s.v===i?" sel":""),esc(l));b.onclick=function(){s.v=i;save();draw();};sc.appendChild(b);});
+  t.facts.forEach(function(f,i){
+   var on=s.b.indexOf(i)>=0;
+   var b=el("button","chip"+(on?" sel":""),esc(f.t));
+   b.onclick=function(){var k=s.b.indexOf(i);if(k>=0)s.b.splice(k,1);else if(s.b.length<2)s.b.push(i);save();draw();};
+   bl.appendChild(b);
+  });
+  if(s.v!=null)after.appendChild(el("div","box",esc(t.after)));
+  check();
+ }
+ draw();
+};
+
+var $main=document.getElementById("main"),$nav=document.getElementById("bubbles");
+function setColor(c){document.documentElement.style.setProperty("--c",c);}
+function drawNav(){
+ $nav.innerHTML="";
+ var h=el("button","bub sm"+(S.cur==="intro"?" cur":""),"⌂");h.title="Start";h.onclick=function(){go("intro");};$nav.appendChild(h);
+ ST.forEach(function(st,i){
+  var b=el("button","bub"+(stationDone(i)?" done":"")+(S.cur===i?" cur":""),st.ico);
+  b.title=st.name;b.style.setProperty("--c",st.col);b.onclick=function(){go(i);};$nav.appendChild(b);
+ });
+ var e=el("button","bub sm"+(S.cur==="end"?" cur":""),"★");e.title="Dossier";e.onclick=function(){go("end");};$nav.appendChild(e);
+}
+var $next=null;
+function drawNext(){
+ if(!$next||typeof S.cur!=="number")return;
+ var open=ST[S.cur].tasks.filter(function(t){return !t.optional&&!taskDone(t);}).length;
+ $next.textContent=open?("Noch "+open+(open===1?" Aufgabe":" Aufgaben")+" offen"):"Alle Aufgaben dieser Station sind erledigt.";
+}
+function viewIntro(){
+ setColor("#c8501e");$main.innerHTML="";
+ var d=el("div","in");
+ d.innerHTML="<span class=\"stampbig\">Akte: Bündnisfall</span><h2>Der einzige Bündnisfall der NATO</h2><p class=\"place\">Ein Lernmodul in sechs Stationen</p>"+
+  "<p class=\"lead\">Am 4. Oktober 2001 stellte die NATO zum ersten Mal in ihrer Geschichte den Bündnisfall fest. Bis heute ist es bei diesem einen Mal geblieben. Du untersuchst, was damals beschlossen wurde, was daraus folgte und was das über das Bündnis aussagt.</p>"+
+  "<div class=\"box\"><b class=\"k\">Leitfrage am Ende</b><br>War der Bündnisfall von 2001 ein Beweis für die Stärke der NATO, oder zeigt er ihre Grenzen?</div>"+
+  "<p class=\"hint\">Hinweis: Das Thema geht auf die Terroranschläge vom 11. September 2001 zurück, bei denen viele Menschen starben. Hier geht es um die politischen und militärischen Folgen.</p>";
+ var row=el("div","row");
+ var started=ST.some(function(_,q){return stationDone(q);});
+ var nxt=-1;for(var q=0;q<ST.length;q++){if(!stationDone(q)){nxt=q;break;}}
+ if(started&&nxt>=0){var b2=el("button","btn","Weiter, wo du aufgehört hast");b2.onclick=function(){go(nxt);};row.appendChild(b2);var b3=el("button","btn ghost","Von vorn ansehen");b3.onclick=function(){go(0);};row.appendChild(b3);}
+ else{var b=el("button","btn","Akte öffnen");b.onclick=function(){go(0);};row.appendChild(b);}
+ d.appendChild(row);
+ d.appendChild(el("details","noprint","<summary>Hinweise für die Lehrkraft</summary><p>Sechs Stationen mit je zwei bis drei Aufgaben, etwa 45 bis 60 Minuten. Der Stand wird nur im Browser der Schülerin oder des Schülers gespeichert und nicht ausgewertet. Station 6 enthält das Urteil zur Leitfrage; die Seite „Dossier“ am Ende zeigt die eigene Antwort und lässt sich drucken. Die Wortlaut-Zitate stammen aus dem Nordatlantikvertrag (nato.int), alle anderen Angaben sind in der Quellenübersicht am Ende genannt.</p>"));
+ $main.appendChild(d);$next=null;
+}
+function viewStation(i){
+ var st=ST[i];setColor(st.col);$main.innerHTML="";
+ var d=el("div","in");
+ d.appendChild(el("h2","","Station "+st.num+": "+esc(st.name)));
+ d.appendChild(el("p","place",esc(st.muster)+" · "+esc(st.place)));
+ d.appendChild(el("div","",st.intro));
+ $main.appendChild(d);
+ var host=el("div","in");host.style.paddingTop="0";
+ st.tasks.forEach(function(t){
+  var box=el("div","task"+(taskDone(t)?" done":""));
+  box.appendChild(el("div","th","<b>"+esc(t.title)+"</b><span class=\"tag tg"+(taskDone(t)&&t.type!=="open"?" ok":"")+"\">"+(taskDone(t)&&t.type!=="open"?"✓ geschafft":esc(t.tag))+"</span>"));
+  var body=el("div");
+  if(t.text&&t.type!=="verdict")body.appendChild(el("p","",esc(t.text)));
+  box.appendChild(body);host.appendChild(box);
+  R[t.type](t,box,body);
+ });
+ $main.appendChild(host);
+ var card=el("div","in");card.style.paddingTop="0";
+ card.appendChild(el("div","box","<b class=\"k\">Merksatz:</b> "+esc(st.card)));
+ $main.appendChild(card);
+ var nb=el("div","nextbar");
+ var back=el("button","btn ghost",i===0?"← Start":"← Zurück");back.onclick=function(){go(i===0?"intro":i-1);};
+ var mid=el("span","hint","");
+ var fwd=el("button","btn",i===ST.length-1?"Zum Dossier →":"Weiter →");fwd.onclick=function(){go(i===ST.length-1?"end":i+1);};
+ nb.appendChild(back);nb.appendChild(mid);nb.appendChild(fwd);$main.appendChild(nb);
+ $next=mid;drawNext();
+}
+function viewEnd(){
+ setColor("#1f3a5f");$main.innerHTML="";var d=el("div","in");
+ d.appendChild(el("h2","","Dein Dossier"));
+ d.appendChild(el("p","place","Leitfrage und dein Urteil"));
+ d.appendChild(el("div","box","<b class=\"k\">Leitfrage</b><br>War der Bündnisfall von 2001 ein Beweis für die Stärke der NATO, oder zeigt er ihre Grenzen?"));
+ var vt=ST[5].tasks[0],s=S.a[vt.id];
+ if(s&&s.done){
+  var bel=(s.b||[]).map(function(i){return "<li>"+esc(vt.facts[i].t)+"</li>";}).join("");
+  d.appendChild(el("div","dossier","<h3>Mein Standpunkt</h3><p><b>"+esc(vt.scale[s.v])+"</b></p><h3>Meine Belege</h3><ul style=\"margin:0 0 8px 18px;padding:0\">"+bel+"</ul><h3>Meine Begründung</h3><p>"+esc(s.txt).replace(/\n/g,"<br>")+"</p>"));
+ }else{
+  d.appendChild(el("div","box","Dein Urteil fehlt noch. Du findest es in Station 6."));
+ }
+ d.appendChild(el("h3","","Zum Weiterdenken"));
+ d.appendChild(el("div","box","<ol style=\"margin:0;padding-left:20px\"><li>Was müsste passieren, damit die NATO heute wieder den Bündnisfall feststellt?</li><li>Warum ist ein Versprechen mit Spielraum für manche Länder beruhigend und für andere beunruhigend?</li><li>Welche Hilfe würdest du von Verbündeten erwarten, wenn dein Land angegriffen würde?</li></ol>"));
+ d.appendChild(el("details","","<summary>Quellen</summary><p>Wortlaut Artikel 5: Nordatlantikvertrag nach nato.int und Bundesverteidigungsministerium. Chronik und Einsätze: Bundesarchiv, Bundeszentrale für politische Bildung (bpb), Deutscher Bundestag (Drucksache 14/8990), Österreichisches Bundesheer. Afghanistan-Bilanz: Bundeswehr, Bundesverteidigungsministerium, bpb. Artikel 4 und der Stand 2025/2026: Auswärtiges Amt, NATO (Erklärung des Nordatlantikrats vom 23. September 2025), AP, Deutscher Bundestag. Die Texte sind für den Unterricht vereinfacht.</p>"));
+ var row=el("div","row noprint");
+ var pr=el("button","btn","Seite drucken");pr.onclick=function(){window.print();};
+ var back=el("button","btn ghost","← Zurück");back.onclick=function(){go(ST.length-1);};
+ var rs=el("button","btn ghost","Alles zurücksetzen");var box=el("span");
+ rs.onclick=function(){box.innerHTML="";var y=el("button","btn","Ja, alles löschen");var n=el("button","btn ghost","Abbrechen");y.onclick=function(){S=fresh();save();render();window.scrollTo(0,0);};n.onclick=function(){box.innerHTML="";};box.appendChild(el("span","hint","Alle Antworten löschen? "));box.appendChild(y);box.appendChild(n);};
+ row.appendChild(pr);row.appendChild(back);row.appendChild(rs);row.appendChild(box);d.appendChild(row);
+ $main.appendChild(d);$next=null;
+}
+function render(){
+ if(S.cur==="intro")viewIntro();
+ else if(S.cur==="end")viewEnd();
+ else{if(typeof S.cur!=="number"||S.cur<0||S.cur>=ST.length)S.cur=0;viewStation(S.cur);}
+ drawNav();
+}
+render();
+window.__nbf={S:function(){return S;},go:go,ST:ST};
+})();
+</script>
+<script src="../../../maskottchen/duo-app.js?v=20261214a"></script>
+</body>
+</html>

@@ -91,6 +91,11 @@
       text: 'Hier erforschst du, wie Verständigung funktioniert, wie viele Sprachen es gibt und wie Wörter um die Welt reisen. Du löst kleine Aufgaben und bildest dir am Ende ein eigenes Urteil.',
       tip: 'Lies die Aufgabe zuerst ganz. Wenn du bei einem Wort unsicher bist, überlege, in welcher Sprache es auch noch vorkommen könnte.'
     },
+    'Nato-Buendnisfall': {
+      tone: 'serious',
+      text: 'Hier untersuchst du den bisher einzigen Bündnisfall der NATO nach dem 11. September 2001. Du sammelst Fakten und beantwortest am Ende die Leitfrage mit einem eigenen Urteil.',
+      tip: 'Lies jede Aufgabe genau. Fürs Urteil zählen Belege: Welche Tatsache überzeugt dich am meisten, und warum?'
+    },
     'Rechtsstaat': {
       topic: 'rechtsstaat',
       text: 'Hier erarbeitest du, woran man einen Rechtsstaat erkennt. Du beurteilst Fälle, liest Artikel aus dem Grundgesetz und schlüpfst in die Rolle einer Richterin.',
