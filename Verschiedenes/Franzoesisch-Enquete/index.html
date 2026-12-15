@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'enquête du Musée Lambert – Französisch Klasse 9</title>
+<link rel="icon" type="image/png" href="../../../icons/icon-192.png">
+<style>
+
+:root{--sea:#0d2c4b;--sea2:#164e78;--paper:#fffdf8;--cream:#f4efe3;--ink:#1c2433;--soft:#5d667a;--line:#e1dac8;
+--s1:#e0533b;--s2:#0f8a88;--s3:#7a4fc4;--s4:#c26a05;--s5:#2563c9;--ok:#2a8a4c;--bad:#b3261e;--c:var(--s1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;
+background-color:var(--sea);
+background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.07) 0 46px,transparent 47px),radial-gradient(circle at 88% 30%,rgba(255,255,255,.06) 0 70px,transparent 71px),radial-gradient(circle at 20% 82%,rgba(255,255,255,.05) 0 90px,transparent 91px),radial-gradient(circle at 80% 90%,rgba(255,255,255,.07) 0 38px,transparent 39px),linear-gradient(180deg,var(--sea2),var(--sea) 70%)}
+.wrap{max-width:880px;margin:0 auto;padding:10px 12px 90px}
+.toplinks{display:flex;gap:16px;font-size:.82rem;padding:2px 2px 8px}
+.toplinks a{color:#c9e0f5;text-decoration:none}
+.toplinks a:hover{text-decoration:underline}
+header.top{color:#fff;padding:2px 2px 6px}
+header.top h1{margin:0;font-size:1.65rem;line-height:1.15;font-weight:800;letter-spacing:.01em}
+header.top small{display:block;color:#c9e0f5;font-size:.86rem;margin-top:2px}
+nav#bubbles{display:flex;gap:10px;align-items:center;margin:10px 0 16px;overflow-x:auto;padding:6px 4px 12px}
+.bub{flex:none;width:48px;height:44px;border-radius:50% 50% 50% 8px;border:3px solid rgba(255,255,255,.55);background:rgba(8,26,46,.65);color:#fff;font:inherit;font-size:1.25rem;cursor:pointer;position:relative;display:grid;place-items:center}
+.bub.done{background:var(--c);border-color:#fff}
+.bub.done::after{content:"✓";position:absolute;right:-6px;top:-7px;background:#fff;color:var(--c);width:19px;height:19px;border-radius:50%;font-size:.72rem;display:grid;place-items:center;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.bub.cur{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28);transform:scale(1.1)}
+.bub.sm{width:40px;height:38px;font-size:1.05rem}
+main{background:var(--paper);border-radius:22px 22px 22px 6px;padding:0 0 22px;box-shadow:0 18px 44px rgba(0,0,0,.4);overflow:hidden;position:relative}
+main::before{content:"";display:block;height:12px;background:var(--c)}
+.in{padding:16px 18px 0}
+h2{margin:0 0 2px;font-size:1.5rem;line-height:1.2;color:var(--c);font-weight:800}
+.place{color:var(--soft);font-size:.9rem;margin:0 0 12px}
+h3{margin:18px 0 6px;font-size:1.02rem}
+p{margin:0 0 10px}
+.lead{font-size:1.05rem}
+.box{background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:12px 0}
+.box.warn{border-left-color:#8a6d1d;background:#fff6dc}
+.box b.k{color:var(--c)}
+.task{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 14px;margin:18px 0;border-top:6px solid var(--c)}
+.task.done{border-color:#b9dcc6;border-top-color:var(--ok)}
+.task .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.task .th b{font-size:1.04rem}
+.tag{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;background:#ece6d6;color:#5b5240}
+.tag.opt{background:#e3ecfb;color:#33478a}
+.tag.ok{background:#d9f1e2;color:#1d6a3a}
+.btn{border:none;border-radius:14px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--c);color:#fff;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.nextbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 18px 0;margin-top:16px;flex-wrap:wrap}
+.hint{font-size:.85rem;color:var(--soft)}
+.fb{margin:8px 0 0;padding:9px 12px;border-radius:10px;font-size:.93rem}
+.fb.good{background:#e3f5ea;border:1px solid #a9d9bb}
+.fb.bad{background:#fdeaea;border:1px solid #efb5b0}
+.fb.neu{background:#eaf1fb;border:1px solid #c9d8f0}
+.items{display:grid;gap:10px;margin-top:8px}
+.item{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7}
+.item.ok{border-color:#9fd2b3;background:#f4fbf6}
+.item .q{font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+.chip:hover:not(:disabled){border-color:var(--c)}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.chip.wrong{background:#f6dcda;border-color:#d8938d;color:#7a1f19;text-decoration:line-through}
+.chip:disabled{cursor:default}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stamp{border:3px solid;border-radius:10px;padding:10px 6px;font:inherit;font-weight:800;letter-spacing:.04em;background:transparent;cursor:pointer;min-height:48px;transition:transform .15s}
+.stamp.a{color:#0f6f6d;border-color:#0f6f6d}.stamp.b{color:#a3361f;border-color:#a3361f}
+.stamp:hover:not(:disabled){transform:rotate(-2deg) scale(1.03)}
+.stamp.good{background:#2a8a4c;border-color:#2a8a4c;color:#fff;transform:rotate(-3deg);animation:st .35s}
+.stamp.bad{background:#b3261e;border-color:#b3261e;color:#fff;transform:rotate(3deg);animation:st .35s}
+.stamp.dim{opacity:.35}
+@keyframes st{0%{transform:scale(1.4) rotate(-12deg);opacity:.2}100%{opacity:1}}
+.pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:8px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.pbtn.sel{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+.pbtn.done{border-color:var(--ok);background:#eaf7ef;cursor:default}
+.pbtn.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+@media(max-width:600px){.pairs{grid-template-columns:1fr}}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:#e5f6ec}
+.opt.wrong{border-color:#d8938d;background:#fbeceb;text-decoration:line-through;color:#7a1f19}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:2px solid var(--line);border-radius:12px;background:#fffdf7;margin-top:8px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--c);flex:none}
+.chk.good{border-color:#9fd2b3;background:#f4fbf6}.chk.bad{border-color:#e3a7a1;background:#fdf1f0}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;background:#fffdf7}
+/* Reihenfolge */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.tile{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.tile:hover:not(:disabled){border-color:var(--c)}
+.tile.shake{animation:sh .35s}
+.podium{display:grid;gap:8px;margin-top:6px}
+.slot{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:12px;padding:8px 12px;min-height:52px;background:#faf7ee}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;background:#e8e1cc;display:grid;place-items:center;font-weight:800}
+.slot.full{border-style:solid;border-color:#9fd2b3;background:#f4fbf6}
+.slot.full .n{background:var(--ok);color:#fff}
+.slot small{display:block;color:var(--soft)}
+/* Standpunkt */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.voice{border-radius:16px 16px 16px 4px;padding:12px 14px;color:#fff;font-size:.95rem}
+.voice.a{background:#a3361f}.voice.b{background:#0f6f6d;border-radius:16px 16px 4px 16px}
+.voice b{display:block;margin-bottom:4px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+@media(max-width:560px){.duo{grid-template-columns:1fr}}
+.scale{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.scale .chip.sel{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.band{display:flex;gap:12px;align-items:center;border-radius:14px 14px 14px 4px;padding:10px 14px;margin:8px 0;color:#fff}
+.band b{font-size:1.02rem}.band span{font-size:.92rem;opacity:.97;display:block}
+.band .n{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;font-size:1.2rem}
+details{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700}
+.hero{width:100%;height:auto;display:block;margin:2px 0 10px}
+footer{color:#b6cfe6;font-size:.78rem;text-align:center;padding:14px 8px 0}
+@media print{body{background:#fff}.toplinks,nav#bubbles,.nextbar,.noprint,footer,#dc-root{display:none!important}main{box-shadow:none;background:#fff}}
+
+/* Thema Lagezentrum: dunkler Schiefer, Signalorange, Aktenkarten */
+:root{--sea:#10161f;--sea2:#1d2a3b;--paper:#f6f3ea;--cream:#ebe6d6;--line:#d3cbb4;
+--s1:#c8501e;--s2:#2f6f8f;--s3:#7b5a12;--s4:#8a2f2f;--s5:#3f6b3a;--s6:#1f3a5f;--c:var(--s1)}
+body{font-family:"Rockwell","Georgia","Cambria",serif;background-color:var(--sea);
+background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 34px),linear-gradient(180deg,var(--sea2),var(--sea) 70%)}
+header.top h1{font-family:"Rockwell","Georgia",serif;letter-spacing:.02em}
+header.top small{color:#f0b27a;font-family:"Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.toplinks a{color:#f0b27a}
+main{border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+main::before{height:10px;background:repeating-linear-gradient(135deg,var(--c) 0 14px,#10161f 14px 28px)}
+h2{font-family:"Rockwell","Georgia",serif}
+.place{font-family:"Courier New",monospace;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.bub{border-radius:6px;width:46px;height:42px;background:rgba(10,14,20,.8);border:2px solid #4a5a70;font-family:"Courier New",monospace;font-weight:700}
+.bub.done{background:var(--c);border-color:#f6f3ea}
+.bub.cur{border-color:#f0b27a;box-shadow:0 0 0 3px rgba(240,178,122,.35);transform:none}
+.bub.sm{width:40px;height:36px}
+.task{border-radius:6px;border:2px solid var(--line);border-top:6px solid var(--c);background:#fffdf6;box-shadow:3px 3px 0 rgba(0,0,0,.12)}
+.task.done{border-top-color:var(--ok)}
+.tag{border-radius:3px;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.05em}
+.box{border-radius:4px}
+.btn{border-radius:4px;font-family:"Courier New",monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.chip,.opt,.pbtn,.tile,.stamp,.item,.slot,.chk{border-radius:4px}
+.band{border-radius:4px}
+.voice{border-radius:4px}
+.voice.a{background:#3f6b3a}.voice.b{background:#8a2f2f}
+.stamp.a{color:#3f6b3a;border-color:#3f6b3a}.stamp.b{color:#8a2f2f;border-color:#8a2f2f}
+.quote{background:#fff;border:2px solid #1d2a3b;border-left-width:10px;padding:12px 16px;margin:10px 0;font-size:1.05rem;font-style:italic}
+.quote small{display:block;font-style:normal;font-family:"Courier New",monospace;font-size:.75rem;color:#5d667a;margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.belege{display:grid;gap:8px;margin:8px 0}
+.belege .chip{text-align:left;border-radius:4px;padding:9px 12px;line-height:1.35}
+.belege .chip.sel{background:#1f3a5f;border-color:#1f3a5f;color:#fff;font-weight:700}
+.dossier{background:#fffdf6;border:2px solid #1d2a3b;padding:14px 16px;margin:12px 0}
+.dossier h3{margin:0 0 6px;font-family:"Courier New",monospace;text-transform:uppercase;font-size:.85rem;letter-spacing:.06em;color:#8a2f2f}
+.dossier p{margin:0 0 8px}
+.stampbig{display:inline-block;border:3px solid #8a2f2f;color:#8a2f2f;font-family:"Courier New",monospace;font-weight:900;letter-spacing:.12em;padding:2px 12px;transform:rotate(-4deg);text-transform:uppercase;margin:2px 0 10px}
+.tl{display:flex;gap:0;margin:6px 0 12px;overflow-x:auto}
+.tl div{flex:1;min-width:92px;border-top:4px solid var(--c);padding:6px 6px 0;font-size:.78rem;font-family:"Courier New",monospace;text-transform:uppercase;color:#4a5262}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.pc{border:2px solid var(--line);border-radius:4px;padding:8px;background:#fffdf6;display:flex;flex-direction:column;gap:2px}
+.pc span{font-size:1.5rem}.pc small{color:#4a5262}
+.quote.fr{font-style:normal}
+.voc{margin:10px 0}.voc p{margin:6px 0}
+.who{margin:14px 0 4px;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#4a5262;font-family:"Courier New",monospace}
+.slot{display:inline-block;min-width:3.2em;text-align:center;border-bottom:3px solid var(--c);font-weight:700}
+.slot.filled{background:#e3f1e3;border-bottom-color:#2e8b4f;padding:0 6px;border-radius:3px}
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sus{border:2px solid var(--line);border-radius:4px;background:#fffdf6;padding:10px;text-align:left;display:flex;flex-direction:column;gap:2px;font:inherit;cursor:pointer}
+.sus span{font-size:1.6rem}.sus small{color:#4a5262}
+.sus.out{opacity:.55;text-decoration:line-through;background:#eee}
+.fchips .chip{text-align:left}
+textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:4px;margin-top:10px;background:#fff}
+.dossier li.miss{color:#7a7f8c}
+main::before{background:repeating-linear-gradient(135deg,#f2c230 0 14px,#10161f 14px 28px)!important}
+</style></head><body>
+<div class="wrap">
+  <div class="toplinks"><a href="../index.html">← Zurück zu Verschiedenes</a><a href="../../index.html">⌂ Startseite</a></div>
+  <header class="top"><h1>L'enquête du Musée Lambert</h1><small>Französisch · Klasse 9 · Niveau ca. B1</small></header>
+  <nav id="bubbles" aria-label="Stationen"></nav>
+  <main id="main"></main>
+  <footer>Es werden keine Daten gesendet oder ausgewertet. Dein Stand bleibt nur in diesem Browser.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="enq-v1";
+function fresh(){return {cur:"intro",a:{},sus:{}};}
+var S=(function(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.a&&"cur" in j){j.sus=j.sus||{};return j;}}catch(e){}return fresh();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+var R={};
+var SUSP=[
+ {k:"lea",n:"Léa Martin",ico:"🎧",d:"24 ans, guide du musée"},
+ {k:"marc",n:"Marc Roche",ico:"🔦",d:"52 ans, gardien de nuit"},
+ {k:"claire",n:"Claire Dubois",ico:"🎨",d:"47 ans, restauratrice"},
+ {k:"karim",n:"Karim Benali",ico:"🍕",d:"29 ans, livreur de pizzas"}
+];
+
+var ST=[
+/* 1 */
+{num:1,ico:"📄",col:"#d4a017",name:"Le rapport",muster:"Leseverstehen und Sprachmittlung",place:"Was ist im Musée Lambert passiert?",
+ intro:"<p class=\"lead\">Im Musée Lambert in Paris ist ein Gemälde verschwunden. Die Polizei hat einen Bericht geschrieben. Lies ihn genau, denn jedes Detail kann später wichtig sein.</p>"+
+ "<div class=\"quote fr\" lang=\"fr\"><b>Paris, le 14 mars. Rapport de police</b><br>Hier soir, le tableau « Le Pont de nuit » a disparu du Musée Lambert. Il était exposé au deuxième étage. Le musée a fermé à 18h30. À 18h15, la guide Léa Martin a encore vu le tableau. Ensuite, à 19h05, quelqu'un a coupé l'alarme avec le code de service. L'alarme est restée coupée pendant dix minutes, jusqu'à 19h15. Seules deux personnes connaissent ce code : le gardien Marc Roche et la restauratrice Claire Dubois. À 21h, Marc Roche a découvert le cadre vide et il a appelé la police.</div>"+
+ "<div class=\"people\">"+SUSP.map(function(p){return "<div class=\"pc\"><span>"+p.ico+"</span><b>"+p.n+"</b><small lang=\"fr\">"+p.d+"</small></div>";}).join("")+"</div>"+
+ "<details class=\"voc\"><summary>Vocabulaire</summary><p lang=\"fr\"><b>disparaître</b> verschwinden · <b>exposé</b> ausgestellt · <b>la guide</b> Museumsführerin · <b>couper l'alarme</b> den Alarm ausschalten · <b>le gardien</b> Wachmann · <b>la restauratrice</b> Restauratorin · <b>le cadre</b> Bilderrahmen · <b>le livreur</b> Lieferant</p></details>",
+ indice:"Das Bild hing im 2. Stock. Der Alarm war von 19.05 bis 19.15 Uhr ausgeschaltet, und zwar mit dem Servicecode. Den Code kennen nur Marc Roche und Claire Dubois.",
+ tasks:[
+  {id:"b1",type:"multi",title:"Richtig oder falsch?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die nach dem Bericht stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Léa hat das Bild um 19.05 Uhr zuletzt gesehen.",ok:false,e:"Falsch. Sie sah es um 18.15 Uhr zuletzt."},
+    {t:"Das Museum hat um 18.30 Uhr geschlossen.",ok:true,e:"Stimmt: „Le musée a fermé à 18h30.“"},
+    {t:"Den Alarmcode kennen alle vier Personen.",ok:false,e:"Falsch. „Seules deux personnes“ kennen ihn."},
+    {t:"Die Polizei wurde vom Wachmann gerufen.",ok:true,e:"Stimmt: „il a appelé la police“."},
+    {t:"Der Alarm war zehn Minuten lang ausgeschaltet.",ok:true,e:"Stimmt: „pendant dix minutes“."}]},
+  {id:"b2",type:"order",title:"Die Zeitleiste",tag:"Reihenfolge",
+   text:"Bringe die Ereignisse in die richtige zeitliche Reihenfolge. Tippe das früheste zuerst an.",
+   items:[
+    {t:"18h15 : Léa voit le tableau pour la dernière fois.",e:"Das ist der früheste Zeitpunkt."},
+    {t:"18h30 : Le musée ferme.",e:"Danach sind keine Besucher mehr im Haus."},
+    {t:"19h05 : L'alarme est coupée.",e:"Ab jetzt ist das Bild ungeschützt."},
+    {t:"19h15 : L'alarme fonctionne de nouveau.",e:"Die Pause dauerte zehn Minuten."},
+    {t:"21h00 : Marc découvre le cadre vide.",e:"Erst jetzt fällt der Diebstahl auf."}],
+   order:[3,0,4,2,1]},
+  {id:"b3",type:"mc",title:"Auf Deutsch erklärt",tag:"Sprachmittlung",
+   text:"Eine deutsche Touristin fragt dich, was passiert ist. Welche Zusammenfassung des Berichts ist richtig?",
+   opts:["Das Bild verschwand während der Öffnungszeit, als der Alarm noch eingeschaltet war.","Die Restauratorin nahm das Bild zur Reparatur mit, die Polizei war schon informiert.","Nach der Schließung wurde der Alarm kurz ausgeschaltet, danach fehlte das Gemälde.","Das Bild wurde beschädigt, der Alarm blieb an und der Wachmann rief die Polizei."],ok:2,
+   e:"Der Alarm wurde nach Museumsschluss mit dem Servicecode ausgeschaltet. Gegen 21 Uhr fiel auf, dass das Bild fehlte."}
+ ]},
+/* 2 */
+{num:2,ico:"🗣️",col:"#2f6f8f",name:"Les témoignages",muster:"Grammatik: passé composé und imparfait",place:"Vier Aussagen, vier Geschichten",
+ intro:"<p class=\"lead\">Die Polizei hat alle vier Personen befragt. In den Protokollen fehlen die Verbformen. Ergänze sie, dann kannst du die Aussagen lesen.</p>"+
+ "<div class=\"box\"><b class=\"k\">Zur Erinnerung</b><br><b>Passé composé:</b> ein Ereignis, das passiert und abgeschlossen ist.<br><b>Imparfait:</b> Hintergrund, Beschreibung oder eine Handlung, die gerade lief, als etwas anderes geschah.</div>",
+ indice:"Léa verließ das Museum um 18.40 Uhr und ging mit Sarah ins Kino. Marc und Karim standen zusammen an der Hintertür. Claire sagt, sie sei bis 19.30 Uhr in ihrer Werkstatt geblieben und habe niemanden gesehen.",
+ tasks:[
+  {id:"b4",type:"gap",title:"Les protocoles",tag:"Ergänzen",
+   text:"Tippe in jeder Aussage auf die richtige Verbform.",
+   items:[
+    {who:"Léa Martin, guide",pre:"Hier soir, j'",post:"le musée à 18h40.",opts:["ai quitté","quittais","quitterai"],ok:0,e:"Ein abgeschlossenes Ereignis: passé composé."},
+    {who:"Léa Martin, guide",pre:"Je",post:"vers le métro quand Sarah m'a appelée.",opts:["marcherai","ai marché","marchais"],ok:2,e:"Eine laufende Handlung, die unterbrochen wird: imparfait."},
+    {who:"Marc Roche, gardien",pre:"Pendant que je",post:"ma ronde, un livreur a sonné.",opts:["faisais","ai fait","ferai"],ok:0,e:"„Pendant que“ beschreibt etwas, das gerade lief: imparfait."},
+    {who:"Marc Roche, gardien",pre:"Je lui",post:"la porte de service.",opts:["ouvrais","ai ouvert","ouvrirai"],ok:1,e:"Eine einzelne Handlung als Reaktion: passé composé."},
+    {who:"Marc Roche, gardien",pre:"Nous",post:"dix minutes, puis il est parti.",opts:["avons parlé","parlions","parlerons"],ok:0,e:"Begrenzte Dauer, dann folgt etwas anderes: passé composé."},
+    {who:"Claire Dubois, restauratrice",pre:"Je",post:"dans mon atelier jusqu'à 19h30.",opts:["restais","resterai","suis restée"],ok:2,e:"„Jusqu'à 19h30“ begrenzt die Zeit: passé composé mit être."},
+    {who:"Claire Dubois, restauratrice",pre:"À ce moment-là, je",post:"sur un autre tableau.",opts:["travaillais","ai travaillé","travaille"],ok:0,e:"„À ce moment-là“ beschreibt die Situation: imparfait."},
+    {who:"Karim Benali, livreur",pre:"Hier soir, j'",post:"deux pizzas au musée.",opts:["livrerai","livrais","ai livré"],ok:2,e:"Ein abgeschlossenes Ereignis: passé composé."},
+    {who:"Karim Benali, livreur",pre:"Le gardien m'a donné vingt euros, puis je",post:"vers 19h15.",opts:["partais","suis parti","partirai"],ok:1,e:"„Puis“ zeigt die nächste Handlung: passé composé mit être."}]},
+  {id:"b5",type:"pairs",title:"Qui a dit quoi ?",tag:"Zuordnen",
+   text:"Tippe links eine Person an und dann rechts die passende Zusammenfassung ihrer Aussage.",
+   people:[{k:"c",n:"Claire Dubois"},{k:"k",n:"Karim Benali"},{k:"l",n:"Léa Martin"},{k:"m",n:"Marc Roche"}],
+   descs:[{k:"m",t:"Machte gerade einen Rundgang und öffnete dem Lieferanten die Hintertür."},{k:"l",t:"Verließ das Museum um 18.40 Uhr und ging mit einer Freundin ins Kino."},{k:"c",t:"Sagt, sie sei bis 19.30 Uhr in der Werkstatt geblieben."},{k:"k",t:"Lieferte Pizza, bekam zwanzig Euro und ging gegen 19.15 Uhr."}],
+   end:"Vier Aussagen. Notiere dir, wer wann wo gewesen sein will."}
+ ]},
+/* 3 */
+{num:3,ico:"🔎",col:"#7b5a12",name:"Les preuves",muster:"Wortschatz und Leseverstehen",place:"Was hat die Polizei gefunden?",
+ intro:"<p class=\"lead\">Die Spurensicherung hat Gegenstände bei den Verdächtigen gefunden. Zuerst die Vokabeln, dann die Fundorte.</p>",
+ indice:"Léa hatte eine Kinokarte von 19.10 Uhr. Karim hatte einen Lieferbeleg von 19.05 Uhr. Marc hatte den Schlüssel zum Ausstellungsraum, was zu seiner Arbeit gehört. In Claires Werkstatt lag ein anonymer Brief an einen Käufer.",
+ tasks:[
+  {id:"b6",type:"pairs",title:"Le vocabulaire",tag:"Zuordnen",
+   text:"Tippe links ein französisches Wort an und dann rechts die deutsche Bedeutung.",
+   people:[{k:"a",n:"un cadre vide"},{k:"b",n:"un badge"},{k:"c",n:"une boîte de pizza"},{k:"d",n:"une alarme"},{k:"e",n:"une lettre"},{k:"f",n:"un ticket de cinéma"}],
+   descs:[{k:"d",t:"Alarmanlage"},{k:"f",t:"Kinokarte"},{k:"a",t:"leerer Bilderrahmen"},{k:"e",t:"Brief"},{k:"b",t:"Zugangskarte"},{k:"c",t:"Pizzakarton"}],
+   end:"Diese Wörter brauchst du gleich beim Lesen."},
+  {id:"b7",type:"classify",style:"chip",title:"Où l'a-t-on trouvé ?",tag:"Zuordnen",
+   text:"Wem gehört der Fund? Der Zusammenhang verrät es.",
+   labels:["Léa","Marc","Claire","Karim"],
+   items:[
+    {t:"Dans sa poche, il y avait un reçu de livraison de 19h05.",a:3,e:"Ein Lieferbeleg passt zum Livreur."},
+    {t:"Sur son bureau, il y avait la clé de la salle du tableau.",a:1,e:"Der Gardien hat die Schlüssel, das gehört zu seiner Arbeit."},
+    {t:"Dans son sac, il y avait un ticket de cinéma de 19h10.",a:0,e:"Léa war mit Sarah im Kino."},
+    {t:"Dans son atelier, il y avait une lettre sans signature : « Le tableau sera à vous cette semaine. »",a:2,e:"Der Brief lag in der Werkstatt der Restauratrice."}]}
+ ]},
+/* 4 */
+{num:4,ico:"🕰️",col:"#8a2f2f",name:"Le journal des badges",muster:"Zeitangaben: avant, pendant, après",place:"Wer war wann wo?",
+ intro:"<p class=\"lead\">Jede Zugangskarte wird im Museum registriert. Das Protokoll zeigt, wer wann wo war. Denke an die Alarmpause von 19h05 bis 19h15.</p>"+
+ "<div class=\"quote fr\" lang=\"fr\"><b>Journal des badges</b><br>18h40 – Léa Martin – sortie principale<br>19h04 – Marc Roche – porte de service (entrée du livreur)<br>19h07 – Claire Dubois – escalier du 2<sup>e</sup> étage<br>19h14 – Claire Dubois – atelier<br>19h16 – Karim Benali – sortie, porte de service</div>"+
+ "<details class=\"voc\"><summary>Vocabulaire</summary><p lang=\"fr\"><b>avant</b> vor · <b>pendant</b> während · <b>après</b> nach · <b>l'escalier</b> Treppe · <b>la sortie</b> Ausgang · <b>l'entrée</b> Eingang</p></details>",
+ indice:"Das Protokoll zeigt: Claire Dubois war um 19.07 Uhr im 2. Stock, also mitten in der Alarmpause, und erst um 19.14 Uhr in ihrer Werkstatt. Marc und Karim waren an der Hintertür.",
+ tasks:[
+  {id:"b8",type:"classify",style:"chip",title:"Avant, pendant ou après ?",tag:"Zuordnen",
+   text:"Die Alarmpause dauerte von 19h05 bis 19h15. Wann passierte das jeweils?",
+   labels:["avant","pendant","après"],
+   items:[
+    {t:"Claire Dubois passe son badge à 19h07.",a:1,e:"19h07 liegt zwischen 19h05 und 19h15."},
+    {t:"Karim sort du musée à 19h16.",a:2,e:"19h16 ist nach 19h15."},
+    {t:"Léa quitte le musée à 18h40.",a:0,e:"18h40 ist vor 19h05."},
+    {t:"Claire Dubois entre dans son atelier à 19h14.",a:1,e:"19h14 liegt noch vor 19h15."},
+    {t:"Marc découvre le cadre vide à 21h.",a:2,e:"21h ist lange nach 19h15."}]},
+  {id:"b9",type:"multi",title:"Gut gelesen?",tag:"Prüfen",
+   text:"Setze ein Häkchen bei jeder Aussage, die nach dem Protokoll stimmt. Dann tippe auf „Prüfen“.",
+   items:[
+    {t:"Karim hat das Museum durch den Haupteingang verlassen.",ok:false,e:"Falsch. Er ging durch die „porte de service“."},
+    {t:"Claire Dubois hat um 19.14 Uhr ihre Werkstatt betreten.",ok:true,e:"Stimmt: „19h14 – atelier“."},
+    {t:"Léa hat das Museum nach dem Ende der Alarmpause verlassen.",ok:false,e:"Falsch. Sie ging schon um 18.40 Uhr."},
+    {t:"Marc hat um 19.04 Uhr die Hintertür benutzt.",ok:true,e:"Stimmt, für den Lieferanten."},
+    {t:"Im Protokoll steht, dass Claire Dubois um 19.07 Uhr im 2. Stock war.",ok:true,e:"Stimmt: „escalier du 2e étage“."}]}
+ ]},
+/* 5 */
+{num:5,ico:"🎤",col:"#3f6b3a",name:"L'interrogatoire",muster:"Pronomen und Leseverstehen",place:"Die Befragung",
+ intro:"<p class=\"lead\">Der Kommissar kennt jetzt alle Fakten. Er spricht noch einmal mit einer Person. Vorher übst du die Pronomen, die in französischen Dialogen ständig vorkommen.</p>"+
+ "<div class=\"box\"><b class=\"k\">Zur Erinnerung</b><br><b>le, la, l', les</b> ersetzen das direkte Objekt (Wen? Was?).<br><b>lui, leur</b> ersetzen das indirekte Objekt (Wem?).</div>",
+ indice:"Im Verhör widerspricht sich Claire Dubois: Erst sagt sie, sie habe die Werkstatt nicht verlassen, dann gibt sie zu, nach oben gegangen zu sein.",
+ tasks:[
+  {id:"b10",type:"gap",title:"Les pronoms",tag:"Ergänzen",
+   text:"Tippe auf das passende Pronomen.",
+   items:[
+    {who:"Le détective et ses témoins",pre:"Le détective interroge Karim. Il",post:"interroge à 15h.",opts:["lui","l'","leur"],ok:1,e:"„Interroger quelqu'un“: direktes Objekt, also l'."},
+    {who:"Le détective et ses témoins",pre:"Marc a vu le livreur. Il",post:"a vu à la porte.",opts:["les","lui","l'"],ok:2,e:"„Voir quelqu'un“: direktes Objekt, also l'."},
+    {who:"Le détective et ses témoins",pre:"Le détective parle à Léa. Il",post:"parle.",opts:["la","lui","leur"],ok:1,e:"„Parler à quelqu'un“: indirektes Objekt, also lui."},
+    {who:"Le détective et ses témoins",pre:"Léa et Sarah sont allées au cinéma. Le détective",post:"a posé des questions.",opts:["leur","les","lui"],ok:0,e:"„Poser des questions à quelqu'un“: indirektes Objekt im Plural, also leur."},
+    {who:"Le détective et ses témoins",pre:"Il y a plusieurs clés. Marc",post:"garde dans son bureau.",opts:["leur","les","l'"],ok:1,e:"„Garder quelque chose“: direktes Objekt im Plural, also les."}]},
+  {id:"b11",type:"mc",title:"Le mensonge",tag:"Entscheiden",
+   text:"Lies das Gespräch. Welche Aussage von Claire Dubois widerspricht dem Zugangsprotokoll?",
+   pre:"<div class=\"quote fr\" lang=\"fr\"><b>Le détective :</b> Où étiez-vous hier soir, madame Dubois ?<br><b>Claire Dubois :</b> Je ne suis pas sortie de l'atelier.<br><b>Le détective :</b> Pourtant, le journal des badges montre que vous êtes montée au deuxième étage à 19h07.<br><b>Claire Dubois :</b> Ah oui… Je suis montée chercher un pinceau, c'est tout.<br><b>Le détective :</b> L'alarme était coupée à ce moment-là. Seules deux personnes connaissent le code.<br><b>Claire Dubois :</b> Je ne sais pas qui a coupé l'alarme.</div>",
+   opts:["« Je suis montée chercher un pinceau, c'est tout. »","« Je ne sais pas qui a coupé l'alarme. »","« Je ne suis pas sortie de l'atelier. »","« Je travaille dans ce musée depuis dix ans. »"],ok:2,
+   e:"Das Protokoll zeigt, dass sie um 19.07 Uhr im 2. Stock war. Sie hat die Werkstatt also verlassen."}
+ ]},
+/* 6 */
+{num:6,ico:"⚖️",col:"#1f3a5f",name:"L'accusation",muster:"Schlussfolgern und Schreiben",place:"Wer war es?",
+ intro:"<p class=\"lead\">Du hast alle Indizien. Jetzt entscheidest du, wer das Bild gestohlen hat, und begründest es auf Französisch.</p>",
+ indice:"Fall gelöst. Dein Carnet mit allen Indizien findest du im Dossier.",
+ tasks:[
+  {id:"b12",type:"board",optional:true,title:"Le tableau des suspects",tag:"Hilfe",
+   text:"Streiche Personen aus, die nicht in Frage kommen. Tippe sie noch einmal an, wenn du dich umentscheidest."},
+  {id:"b13",type:"culprit",title:"Qui est le coupable ?",tag:"Entscheiden",
+   text:"Wer hat das Bild gestohlen?",
+   who:["lea","marc","claire","karim"],ok:"claire",
+   hints:{lea:"Léa war um 18.40 Uhr schon weg. Wer hat ohne Code den Alarm ausgeschaltet? Lies die Indizien noch einmal.",marc:"Marc stand während der Alarmpause mit Karim an der Hintertür. Wer kennt außer ihm den Code?",karim:"Karim kannte den Code nicht und stand mit Marc an der Hintertür. Wer sonst war im Haus?"}},
+  {id:"b14",type:"multi",title:"Die Beweise",tag:"Prüfen",
+   text:"Welche Indizien belasten die Täterin oder schließen die anderen aus? Setze ein Häkchen bei jedem, das für die Anklage wichtig ist.",
+   items:[
+    {t:"Nur Marc und Claire Dubois kannten den Alarmcode.",ok:true,e:"Wichtig. Damit sind Léa und Karim fast ausgeschlossen."},
+    {t:"Karim hat zwei Pizzen geliefert.",ok:false,e:"Das sagt nichts über die Täterin."},
+    {t:"Marc war während der Alarmpause mit Karim an der Hintertür.",ok:true,e:"Wichtig. Damit ist Marc entlastet."},
+    {t:"Claires Zugangskarte wurde um 19.07 Uhr im 2. Stock registriert.",ok:true,e:"Wichtig. Das war mitten in der Alarmpause."},
+    {t:"Léa hatte eine Kinokarte von 19.10 Uhr.",ok:false,e:"Das entlastet Léa, belastet aber Claire nicht."},
+    {t:"Claire widersprach sich bei der Befragung.",ok:true,e:"Wichtig. Erst sagte sie, sie habe die Werkstatt nicht verlassen."}]},
+  {id:"b15",type:"write",title:"Ton accusation",tag:"Schreiben",
+   text:"Schreibe die Anklage in zwei bis vier Sätzen auf Französisch. Die Bausteine helfen dir. Tippe darauf, um sie einzufügen, und ergänze den Rest selbst.",
+   chips:["Je pense que","a volé le tableau.","Seules deux personnes connaissent le code :","Marc était avec Karim","à la porte de service.","a dit que","mais","Le journal des badges montre que","au deuxième étage à 19h07.","parce que"],
+   min:30,
+   model:"Je pense que Claire Dubois a volé le tableau. Seules deux personnes connaissent le code : Marc et elle. Marc était avec Karim à la porte de service. Claire a dit qu'elle n'était pas sortie de l'atelier, mais le journal des badges montre qu'elle était au deuxième étage à 19h07.",
+   de:"Ich glaube, dass Claire Dubois das Bild gestohlen hat. Nur zwei Personen kennen den Code: Marc und sie. Marc war mit Karim an der Hintertür. Claire hat gesagt, sie sei nicht aus der Werkstatt gegangen, aber das Zugangsprotokoll zeigt, dass sie um 19.07 Uhr im 2. Stock war.",
+   after:"Das ist eine mögliche Lösung. Vergleiche mit deinem Text: Welche Beweise hast du genannt, welche fehlen?"}
+ ]}
+];
+function A(id,def){return S.a[id]||(S.a[id]=def||{});}
+function taskDone(t){
+ if(t.type==="open") return true;
+ var s=S.a[t.id]; if(!s) return false;
+ return !!s.done;
+}
+function stationDone(i){return ST[i].tasks.every(function(t){return t.optional||taskDone(t);});}
+function go(c){S.cur=c;save();render();window.scrollTo(0,0);}
+var R={};
+function markDone(t,box){A(t.id).done=true;save();box.classList.add("done");var tg=box.querySelector(".th .tg");if(tg){tg.className="tag ok";tg.textContent="✓ geschafft";}drawNav();drawNext();}
+
+R.classify=function(t,box,body){
+ var s=A(t.id,{r:{},w:{}});
+ var wrap=el("div","items");var binary=t.labels.length===2;
+ body.appendChild(wrap);
+ function drawItem(i,node){
+  node.innerHTML="";node.className="item"+(s.r[i]!=null?" ok":"");
+  var it=t.items[i];node.appendChild(el("div","q",esc(it.t)));
+  var stamp=t.style==="stamp";
+  var chips=el("div",stamp?"stamps":"chips");
+  t.labels.forEach(function(lab,k){
+   var b=el("button",stamp?"stamp "+(k===0?"a":"b"):"chip",esc(lab));
+   var locked=s.r[i]!=null;
+   if(locked){b.disabled=true;
+    if(stamp){ if(k===it.a){b.classList.add(s.f&&s.f[i]?"bad":"good");} else b.classList.add("dim"); if(s.f&&s.f[i]&&k===s.r[i]&&k!==it.a){b.classList.remove("dim");b.classList.add("bad");} }
+    else if(k===it.a)b.classList.add("good");
+   }else if(s.w[i]&&s.w[i].indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){
+    if(k===it.a){s.r[i]=k;}
+    else if(binary){s.r[i]=it.a;s.f=s.f||{};s.f[i]=1;}
+    else{s.w[i]=(s.w[i]||[]).concat(k);}
+    save();drawItem(i,node);check();
+   };
+   chips.appendChild(b);
+  });
+  node.appendChild(chips);
+  if(s.r[i]!=null){
+   var firstWrong=binary&&s.f&&s.f[i];
+   node.appendChild(el("div","fb "+(firstWrong?"bad":"good"),(firstWrong?"<b>Nicht ganz.</b> ":"<b>Richtig.</b> ")+esc(it.e)));
+  }else if(s.w[i]&&s.w[i].length){
+   node.appendChild(el("div","fb bad","Noch nicht. Überlege noch einmal und probiere eine andere Antwort."));
+  }
+ }
+ t.items.forEach(function(_,i){var n=el("div","item");wrap.appendChild(n);drawItem(i,n);});
+ var f=null;
+ if(t.foot){f=el("div","box",esc(t.foot));f.style.display="none";body.appendChild(f);}
+ function check(){
+  var all=t.items.every(function(_,i){return s.r[i]!=null;});
+  if(all){if(f)f.style.display="";if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.multi=function(t,box,body){
+ var s=A(t.id,{sel:{},tries:0});
+ var list=el("div");
+ var fb=el("div");var row=el("div","row");
+ var bt=el("button","btn","Prüfen");var again=el("button","btn ghost","Nochmal versuchen");again.style.display="none";
+ row.appendChild(bt);row.appendChild(again);
+ function draw(){
+  list.innerHTML="";
+  t.items.forEach(function(it,i){
+   var lab=el("label","chk");var cb=el("input");cb.type="checkbox";cb.checked=!!s.sel[i];cb.disabled=!!s.checked;
+   cb.onchange=function(){s.sel[i]=cb.checked?1:0;save();};
+   lab.appendChild(cb);lab.appendChild(el("span","",esc(it.t)));
+   if(s.checked){var right=(!!s.sel[i])===it.ok;lab.classList.add(right?"good":"bad");}
+   list.appendChild(lab);
+  });
+  fb.innerHTML="";
+  if(s.checked){
+   var all=t.items.every(function(it,i){return (!!s.sel[i])===it.ok;});
+   var h=t.items.map(function(it,i){return "<li>"+(((!!s.sel[i])===it.ok)?"✓ ":"✗ ")+esc(it.e)+"</li>";}).join("");
+   fb.appendChild(el("div","fb "+(all?"good":"bad"),(all?"<b>Alles richtig.</b>":"<b>Noch nicht ganz.</b>")+"<ul style=\"margin:6px 0 0 18px;padding:0\">"+h+"</ul>"));
+   bt.style.display="none";again.style.display=all?"none":"";
+   if(all||s.tries>=2){markDone(t,box);again.style.display="none";}
+  }else{bt.style.display="";again.style.display="none";}
+ }
+ bt.onclick=function(){s.checked=true;s.tries=(s.tries||0)+1;save();draw();};
+ again.onclick=function(){s.checked=false;s.sel={};save();draw();};
+ body.appendChild(list);body.appendChild(row);body.appendChild(fb);draw();
+};
+
+R.mc=function(t,box,body){
+ var s=A(t.id,{w:[]});
+ var opts=el("div","opts");var fb=el("div");
+ function draw(){
+  opts.innerHTML="";fb.innerHTML="";
+  t.opts.forEach(function(o,i){
+   var b=el("button","opt",esc(o));
+   if(s.pick===t.ok){b.disabled=true;if(i===t.ok)b.classList.add("good");}
+   else if(s.w.indexOf(i)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){if(i===t.ok){s.pick=i;}else{s.w.push(i);}save();draw();};
+   opts.appendChild(b);
+  });
+  if(s.pick===t.ok){fb.appendChild(el("div","fb good","<b>Richtig.</b> "+esc(t.e)));if(!s.done)markDone(t,box);}
+  else if(s.w.length){fb.appendChild(el("div","fb bad","Noch nicht. Lies die Antworten noch einmal in Ruhe."));}
+ }
+ body.appendChild(opts);body.appendChild(fb);draw();
+};
+
+R.pairs=function(t,box,body){
+ var s=A(t.id,{m:{}});var selK=null;
+ var g=el("div","pairs");var cl=el("div","col"),cr=el("div","col");g.appendChild(cl);g.appendChild(cr);
+ var fb=el("div");
+ var left={};
+ t.people.forEach(function(p){
+  var b=el("button","pbtn"+(s.m[p.k]?" done":""),"<b>"+esc(p.n)+"</b>");left[p.k]=b;
+  b.onclick=function(){if(s.m[p.k])return;Object.keys(left).forEach(function(k){left[k].classList.remove("sel");});b.classList.add("sel");selK=p.k;};
+  cl.appendChild(b);
+ });
+ t.descs.forEach(function(d){
+  var b=el("button","pbtn"+(s.m[d.k]?" done":""),esc(d.t));
+  b.onclick=function(){
+   if(s.m[d.k])return;
+   if(!selK){fb.innerHTML="";fb.appendChild(el("div","fb neu","Tippe zuerst links einen Begriff an."));return;}
+   if(selK===d.k){s.m[d.k]=1;save();left[d.k].classList.remove("sel");left[d.k].classList.add("done");b.classList.add("done");selK=null;fb.innerHTML="";check();}
+   else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das passt nicht. Probiere eine andere Zuordnung."));}
+  };
+  cr.appendChild(b);
+ });
+ body.appendChild(g);body.appendChild(fb);
+ function check(){
+  var all=t.people.every(function(p){return s.m[p.k];});
+  if(all){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.end)));if(!s.done)markDone(t,box);}
+ }
+ check();
+};
+
+R.order=function(t,box,body){
+ var s=A(t.id,{n:0,w:0});
+ var pool=el("div","pool"),pod=el("div","podium"),fb=el("div");
+ function draw(){
+  pool.innerHTML="";pod.innerHTML="";
+  t.order.forEach(function(idx){
+   var placed=idx<s.n;
+   if(placed)return;
+   var b=el("button","tile",esc(t.items[idx].t));
+   b.onclick=function(){
+    if(idx===s.n){s.n++;save();fb.innerHTML="";draw();}
+    else{s.w++;save();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");fb.innerHTML="";fb.appendChild(el("div","fb bad","Das ist nicht die "+(s.n+1)+". Sprache. Probiere eine andere."));}
+   };
+   pool.appendChild(b);
+  });
+  t.items.forEach(function(it,i){
+   var full=i<s.n;
+   var sl=el("div","slot"+(full?" full":""),"<span class=\"n\">"+(i+1)+"</span><span>"+(full?"<b>"+esc(it.t)+"</b><small>"+esc(it.e)+"</small>":"")+"</span>");
+   pod.appendChild(sl);
+  });
+  if(s.n>=t.items.length){fb.innerHTML="";fb.appendChild(el("div","box",esc(t.foot)));if(!s.done)markDone(t,box);}
+ }
+ body.appendChild(pool);body.appendChild(pod);body.appendChild(fb);draw();
+};
+
+R.stance=function(t,box,body){
+ var s=A(t.id,{});
+ var duo=el("div","duo","<div class=\"voice a\"><b>Stimme 1</b>"+esc(t.a)+"</div><div class=\"voice b\"><b>Stimme 2</b>"+esc(t.b)+"</div>");
+ var sc=el("div","scale");var after=el("div");
+ body.appendChild(duo);body.appendChild(sc);body.appendChild(after);
+ function draw(){
+  sc.innerHTML="";
+  t.scale.forEach(function(l,i){
+   var b=el("button","chip"+(s.v===i?" sel":""),esc(l));
+   b.onclick=function(){s.v=i;save();draw();};
+   sc.appendChild(b);
+  });
+  after.innerHTML="";
+  if(s.v!=null){
+   after.appendChild(el("div","box",esc(t.after)));
+   after.appendChild(el("p","hint",esc(t.ask)));
+   var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+   ta.oninput=function(){s.txt=ta.value;save();};
+   after.appendChild(ta);
+   if(!s.done)markDone(t,box);
+  }
+ }
+ draw();
+};
+
+R.open=function(t,box,body){
+ var s=A(t.id,{txt:""});
+ body.appendChild(el("p","",esc(t.text)));
+ var ta=el("textarea");ta.value=s.txt||"";ta.placeholder="Hier schreiben …";
+ ta.oninput=function(){s.txt=ta.value;save();};
+ body.appendChild(ta);body.appendChild(el("p","hint",esc(t.foot||"")));
+};
+
+
+R.gap=function(t,box,body){
+ var s=A(t.id,{r:{},w:{}});
+ var last=null;
+ function sentence(it,i){
+  var done=s.r[i];
+  var ch=it.opts[it.ok];
+  var mid=done?"<span class=\"slot filled\">"+esc(ch)+"</span>":"<span class=\"slot\">…</span>";
+  var sp=done&&/'$/.test(ch)?"":" ";
+  return "<span lang=\"fr\">"+esc(it.pre)+" "+mid+sp+esc(it.post)+"</span>";
+ }
+ function draw(i,row){
+  var it=t.items[i];row.innerHTML="";row.className="item"+(s.r[i]?" ok":"");
+  row.appendChild(el("div","q",sentence(it,i)));
+  if(!s.r[i]){
+   var chips=el("div","chips");
+   it.opts.forEach(function(o,k){
+    var b=el("button","chip",esc(o));b.lang="fr";
+    if((s.w[i]||[]).indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+    b.onclick=function(){if(k===it.ok){s.r[i]=true;}else{s.w[i]=(s.w[i]||[]).concat(k);}save();draw(i,row);check();};
+    chips.appendChild(b);
+   });
+   row.appendChild(chips);
+   if((s.w[i]||[]).length)row.appendChild(el("div","fb bad","Noch nicht. Überlege, ob es ein Ereignis oder eine Beschreibung ist."));
+  }else{row.appendChild(el("div","fb good","<b>Richtig.</b> "+esc(it.e)));}
+ }
+ t.items.forEach(function(it,i){
+  if(it.who!==last){body.appendChild(el("h3","who",esc(it.who)));last=it.who;}
+  var row=el("div","item");body.appendChild(row);draw(i,row);
+ });
+ function check(){
+  var all=t.items.every(function(_,i){return s.r[i];});
+  if(all&&!s.done)markDone(t,box);
+ }
+ check();
+};
+
+R.board=function(t,box,body){
+ var wrap=el("div","board");body.appendChild(wrap);
+ function draw(){
+  wrap.innerHTML="";
+  SUSP.forEach(function(p){
+   var out=!!S.sus[p.k];
+   var b=el("button","sus"+(out?" out":""),"<span>"+p.ico+"</span><b>"+esc(p.n)+"</b><small>"+(out?"ausgeschlossen":"verdächtig")+"</small>");
+   b.onclick=function(){S.sus[p.k]=!S.sus[p.k];save();draw();};
+   wrap.appendChild(b);
+  });
+ }
+ draw();
+};
+
+R.culprit=function(t,box,body){
+ var s=A(t.id,{w:[]});
+ var opts=el("div","opts");var fb=el("div");
+ body.appendChild(opts);body.appendChild(fb);
+ function name(k){return SUSP.filter(function(p){return p.k===k;})[0];}
+ function draw(){
+  opts.innerHTML="";fb.innerHTML="";
+  t.who.forEach(function(k){
+   var p=name(k);var b=el("button","opt",p.ico+" "+esc(p.n));
+   if(s.pick===t.ok){b.disabled=true;if(k===t.ok)b.classList.add("good");}
+   else if(s.w.indexOf(k)>=0){b.disabled=true;b.classList.add("wrong");}
+   b.onclick=function(){if(k===t.ok){s.pick=k;}else{s.w.push(k);s.last=k;}save();draw();};
+   opts.appendChild(b);
+  });
+  if(s.pick===t.ok){fb.appendChild(el("div","fb good","<b>Richtig.</b> Claire Dubois hatte den Code, war als Einzige in der Alarmpause im 2. Stock und hat sich bei der Befragung widersprochen."));if(!s.done)markDone(t,box);}
+  else if(s.last){fb.appendChild(el("div","fb bad","<b>Noch nicht.</b> "+esc(t.hints[s.last])));}
+ }
+ draw();
+};
+
+R.write=function(t,box,body){
+ var s=A(t.id,{txt:""});
+ var chips=el("div","chips fchips");
+ var ta=el("textarea");ta.lang="fr";ta.rows=6;ta.value=s.txt||"";ta.placeholder="Je pense que …";
+ var msg=el("div"),after=el("div");
+ t.chips.forEach(function(c){
+  var b=el("button","chip",esc(c));b.lang="fr";
+  b.onclick=function(){ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+" ":ta.value)+c;s.txt=ta.value;save();check();ta.focus();};
+  chips.appendChild(b);
+ });
+ body.appendChild(chips);body.appendChild(ta);body.appendChild(msg);body.appendChild(after);
+ ta.oninput=function(){s.txt=ta.value;save();check();};
+ function check(){
+  msg.innerHTML="";after.innerHTML="";
+  var ok=(s.txt||"").trim().length>=t.min;
+  if(!ok){msg.appendChild(el("p","hint","Schreibe mindestens zwei Sätze, dann erscheint eine Vergleichslösung."));return;}
+  if(!s.done)markDone(t,box);
+  after.appendChild(el("div","box","<b class=\"k\">Mögliche Lösung</b><br><span lang=\"fr\">"+esc(t.model)+"</span><br><small>"+esc(t.de)+"</small><br><br>"+esc(t.after)));
+ }
+ check();
+};
+
+var $main=document.getElementById("main"),$nav=document.getElementById("bubbles"),$next=null,$card=null;
+function setColor(c){document.documentElement.style.setProperty("--c",c);}
+function drawNav(){
+ $nav.innerHTML="";
+ var h=el("button","bub sm"+(S.cur==="intro"?" cur":""),"⌂");h.title="Start";h.onclick=function(){go("intro");};$nav.appendChild(h);
+ ST.forEach(function(st,i){
+  var b=el("button","bub"+(stationDone(i)?" done":"")+(S.cur===i?" cur":""),st.ico);
+  b.title=st.name;b.style.setProperty("--c",st.col);b.onclick=function(){go(i);};$nav.appendChild(b);
+ });
+ var e=el("button","bub sm"+(S.cur==="end"?" cur":""),"★");e.title="Dossier";e.onclick=function(){go("end");};$nav.appendChild(e);
+}
+function drawNext(){
+ if(typeof S.cur!=="number")return;
+ var i=S.cur;
+ var open=ST[i].tasks.filter(function(t){return !t.optional&&!taskDone(t);}).length;
+ if($next)$next.textContent=open?("Noch "+open+(open===1?" Aufgabe":" Aufgaben")+" offen"):"Alle Aufgaben dieser Station sind erledigt.";
+ if($card)$card.style.display=open?"none":"";
+}
+function viewIntro(){
+ setColor("#d4a017");$main.innerHTML="";
+ var d=el("div","in");
+ d.innerHTML="<span class=\"stampbig\">Affaire non résolue</span><h2>L'enquête du Musée Lambert</h2><p class=\"place\">Ein Krimi auf Französisch in sechs Stationen</p>"+
+  "<p class=\"lead\">In Paris ist ein berühmtes Gemälde aus dem Museum verschwunden. Vier Personen waren am Abend im Haus. Du bist die Ermittlerin oder der Ermittler: Du liest Berichte und Aussagen, sammelst Indizien und klagst am Ende die richtige Person an.</p>"+
+  "<div class=\"box\"><b class=\"k\">So funktioniert es</b><br>Jede Station besteht aus Aufgaben zu Lesen, Wortschatz und Grammatik. Wenn du eine Station geschafft hast, bekommst du einen neuen Hinweis für dein Carnet d'enquête (Notizbuch). Am Ende musst du den Fall lösen und auf Französisch begründen.</div>"+
+  "<p class=\"hint\">Es gibt keine Audios oder Videos. Alles, was du brauchst, steht auf der Seite. Vokabelhilfen findest du unter „Vocabulaire“.</p>";
+ var row=el("div","row");
+ var started=ST.some(function(_,q){return stationDone(q);});
+ var nxt=-1;for(var q=0;q<ST.length;q++){if(!stationDone(q)){nxt=q;break;}}
+ if(started&&nxt>=0){var b2=el("button","btn","Weiter ermitteln");b2.onclick=function(){go(nxt);};row.appendChild(b2);var b3=el("button","btn ghost","Von vorn ansehen");b3.onclick=function(){go(0);};row.appendChild(b3);}
+ else{var b=el("button","btn","Ermittlung beginnen");b.onclick=function(){go(0);};row.appendChild(b);}
+ d.appendChild(row);
+ d.appendChild(el("details","noprint","<summary>Hinweise für die Lehrkraft</summary><p>Niveau: Klasse 9, orientiert an Niveau G (ca. B1) des Berliner Rahmenlehrplans Teil C. Geübt werden Leseverstehen, Sprachmittlung, Wortschatz, passé composé und imparfait, Objektpronomen, Zeitangaben und Schreiben. Dauer etwa 45 bis 60 Minuten. Der Stand wird nur im Browser der Schülerin oder des Schülers gespeichert und nicht ausgewertet. Alle Personen, das Museum und das Gemälde sind frei erfunden.</p>"));
+ $main.appendChild(d);$next=null;$card=null;
+}
+function viewStation(i){
+ var st=ST[i];setColor(st.col);$main.innerHTML="";
+ var d=el("div","in");
+ d.appendChild(el("h2","","Station "+st.num+": "+esc(st.name)));
+ d.appendChild(el("p","place",esc(st.muster)+" · "+esc(st.place)));
+ d.appendChild(el("div","",st.intro));
+ $main.appendChild(d);
+ var host=el("div","in");host.style.paddingTop="0";
+ st.tasks.forEach(function(t){
+  var box=el("div","task"+(taskDone(t)?" done":""));
+  var showOk=taskDone(t)&&!t.optional;
+  box.appendChild(el("div","th","<b>"+esc(t.title)+"</b><span class=\"tag tg"+(showOk?" ok":"")+"\">"+(showOk?"✓ geschafft":esc(t.tag))+"</span>"));
+  var body=el("div");
+  if(t.text)body.appendChild(el("p","",esc(t.text)));
+  if(t.pre)body.appendChild(el("div","",t.pre));
+  box.appendChild(body);host.appendChild(box);
+  R[t.type](t,box,body);
+ });
+ $main.appendChild(host);
+ var card=el("div","in");card.style.paddingTop="0";
+ card.appendChild(el("div","box","<b class=\"k\">Nouvel indice pour ton carnet</b><br>"+esc(st.indice)));
+ $main.appendChild(card);$card=card;
+ var nb=el("div","nextbar");
+ var back=el("button","btn ghost",i===0?"← Start":"← Zurück");back.onclick=function(){go(i===0?"intro":i-1);};
+ var mid=el("span","hint","");
+ var fwd=el("button","btn",i===ST.length-1?"Zum Dossier →":"Weiter →");fwd.onclick=function(){go(i===ST.length-1?"end":i+1);};
+ nb.appendChild(back);nb.appendChild(mid);nb.appendChild(fwd);$main.appendChild(nb);
+ $next=mid;drawNext();
+}
+function viewEnd(){
+ setColor("#1f3a5f");$main.innerHTML="";var d=el("div","in");
+ d.appendChild(el("h2","","Carnet d'enquête"));
+ d.appendChild(el("p","place","Deine Indizien und deine Anklage"));
+ var li=ST.slice(0,5).map(function(st,i){return stationDone(i)?"<li><b>Station "+st.num+":</b> "+esc(st.indice)+"</li>":"<li class=\"miss\"><b>Station "+st.num+":</b> noch nicht erreicht</li>";}).join("");
+ d.appendChild(el("div","dossier","<h3>Indizien</h3><ul style=\"margin:0 0 8px 18px;padding:0\">"+li+"</ul>"));
+ var c=S.a.b13,w=S.a.b15;
+ if(c&&c.done){
+  d.appendChild(el("div","dossier","<h3>Täterin</h3><p><b>Claire Dubois</b>, Restauratorin</p>"+((w&&w.done)?"<h3>Meine Anklage</h3><p lang=\"fr\">"+esc(w.txt).replace(/\n/g,"<br>")+"</p>":"<p class=\"hint\">Deine schriftliche Anklage fehlt noch (Station 6).</p>")));
+ }else{d.appendChild(el("div","box","Der Fall ist noch nicht gelöst. Du findest die Anklage in Station 6."));}
+ var row=el("div","row noprint");
+ var pr=el("button","btn","Seite drucken");pr.onclick=function(){window.print();};
+ var back=el("button","btn ghost","← Zurück");back.onclick=function(){go(ST.length-1);};
+ var rs=el("button","btn ghost","Alles zurücksetzen");var box=el("span");
+ rs.onclick=function(){box.innerHTML="";var y=el("button","btn","Ja, alles löschen");var n=el("button","btn ghost","Abbrechen");y.onclick=function(){S=fresh();save();render();window.scrollTo(0,0);};n.onclick=function(){box.innerHTML="";};box.appendChild(el("span","hint","Alle Antworten löschen? "));box.appendChild(y);box.appendChild(n);};
+ row.appendChild(pr);row.appendChild(back);row.appendChild(rs);row.appendChild(box);d.appendChild(row);
+ $main.appendChild(d);$next=null;$card=null;
+}
+function render(){
+ if(S.cur==="intro")viewIntro();
+ else if(S.cur==="end")viewEnd();
+ else{if(typeof S.cur!=="number"||S.cur<0||S.cur>=ST.length)S.cur=0;viewStation(S.cur);}
+ drawNav();
+}
+render();
+window.__enq={S:function(){return S;},go:go,ST:ST};
+})();
+</script>
+</body></html>
