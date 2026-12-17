@@ -2,7 +2,7 @@
   Solo: eine einzelne, lebendige Figur für Module, in denen ein eigenes Maskottchen wohnt
   (Marko, der Markierstift, Erdi, die Erde, und Smarti, das Smartphone). Sie übernehmen dort die Rolle von Tinto und Rolli.
   Einbinden:  <script src=".../maskottchen/solo.js"></script>, danach
-  Solo.init({ skin:'marko'|'erdi'|'smarti', help:()=>({text,tip}), onTap:fn, comments:[...], color:()=>'#ffd54a', offsetBottom:16 })
+  Solo.init({ skin:'marko'|'erdi'|'smarti'|'finn', help:()=>({text,tip}), side:'left'|'right', onTap:fn, comments:[...], color:()=>'#ffd54a', offsetBottom:16 })
   API: say(text, mood, ms), react(mood, text), mood(m, ms), tell(text, mood)
   Keine Daten werden übertragen. Animationen laufen immer.
 */
@@ -10,10 +10,12 @@
   'use strict';
   var KEY = 'solo-v1';
   var st = { off: false, quiet: false };
-  var cfg = { skin: 'marko', help: null, onTap: null, comments: [], color: null, offsetBottom: 16, intro: null, id: 'solo' };
+  var cfg = { skin: 'marko', help: null, onTap: null, comments: [], color: null, offsetBottom: 16, side: 'left', intro: null, id: 'solo' };
   var el = {}, pos = { x: 0, y: 0 }, tgt = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, lean = 0, leanV = 0, dragging = false;
   var curMood = 'happy', moodT = null, base = 'happy', lastAct = Date.now(), nextRemark = 45, bubbleOpen = false, closeT = null, curHelp = null, lastPtr = 0, taps = [], wasSleeping = false, yawned = false;
   var INK = '#1f2733';
+  var FINN_DIR = (function () { try { var sc = document.currentScript && document.currentScript.src; if (sc) return sc.replace(/[^\/]*$/, '') + 'finn/'; } catch (e) {} return '../../maskottchen/finn/'; })();
+  (function () { ['neutral', 'daumen', 'lupe', 'staunen', 'traurig', 'jubel'].forEach(function (n) { try { var i = new Image(); i.src = FINN_DIR + n + '.png'; } catch (e) {} }); })();
 
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); st.off = !!o.off; st.quiet = !!o.quiet; } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -89,6 +91,14 @@
           '<rect x="52" y="115" width="16" height="3" rx="1.5" fill="' + INK + '" opacity=".35"/></g></svg>';
       }
     },
+    finn: {
+      name: 'Finn', emoji: '🦊', color: '#c4580b', w: 90, h: 131, aria: 'Finn Faktenfuchs',
+      // Bildfigur: sechs freigestellte Posen aus maskottchen/finn/ (liegen im selben Repo)
+      svg: function (m) {
+        var P = { happy: 'neutral', bored: 'neutral', yawn: 'neutral', sleep: 'neutral', excited: 'jubel', giggle: 'jubel', love: 'daumen', wink: 'daumen', interested: 'lupe', thinking: 'lupe', surprised: 'staunen', oops: 'staunen', sad: 'traurig' };
+        return '<img class="so-img" src="' + FINN_DIR + (P[m] || 'neutral') + '.png" alt="" draggable="false">' + (m === 'sleep' ? '<span class="so-zzz" aria-hidden="true">z<b>Z</b></span>' : '');
+      }
+    },
     erdi: {
       name: 'Erdi', emoji: '🌍', color: '#1f7a3d', w: 82, h: 90, aria: 'Erdi, die lächelnde Erde',
       svg: function (m) {
@@ -111,8 +121,8 @@
   var NICE = ['Du machst das gut!', 'Schön, dass du dir Zeit nimmst.', 'Ich bin gern bei dir. 💙', 'Weiter so, Schritt für Schritt.', 'Du kannst stolz auf dich sein.'];
   var BORED = ['Hallo? Ist da noch jemand? Ich langweile mich ein bisschen …', 'Wenn du Hilfe brauchst, tippe mich einfach an.', '*gähn* … ich bin noch da, falls du mich brauchst.'];
   var WAKE = ['Oh, du bist wieder da! Ich habe nur kurz die Augen zugemacht.', 'Hoppla, eingenickt! Weiter geht es.'];
-  var TICKLE = { marko: ['Hihi, das kitzelt an der Spitze!', 'Nicht kitzeln, sonst male ich Striche daneben!'], smarti: ['Hihi, das kitzelt auf dem Display! Aber bitte nicht wischen.', 'Stopp, dein Finger hinterlässt Spuren auf meinem Bildschirm!'], erdi: ['Hihi, das kitzelt! Ich bin ganz kitzlig am Äquator.', 'Stopp, sonst gerät meine Umlaufbahn durcheinander!'] };
-  var DIZZY = { smarti: ['Uff, bei so viel Geschüttel dreht sich mein Bildschirm gleich von selbst um!'], marko: ['Uff, mir wird ganz schwindelig. Ich bin doch kein Kreisel!'], erdi: ['Oh weh, so schnell dreh ich mich sonst nur in 24 Stunden!'] };
+  var TICKLE = { marko: ['Hihi, das kitzelt an der Spitze!', 'Nicht kitzeln, sonst male ich Striche daneben!'], smarti: ['Hihi, das kitzelt auf dem Display! Aber bitte nicht wischen.', 'Stopp, dein Finger hinterlässt Spuren auf meinem Bildschirm!'], erdi: ['Hihi, das kitzelt! Ich bin ganz kitzlig am Äquator.', 'Stopp, sonst gerät meine Umlaufbahn durcheinander!'], finn: ['Hihi, das kitzelt im Fell! Aber sag mal: Hast du das auch geprüft?', 'Stopp, sonst fällt mir die Lupe aus der Hand!'] };
+  var DIZZY = { smarti: ['Uff, bei so viel Geschüttel dreht sich mein Bildschirm gleich von selbst um!'], marko: ['Uff, mir wird ganz schwindelig. Ich bin doch kein Kreisel!'], erdi: ['Oh weh, so schnell dreh ich mich sonst nur in 24 Stunden!'], finn: ['Uff, mir wird schwindelig! Ein guter Detektiv sollte ruhig bleiben.'] };
   var BREAK = ['Du lernst schon eine ganze Weile. Trink einen Schluck Wasser und streck dich kurz! 💧', 'Kleine Pause gefällig? Danach geht es mit frischem Kopf weiter.'];
 
   // ---------------------------------------------------------------- Aufbau
@@ -122,6 +132,8 @@
     '.so.dragging{cursor:grabbing}' +
     '.so .so-body{width:100%;height:100%;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px rgba(0,0,0,.25))}' +
     '.so .so-body svg{width:100%;height:100%;display:block;overflow:visible}' +
+    '.so .so-body{position:relative}.so .so-body img.so-img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none;-webkit-user-drag:none}' +
+    '.so-zzz{position:absolute;right:4px;top:6px;font:800 15px/1 sans-serif;color:#2c2457;animation:so-zz 2.4s ease-in-out infinite}.so-zzz b{font-size:20px}' +
     '.so .so-wrap{width:100%;height:100%;transform-origin:50% 100%}' +
     '.so.idle .so-wrap{animation:so-breathe 3.4s ease-in-out infinite}' +
     '.so.hop .so-wrap{animation:so-hop .8s ease}' +
@@ -159,7 +171,7 @@
   // ---------------------------------------------------------------- Position und Federn
   function size() { return { w: el.node.offsetWidth, h: el.node.offsetHeight }; }
   function clamp(x, y) { var s = size(); return { x: Math.max(4, Math.min(vw() - s.w - 4, x)), y: Math.max(4, Math.min(vh() - s.h - 4, y)) }; }
-  function home() { var s = size(); return clamp(14, vh() - s.h - cfg.offsetBottom); }
+  function home() { var s = size(); return clamp(cfg.side === 'right' ? vw() - s.w - 14 : 14, vh() - s.h - cfg.offsetBottom); }
   function setTarget(x, y) { var c = clamp(x, y); tgt.x = c.x; tgt.y = c.y; }
   function savePos() { try { sessionStorage.setItem('solo-pos-' + cfg.id, JSON.stringify({ fx: pos.x / vw(), fy: pos.y / vh() })); } catch (e) {} }
   var lastTs = 0;
